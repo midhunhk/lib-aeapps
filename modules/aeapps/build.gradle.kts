@@ -16,6 +16,7 @@ dependencies {
     api(project(":multi-contact"))
     api(project(":runtime-permissions"))
     api(project(":billing-client"))
+    api(project(":review"))
     api(project(":sms-api"))
     api(project(":utilities"))
 }
