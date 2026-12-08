@@ -1,6 +1,6 @@
 # lib-aeapps 6.0 — Analysis and Release Plan
 
-Status: **in progress on `nannyberry`** · Written 2026-11-19 · Baseline: `mulberry` at `2c58cc1` (5.1.0)
+Status: **in progress on `nannyberry`** · Written 2026-11-19 · Timeline and donations added 2026-12-08 · Baseline: `mulberry` at `2c58cc1` (5.1.0)
 
 Tracking issue: [#78](https://github.com/midhunhk/lib-aeapps/issues/78), with one issue per task
 (#52–#77, plus #40 for contact labels) on the
@@ -97,8 +97,9 @@ Three conclusions shape this plan:
 - **Random Contact is the only app that will adopt 6.0 soon.** Trip O Meter stays on 5.x until it
   is converted to Kotlin, and Message Counter is dormant on Google Play.
 - **The library should offer coroutine APIs**, so Kotlin apps can drop Anko.
-- **Modules with no active user** (`sms`, `billing`) should not drive the 6.0 schedule. `sms` is
-  not ported at all (D10); `billing` is kept but sits late in the plan.
+- **Modules with no active user** (`sms`) should not drive the 6.0 schedule. `sms` is not ported
+  at all (D10). `billing` gains a user in 6.0: Random Contact will offer tips (D15, section 11),
+  so the part of the billing rework that tips need moves forward to Phase 2.
 
 ---
 
@@ -111,7 +112,7 @@ Severity: **A** = must have for 6.0 · **B** = should have · **C** = nice to ha
 | # | Sev | Finding | Proposal |
 |---|---|---|---|
 | S1 | A | **URL helpers open any scheme.** `CommonUtils.launchWebPage`, `MobileNetworkUtils.launchWebPage` and `IntentUtils.getUriIntent` fire `ACTION_VIEW` for whatever string they get, including `intent:`, `file:` and `content:` URIs, and crash with `ActivityNotFoundException` if nothing handles it. | One `openWebPage(context, url)` that accepts only `http`/`https`, returns a result instead of throwing, and optionally uses Custom Tabs. Remove the duplicates. |
-| S2 | A | **Billing purchases are not verified.** `AeBillingClient` passes every `PURCHASED` purchase to the app; nothing checks the signature, and there is no hook for server-side verification. | Add an optional `PurchaseVerifier`: a built-in verifier for the app's Base64 RSA public key (local check), and an interface for server-side verification. Only verified purchases reach the "grant entitlement" callback. Support `obfuscatedAccountId`. No app uses `billing` today, so this lands with the billing rework late in the plan. |
+| S2 | A | **Billing purchases are not verified.** `AeBillingClient` passes every `PURCHASED` purchase to the app; nothing checks the signature, and there is no hook for server-side verification. | Add an optional `PurchaseVerifier`: a built-in verifier for the app's Base64 RSA public key (local check), and an interface for server-side verification. Only verified purchases reach the "grant entitlement" callback. Support `obfuscatedAccountId`. Tips in Random Contact unlock nothing, so verification is not needed for them; it lands in 6.1 (#81). |
 | S3 | A | **Raw SQL helpers.** `DataBaseHelper` exposes `rawQuery` and string selections, inviting SQL built by concatenation. It has been deprecated since 5.0. | Remove `DataBaseHelper` and the `database-helpers` module (D5). Point to Room in the migration guide. |
 | S4 | B | **Content URI built by concatenation.** `ContactUtils.openWhatsAppContact` appends an unchecked string to `content://com.android.contacts/data/`. | Take a `Long` id and build the URI with `ContentUris.withAppendedId`. |
 | S5 | B | **`ACTION_CALL` with silent failure.** `MobileNetworkUtils.callContact` places calls directly (needs `CALL_PHONE`) and swallows every exception. | Default to `ACTION_DIAL` (no permission, user confirms); keep direct calling as an explicit, documented option that reports failure. |
@@ -172,7 +173,7 @@ Severity: **A** = must have for 6.0 · **B** = should have · **C** = nice to ha
 | `contacts` | `contacts-api` | `ContactsRepository` (A1), including contact labels (A10) | `models`, coroutines |
 | `contacts-picker` | `multi-contact` | `ActivityResultContract` picker (A4) | `models`, `ui`, `contacts` |
 | `permissions` | `runtime-permissions` | `PermissionRequester` (A3) | Activity, Fragment |
-| `billing` | `billing-client` | Billing with verification and sealed results (S2, A7) | Play Billing, coroutines |
+| `billing` | `billing-client` | Billing with sealed results and consumables (A7); verification and subscriptions in 6.1 (S2) | Play Billing, coroutines |
 | `preferences` | **new** | Typed preferences on DataStore | DataStore |
 | `app-update` | **new** | Play in-app updates | Play App Update |
 | `testing` | replaces `mocks` | Fakes for every repository, test data builders | `models`, coroutines-test |
@@ -225,6 +226,7 @@ Considered and left out of 6.0:
 | **D12** | Kotlin-only, or keep Java callers working? | **Decided 2026-11-19: Kotlin-first.** Sources and public APIs are Kotlin; Java interop is not a goal. Trip O Meter stays on 5.x until it is converted to Kotlin. |
 | **D13** | Is a coroutines dependency acceptable in data modules? | **Yes.** Random Contact already uses coroutines, and `suspend`/`Flow` replace the callback APIs. |
 | **D14** | How long is 5.x maintained? | **Critical and security fixes only**, as `5.1.x` patch releases from the `mulberry` branch, for as long as Trip O Meter depends on it. No new features. |
+| **D15** | When does the billing rework happen? | **Decided 2026-12-08: split it.** Random Contact will offer tips (section 11), so 6.0 gets sealed results and consumable products (#71, Phase 2). Subscriptions, purchase verification and non-consumables move to 6.1 (#81). |
 | **D4** | Maven Central in 6.0? | **Optional: stay on JitPack unless the library gains users outside your own apps.** See 6.1. |
 
 ### 6.1 JitPack and Maven Central compared
@@ -280,6 +282,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|---|
 | `ContactsRepository` with `suspend`/`Flow` | A1 | L |
 | Contact labels (Google Contacts groups) in `ContactsRepository` — #40 | A10 | M |
+| Billing: sealed results and consumables, for tips in Random Contact — #71 (moved from Phase 4, D15) | A7 | M |
 | `PermissionRequester` on Activity Result APIs; remove base classes | A3 | M |
 | Typed `ActivityResultContract` contact picker; edge-to-edge and predictive back | A4, P1, P2 | L |
 
@@ -292,20 +295,19 @@ codename branch; each phase ends with a green build and a pre-release tag.
 | Review counters in private storage | S6 | S |
 | Photo `Uri` instead of `Bitmap` in models | S10 | S |
 
-### Phase 4 — New modules and billing (6.0.0-beta / rc)
+### Phase 4 — New modules (6.0.0-beta / rc)
 
 | Task | Refs | Effort |
 |---|---|---|
 | `preferences` on DataStore, with `SharedPreferences` migration | 5.3 | M |
 | `app-update` | 5.3 | M |
-| Billing: sealed results, subscriptions, fake client, purchase verification (no app uses `billing` today, so this can slip to 6.1) | A7, S2 | L |
 
 ### Phase 5 — Release (6.0.0-rc → 6.0.0)
 
 | Task | Refs | Effort |
 |---|---|---|
 | `guides/MIGRATION-v6.md`: artifact map, API before/after, the 5.x maintenance policy | D14 | L |
-| Sample app rewritten against 6.0, including billing and permissions demos | — | L |
+| Sample app rewritten against 6.0, including a tip-jar billing demo and permissions demos | — | L |
 | Migrate Random Contact against each pre-release | — | L |
 | Release automation workflow | Q6 | M |
 | Optional: Maven Central publishing with signing and POM metadata | Q3, D4 | M |
@@ -316,7 +318,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 
 | App | Main work |
 |---|---|
-| Random Contact | Replace its random-contact gateway with `ContactsRepository`; offer Google Contacts labels as a source of random contacts (random-contact#38); picker contract; drop Anko and the preferences wrapper |
+| Random Contact | Replace its random-contact gateway with `ContactsRepository`; offer Google Contacts labels as a source of random contacts (random-contact#38); picker contract; drop Anko and the preferences wrapper; a tip jar on `billing` (random-contact#59, section 11) |
 | Trip O Meter | Stays on 5.x (D12, D14). To move to 6.0 it first needs converting to Kotlin and replacing `DataBaseHelper` with Room (D5). |
 | Message Counter | None. It is dormant on Google Play and keeps its current library version. |
 
@@ -334,3 +336,52 @@ Random Contact is the first and, for now, only adopter: it uses the most-changed
 5. **Security hardening:** small, independent PRs, one per finding.
 
 After those five, tag `6.0.0-alpha.01` and migrate Random Contact against it.
+
+---
+
+## 10. Timeline
+
+Set on 2026-12-08. On that date 8 of the 27 issues were done on `nannyberry` (#52–#57, #60, #77)
+and the `review` part of #58 was merged (#80). The rest is about six L, nine M and four S tasks,
+so the milestone moved from 31 Dec 2026 to **28 Feb 2027**.
+
+| Target | Library | Random Contact | Play Console (for tips) |
+|---|---|---|---|
+| Week of 8 Dec | — | — | Payments profile, bank and tax details; choose three tip prices; check the payments policy for developer tips (**verify**) |
+| ~19 Dec | **6.0.0-alpha.01**: rest of #58, #59, #61; security fixes #65–#68 | Start #74 against the alpha | — |
+| Mid-Jan | **6.0.0-beta.01**: Phase 2 (#62, #40, #63, #64) and the billing slice (#71) | Labels (random-contact#38) and the tip jar (random-contact#59) | Upload a build with the billing library to internal testing; create the products (**verify** this is still required); add license testers |
+| Late Jan | **6.0.0-rc**: #69, #70, #72, #73, #75 | Comet beta on a testing track; test purchases; Data safety form | Products active |
+| By 28 Feb | **6.0.0** | **Comet (Random Contact 6.0)** in production with labels and tips | — |
+| 6.1 | #81: subscriptions, purchase verification, non-consumables | — | — |
+
+If the library slips, Comet ships labels first and adds the tip jar in a point release; the Play
+Console steps have lead time, so they start now either way.
+
+---
+
+## 11. Donations in Random Contact
+
+Random Contact is on Google Play, has no ads, and is the app under active development, so it is
+the first app to offer a way to support it (random-contact#59). Message Counter, the only app with
+an old donations screen, is dormant on Play.
+
+**What the user sees.** A "Support development" card on the About tab with three tips (small,
+medium, large), priced by Google Play in the user's currency, and a thank-you message. Nothing
+is unlocked or locked by tipping, and the app does not prompt for tips anywhere else.
+
+**How it works.** Each tip is a consumable in-app product, consumed as soon as the purchase
+succeeds so it can be given again. Pending purchases show as pending and are thanked when they
+complete. Payment goes through Google Play Billing: an external donation link in the Play build
+is a policy risk (**verify** the current payments policy), and Google keeps its service fee.
+
+**What the library provides (#71).** A sealed result stream instead of the 13-method handler,
+product details with localized prices, automatic consumption and pending handling, service
+reconnection, and a fake client for tests. Purchase verification is not needed because a tip
+grants nothing; it comes in 6.1 with subscriptions (#81).
+
+**Reach.** 6.0 requires Android 8.0 (D8), so the tip jar reaches only devices on 8.0 or newer;
+most Random Contact installs are on Android 13 or newer.
+
+**Other stores.** Random Contact is only on Google Play. If it is ever published on F-Droid, that
+build would use a donation link (for example Liberapay) instead of Play Billing, through a build
+flavour.
