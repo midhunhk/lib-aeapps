@@ -76,19 +76,3 @@ public class com/ae/apps/lib/custom/views/RoundedImageView : androidx/appcompat/
 	protected fun onDraw (Landroid/graphics/Canvas;)V
 }
 
-public abstract interface class com/ae/apps/lib/review/AppReview {
-	public abstract fun launchAppReviewFlow (Landroid/app/Activity;)V
-	public abstract fun userInteractionEvent (Landroid/content/Context;)V
-}
-
-public class com/ae/apps/lib/review/AppReviewImpl : com/ae/apps/lib/review/AppReview {
-	protected static final field PREF_KEY_TIMES_PROMPTED Ljava/lang/String;
-	protected static final field PREF_KEY_USER_INTERACTION_COUNT Ljava/lang/String;
-	protected field preferences Landroid/content/SharedPreferences;
-	protected fun conditionsMetForShowingReview (Landroid/content/Context;)Z
-	public static fun getInstance ()Lcom/ae/apps/lib/review/AppReview;
-	protected fun getReviewRequestThreshold ()I
-	public fun launchAppReviewFlow (Landroid/app/Activity;)V
-	public fun userInteractionEvent (Landroid/content/Context;)V
-}
-

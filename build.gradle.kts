@@ -29,6 +29,7 @@ dependencies {
         ":runtime-permissions",
         ":multi-contact",
         ":billing-client",
+        ":review",
         ":mocks",
     ).forEach { module ->
         dokka(project(module))

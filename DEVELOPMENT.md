@@ -34,6 +34,7 @@ lib-aeapps/
 │   ├── runtime-permissions/
 │   ├── multi-contact/
 │   ├── billing-client/
+│   ├── review/
 │   ├── mocks/
 │   └── aeapps/                Umbrella artifact, no code of its own
 │
@@ -76,15 +77,16 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
-| `:core` | `core` | `com.ae.apps.lib.core` | Java | Models (`ContactInfo`, `MessageInfo`, `PhoneNumberInfo`), custom views, `ToolBarBaseActivity`, in-app review, shared drawables/colours/dimens |
+| `:core` | `core` | `com.ae.apps.lib.core` | Java | Models (`ContactInfo`, `MessageInfo`, `PhoneNumberInfo`), custom views, `ToolBarBaseActivity`, shared drawables/colours/dimens |
 | `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Java | Static helpers for intents, dialogs, telephony, package checks |
 | `:contacts-api` | `contacts-api` | `com.ae.apps.lib.contacts_api` | Java | `ContactsApiGateway` and implementation |
 | `:sms-api` | `sms-api` | `com.ae.apps.lib.sms_api` | Java | `SmsApiGateway` and implementation |
 | `:runtime-permissions` | `runtime-permissions` | `com.ae.apps.lib.runtime_permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
 | `:multi-contact` | `multi-contact` | `com.ae.apps.lib.multi_contact` | Java | Multi-select contact picker base Activity, layouts |
 | `:billing-client` | `billing-client` | `com.ae.apps.lib.billing_client` | Kotlin | `AeBillingClient` over Play Billing 8 |
+| `:review` | `review` | `com.ae.apps.lib.review` | Java | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing-client`, the only modules with a Google Play dependency) |
 | `:mocks` | `mocks` | `com.ae.apps.lib.mocks` | Kotlin | Fake contacts and messages, mock names in en/es/fr |
-| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on all eight modules above |
+| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on all nine modules above |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java | Demo app |
 
 Two naming details worth knowing:
@@ -109,22 +111,24 @@ core  ◄── contacts-api
 utilities            (no module dependencies)
 runtime-permissions  (no module dependencies)
 billing-client       (no module dependencies)
+review               (no module dependencies)
 
-aeapps ──► all eight (api)
+aeapps ──► all nine (api)
 sample ──► core, contacts-api, sms-api, runtime-permissions, utilities, multi-contact
 ```
 
 This is the graph from 5.1. In 5.0, `contacts-api`, `multi-contact` and `runtime-permissions`
 also depended on `utilities`, and `runtime-permissions` and `database-helpers` on `core`; those
 dependencies were unused and were removed. 6.0 removed the `database-helpers` module (#57); use
-Room instead.
+Room instead. 6.0 also moved the in-app review classes out of `core` into `review`, so
+`core` and the modules built on it have no Google Play dependency.
 
 All module-to-module edges are `api`, so they appear as compile-scope dependencies in the
 published POMs and a consumer of `contacts-api` gets `core` automatically. Third-party libraries
 that appear in a module's public API are `api` as well; the rest are `implementation`.
 
 **What goes where.** `core` holds what other modules are built on: the shared models, custom
-views, `ToolBarBaseActivity`, in-app review and shared resources. `utilities` holds stand-alone
+views, `ToolBarBaseActivity` and shared resources. `utilities` holds stand-alone
 static helpers that apps call directly. A library module should depend on `utilities` only if
 it uses one of those helpers, and on `core` only if it uses a model, view or resource from it.
 
@@ -175,7 +179,7 @@ it (for example `mockito-kotlin` for Kotlin tests, or `project(":mocks")`). See 
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `contacts-api`, `sms-api`, `runtime-permissions`, `utilities`, `billing-client`, `mocks` | `core`, `multi-contact`, `aeapps`, `sample` |
+| `contacts-api`, `sms-api`, `runtime-permissions`, `utilities`, `billing-client`, `mocks` | `core`, `multi-contact`, `review`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.
@@ -458,7 +462,7 @@ component, set up by the convention plugin:
 ```
 groupId    = aeapps.group (com.github.midhunhk.lib-aeapps)
 artifactId = the project name: core | utilities | contacts-api | sms-api | runtime-permissions |
-             multi-contact | billing-client | mocks | aeapps
+             multi-contact | billing-client | review | mocks | aeapps
 version    = aeapps.version
 ```
 
