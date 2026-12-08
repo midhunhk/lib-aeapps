@@ -320,10 +320,32 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|
 | Random Contact | Replace its random-contact gateway with `ContactsRepository`; offer Google Contacts labels as a source of random contacts (random-contact#38); picker contract; drop Anko and the preferences wrapper; a tip jar on `billing` (random-contact#59, section 11) |
 | Trip O Meter | Stays on 5.x (D12, D14). To move to 6.0 it first needs converting to Kotlin and replacing `DataBaseHelper` with Room (D5). |
-| Message Counter | None. It is dormant on Google Play and keeps its current library version. |
+| Message Counter | None. Unpublished from Google Play on 2026-12-08 and distributed outside Play; it keeps 5.1 (`sms-api` is not ported, D10). |
+| Keep in Touch (new) | Built on 6.0 after its release. Needs contact lookup keys (#83), labels (#40), the picker contract, `permissions`, `preferences` and `billing`. See [KEEP-IN-TOUCH-PLAN.md](KEEP-IN-TOUCH-PLAN.md). |
 
-Random Contact is the first and, for now, only adopter: it uses the most-changed modules
-(contacts, picker, permissions) and is already Kotlin.
+Random Contact is the first adopter: it uses the most-changed modules (contacts, picker,
+permissions) and is already Kotlin. Keep in Touch is the second, designed for 6.0 from the start.
+
+### 8.1 Monetization across the apps
+
+Agreed 2026-12-08. Tips through Play Billing inside Play apps; a plain donation link outside Play.
+No ads in any app.
+
+| App | Plan |
+|---|---|
+| Random Contact | Tip jar with three consumable tips; nothing is unlocked by tipping (section 11, random-contact#59). First real user of `billing` (#71) |
+| Trip O Meter | After 4.0 (Kotlin rewrite): a one-time upgrade, for example CSV/PDF export, several currencies per trip, settle-up summaries |
+| Message Counter | Donations by plain link (Ko-fi, Liberapay or GitHub Sponsors), no SDK, since it is distributed outside Play. It is the only app that has received real donations |
+| Sticker app | Tip jar or premium packs (its Phase 5), only after new sticker content (its Phase 3) |
+| Keep in Touch | Tip jar, plus a one-time Supporter purchase (widget, themes) once non-consumables are available (#81, 6.1); everything needed to keep in touch stays free |
+| PNR Status | **Unpublished from Google Play on 2026-12-08.** Not maintained; no further work |
+
+Inside a Play app, links to outside donation pages may conflict with Play's Payments policy, so
+Play builds use Play Billing only.
+
+A shared support helper (#84) would save each app building the same screen: a tip jar on top of
+#71 (and #81 for a Supporter purchase), and a donation-link card for builds outside Play. Random
+Contact's own tip card (random-contact#59) does not wait for it.
 
 ---
 
@@ -363,7 +385,7 @@ Console steps have lead time, so they start now either way.
 
 Random Contact is on Google Play, has no ads, and is the app under active development, so it is
 the first app to offer a way to support it (random-contact#59). Message Counter, the only app with
-an old donations screen, is dormant on Play.
+an old donations screen, was unpublished from Play on 2026-12-08 (section 8.1).
 
 **What the user sees.** A "Support development" card on the About tab with three tips (small,
 medium, large), priced by Google Play in the user's currency, and a thank-you message. Nothing
