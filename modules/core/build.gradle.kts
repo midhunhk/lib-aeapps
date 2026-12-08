@@ -63,8 +63,6 @@ dependencies {
     // Exposed in the public API of this module
     api(Libs.AndroidX.APPCOMPAT)
     api(Libs.AndroidX.RECYCLER_VIEW)
-    implementation(Libs.AndroidX.PREFERENCE)
-    implementation(Libs.GooglePlay.IN_APP_REVIEW)
 
     testImplementation (project(":mocks"))
 }

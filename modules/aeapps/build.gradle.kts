@@ -68,6 +68,7 @@ dependencies {
     api (project(":database-helpers"))
     api (project(":runtime-permissions"))
     api (project(":billing-client"))
+    api (project(":review"))
     api (project(":sms-api"))
     api (project(":utilities"))
 

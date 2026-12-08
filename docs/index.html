@@ -104,7 +104,7 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                 <article class="card">
                     <span class="artifact">core</span>
                     <h3>Core</h3>
-                    <p>Shared models, custom views, a toolbar base activity, in-app reviews and common resources.</p>
+                    <p>Shared models, custom views, a toolbar base activity and common resources.</p>
                 </article>
                 <article class="card">
                     <span class="artifact">utilities</span>
@@ -140,6 +140,11 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <p>A lifecycle-aware wrapper around Google Play Billing Library 8 for one-time products.</p>
                 </article>
                 <article class="card">
+                    <span class="artifact">review</span>
+                    <h3>In-app review</h3>
+                    <p>Ask for a Google Play rating after enough positive interactions, using Play In-App Review.</p>
+                </article>
+                <article class="card">
                     <span class="artifact">database-helpers</span>
                     <h3>Database helpers</h3>
                     <p>SQLite helpers, including one that ships a prebuilt database from assets.</p>
@@ -153,8 +158,8 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
             </div>
 
             <figure class="diagram">
-                <svg viewBox="0 0 760 250" role="img" aria-labelledby="diagram-title">
-                    <title id="diagram-title">Module dependencies: contacts-api, multi-contact, sms-api and mocks depend on core; utilities, runtime-permissions, database-helpers and billing-client have no module dependencies.</title>
+                <svg viewBox="0 0 760 298" role="img" aria-labelledby="diagram-title">
+                    <title id="diagram-title">Module dependencies: contacts-api, multi-contact, sms-api and mocks depend on core; utilities, runtime-permissions, database-helpers, billing-client and review have no module dependencies.</title>
                     <defs>
                         <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
@@ -181,10 +186,11 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <g class="node"><rect x="590" y="72" width="150" height="36" rx="8"/><text x="665" y="90">permissions</text></g>
                     <g class="node"><rect x="590" y="120" width="150" height="36" rx="8"/><text x="665" y="138">db-helpers</text></g>
                     <g class="node"><rect x="590" y="168" width="150" height="36" rx="8"/><text x="665" y="186">billing-client</text></g>
-                    <text class="caption-text" x="665" y="230" text-anchor="middle">no module dependencies</text>
+                    <g class="node"><rect x="590" y="216" width="150" height="36" rx="8"/><text x="665" y="234">review</text></g>
+                    <text class="caption-text" x="665" y="278" text-anchor="middle">no module dependencies</text>
                 </svg>
                 <figcaption>
-                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all nine.
+                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all ten.
                     “permissions” is <code>runtime-permissions</code> and “db-helpers” is <code>database-helpers</code>.
                 </figcaption>
             </figure>

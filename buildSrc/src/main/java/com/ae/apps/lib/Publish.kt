@@ -15,5 +15,6 @@ object ArtifactId {
     const val MOCKS = "mocks"
     const val UTILITIES = "utilities"
     const val BILLING_CLIENT = "billing-client"
+    const val REVIEW = "review"
     const val AEAPPS = "aeapps"
 }

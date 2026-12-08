@@ -1,5 +1,11 @@
 # Version History
 
+## Version 6.0 (Unreleased)
+#### Version 6.0.0 [Unreleased]
+- review: new module with the in-app review classes (`AppReview`, `AppReviewImpl`), moved out of `core`. Package `com.ae.apps.lib.review` is unchanged
+  - `core` (and every module that depends on it) no longer brings in Google Play In-App Review, Play services or `androidx.preference`, so apps without proprietary dependencies (e.g. for F-Droid) no longer need to exclude `com.google.android.play`
+  - Apps that use `AppReviewImpl` through `core` must add `com.github.midhunhk.lib-aeapps:review`. Apps that use the `aeapps` artifact are not affected
+
 ## Version 5.1 (Mulberry)
 #### Version 5.1.0 [Nov 2026]
 - lib: remove module dependencies that the code does not use: 

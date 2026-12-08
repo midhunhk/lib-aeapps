@@ -35,6 +35,7 @@ lib-aeapps/
 │   ├── multi-contact/
 │   ├── database-helpers/
 │   ├── billing-client/
+│   ├── review/
 │   ├── mocks/
 │   └── aeapps/                Umbrella artifact, no code of its own
 │
@@ -77,7 +78,7 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
-| `:core` | `core` | `com.ae.apps.lib.core` | Java | Models (`ContactInfo`, `MessageInfo`, `PhoneNumberInfo`), custom views, `ToolBarBaseActivity`, in-app review, shared drawables/colours/dimens |
+| `:core` | `core` | `com.ae.apps.lib.core` | Java | Models (`ContactInfo`, `MessageInfo`, `PhoneNumberInfo`), custom views, `ToolBarBaseActivity`, shared drawables/colours/dimens |
 | `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Java | Static helpers for intents, dialogs, telephony, package checks |
 | `:contacts-api` | `contacts-api` | `com.ae.apps.lib.contacts_api` | Java | `ContactsApiGateway` and implementation |
 | `:sms-api` | `sms-api` | `com.ae.apps.lib.sms_api` | Java | `SmsApiGateway` and implementation |
@@ -85,8 +86,9 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 | `:multi-contact` | `multi-contact` | `com.ae.apps.lib.multi_contact` | Java | Multi-select contact picker base Activity, layouts |
 | `:database-helpers` | `database-helpers` | `com.ae.apps.lib.database_helpers` | Java + Kotlin | `DataBaseHelper` (deprecated), `CopiedDataBaseHelper` |
 | `:billing-client` | `billing-client` | `com.ae.apps.lib.billing_client` | Kotlin | `AeBillingClient` over Play Billing 8 |
+| `:review` | `review` | `com.ae.apps.lib.review` | Java | `AppReview`, `AppReviewImpl` over Play In-App Review (the only module besides `billing-client` with a Google Play dependency) |
 | `:mocks` | `mocks` | `com.ae.apps.lib.mocks` | Kotlin | Fake contacts and messages, mock names in en/es/fr |
-| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on all nine modules above |
+| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on all ten modules above |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java | Demo app |
 
 Two naming details worth knowing:
@@ -112,8 +114,9 @@ utilities            (no module dependencies)
 runtime-permissions  (no module dependencies)
 database-helpers     (no module dependencies)
 billing-client       (no module dependencies)
+review               (no module dependencies)
 
-aeapps ──► all nine (api)
+aeapps ──► all ten (api)
 sample ──► core, contacts-api, sms-api, runtime-permissions, utilities, multi-contact
 ```
 
@@ -126,7 +129,7 @@ published POMs and a consumer of `contacts-api` gets `core` automatically. Third
 that appear in a module's public API are `api` as well; the rest are `implementation`.
 
 **What goes where.** `core` holds what other modules are built on: the shared models, custom
-views, `ToolBarBaseActivity`, in-app review and shared resources. `utilities` holds stand-alone
+views, `ToolBarBaseActivity` and shared resources. `utilities` holds stand-alone
 static helpers that apps call directly. A library module should depend on `utilities` only if
 it uses one of those helpers, and on `core` only if it uses a model, view or resource from it.
 
@@ -284,7 +287,7 @@ The generated files are git-ignored, so running `updateSite` locally leaves the 
 clean, except that `updateSiteVersion` may change the version line in `docs/index.html`. Commit
 that change or not, as you like: the published page always gets its version from `Publish.kt`.
 
-Dokka is configured in the root [build.gradle.kts](build.gradle.kts). It documents the nine
+Dokka is configured in the root [build.gradle.kts](build.gradle.kts). It documents the ten
 library modules (not `sample` or the empty `aeapps` umbrella), Java and Kotlin together, public
 and protected members only, and hides members inherited from Android framework classes. The root
 script also works around two Dokka limitations with this project: Java-only Android modules get
@@ -318,7 +321,7 @@ component, with coordinates taken from `Publish.kt`:
 ```
 groupId    = com.github.midhunhk.lib-aeapps
 artifactId = core | utilities | contacts-api | sms-api | runtime-permissions |
-             multi-contact | database-helpers | billing-client | mocks | aeapps
+             multi-contact | database-helpers | billing-client | review | mocks | aeapps
 version    = Publish.VERSION_STRING
 ```
 

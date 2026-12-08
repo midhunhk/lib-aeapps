@@ -26,6 +26,7 @@ dependencies {
     dokka(project(":multi-contact"))
     dokka(project(":database-helpers"))
     dokka(project(":billing-client"))
+    dokka(project(":review"))
     dokka(project(":mocks"))
 }
 
