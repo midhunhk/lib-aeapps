@@ -225,7 +225,7 @@ Things that are easy to miss:
 | Tool | Version |
 |---|---|
 | Gradle | 9.6.0 |
-| Android Gradle Plugin | 9.5.2 |
+| Android Gradle Plugin | 9.5.3 |
 | Kotlin | 2.4.21 |
 | ktlint | 1.8.0 (Gradle plugin 14.2.0) |
 | compileSdk | 37 |

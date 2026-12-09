@@ -4,7 +4,7 @@
 #### Version 6.0.0 [Unreleased]
 - lib: start of the 6.0 development line; see `guides/RELEASE-PLAN-v6.md` for the planned changes
 - review: new module with the in-app review classes (`AppReview`, `AppReviewImpl`), moved out of `core`; the package `com.ae.apps.lib.review` is unchanged. `core`, and every module that depends on it, no longer brings in Google Play In-App Review, Play services or `androidx.preference`, so apps without proprietary dependencies (for example on F-Droid) no longer need to exclude `com.google.android.play`. Apps that use `AppReviewImpl` through `core` must add the `review` artifact; apps that use `aeapps` are not affected
-- agp: upgrade to 9.5.2
+- agp: upgrade to 9.5.3
 - core: removed `SimpleGraphView` and `ColorThemes`, which no app uses, and the LG hardware menu-key workaround (`onKeyDown`/`onKeyUp`) in `ToolBarBaseActivity` (#60)
 - utilities: removed duplicate helpers; use `CommonUtils.isPackageInstalled` instead of `checkIfPackageIsInstalled` and `isPackageInstalled2`, and `CommonUtils.launchWebPage` instead of `MobileNetworkUtils.launchWebPage` (#60)
 - lib: Android lint fails on any warning not recorded in the module's `lint-baseline.xml`; ktlint checks Kotlin style in CI (#77)

@@ -9,7 +9,7 @@ targetSdk = "37"
 jvmTarget = "17"
 
 # Plugins
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.21"
 dokka = "2.3.0"
 kover = "0.9.11"
