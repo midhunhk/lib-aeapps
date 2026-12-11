@@ -9,13 +9,29 @@ public class com/ae/apps/lib/common/utils/CommonUtils {
 	public static fun truncateString (Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class com/ae/apps/lib/common/utils/ContactActionResult : java/lang/Enum {
+	public static final field INVALID Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final field NOT_PERMITTED Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final field NO_APP Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final field STARTED Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static fun values ()[Lcom/ae/apps/lib/common/utils/ContactActionResult;
+}
+
+public final class com/ae/apps/lib/common/utils/ContactActions {
+	public static final fun callNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final fun dialNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final fun openContactData (Landroid/content/Context;J)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final fun showContact (Landroid/content/Context;J)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final fun textNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+}
+
 public class com/ae/apps/lib/common/utils/ContactUtils {
 	public fun <init> ()V
 	public static fun checkIfPhoneNumberExists (Ljava/util/List;Ljava/lang/String;)Z
 	public static fun cleanupPhoneNumber (Ljava/lang/String;)Ljava/lang/String;
-	public static fun openWhatsAppContact (Landroid/content/Context;Ljava/lang/String;)V
 	public static fun sendWhatsAppMethod (Landroid/content/Context;Ljava/lang/String;)V
-	public static fun showContactInAddressBook (Landroid/content/Context;Ljava/lang/String;)V
 }
 
 public class com/ae/apps/lib/common/utils/DialogUtils {
@@ -23,16 +39,6 @@ public class com/ae/apps/lib/common/utils/DialogUtils {
 	public static fun showCustomViewDialog (Landroid/content/Context;Landroid/view/LayoutInflater;II)V
 	public static fun showMaterialInfoDialog (Landroid/content/Context;III)V
 	public static fun showWithMessageAndOkButton (Landroid/content/Context;III)V
-}
-
-public class com/ae/apps/lib/common/utils/MobileNetworkUtils {
-	public static final field ADDRESS Ljava/lang/String;
-	public static final field SMSTO Ljava/lang/String;
-	public static final field TEL Ljava/lang/String;
-	public fun <init> ()V
-	public static fun callContact (Landroid/content/Context;Ljava/lang/String;)V
-	public static fun dialContact (Landroid/content/Context;Ljava/lang/String;)V
-	public static fun textContact (Landroid/content/Context;Ljava/lang/String;)V
 }
 
 public final class com/ae/apps/lib/common/utils/OpenWebPageResult : java/lang/Enum {
@@ -61,7 +67,7 @@ public class com/ae/apps/lib/common/utils/intents/EmailIntentBuilder {
 	public fun body (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
 	public fun get ()Landroid/content/Intent;
 	public fun subject (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
-	public fun to (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
+	public fun to ([Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
 }
 
 public class com/ae/apps/lib/common/utils/intents/IntentUtils {

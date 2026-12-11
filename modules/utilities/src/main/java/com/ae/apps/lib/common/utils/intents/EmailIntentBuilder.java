@@ -20,10 +20,15 @@ import android.content.Intent;
 import android.net.Uri;
 
 /**
- * Helps to build an intent for sending an email
+ * Builds an intent that opens a new email in a mail app.
+ * <p>
+ * The intent is {@code ACTION_SENDTO} with a {@code mailto:} address, so only mail apps offer to
+ * handle it, and the recipients go in {@code EXTRA_EMAIL} as an array, which is what mail apps
+ * read. Start it with {@code startActivity}; it throws {@code ActivityNotFoundException} when no
+ * mail app is installed.
  */
 public class EmailIntentBuilder {
-    private String mTo;
+    private String[] mTo;
     private String mSubject;
     private String mBody;
 
@@ -34,12 +39,12 @@ public class EmailIntentBuilder {
     }
 
     /**
-     * set the to address
+     * Sets the recipients
      *
-     * @param to to address
+     * @param to one or more email addresses
      * @return this instance
      */
-    public EmailIntentBuilder to(String to) {
+    public EmailIntentBuilder to(String... to) {
         mTo = to;
         return this;
     }
@@ -72,11 +77,10 @@ public class EmailIntentBuilder {
      * @return the intent
      */
     public Intent get() {
-        Intent intent = new Intent(Intent.ACTION_SENDTO);
-        intent.setType("text/html");
-        if (null != mTo) {
-            intent.setData(Uri.parse("mailto:" + mTo));
-            intent.putExtra(Intent.EXTRA_EMAIL, mTo);
+        // No type: setting one with setData would clear the mailto: data, and the other way round
+        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"));
+        if (null != mTo && mTo.length > 0) {
+            intent.putExtra(Intent.EXTRA_EMAIL, mTo.clone());
         }
         if (mSubject != null) intent.putExtra(Intent.EXTRA_SUBJECT, mSubject);
         if (null != mBody) intent.putExtra(Intent.EXTRA_TEXT, mBody);
