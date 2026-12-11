@@ -292,7 +292,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|---|
 | Safe `openWebPage` (http/https only, Custom Tabs, no crash) — done (#65) | S1 | S |
 | `ContentUris` for contact data URIs; `ACTION_DIAL` default; `EmailIntentBuilder` fix — done (#66) | S4, S5, S9 | S |
-| Review counters in private storage | S6 | S |
+| Review counters in private storage — done (#67), in the library's own `SharedPreferences` file; can move to the `preferences` module once it exists | S6 | S |
 | Photo `Uri` instead of `Bitmap` in models | S10 | S |
 
 ### Phase 4 — New modules (6.0.0-beta / rc)
