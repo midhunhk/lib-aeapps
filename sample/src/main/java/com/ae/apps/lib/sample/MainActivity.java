@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ae.apps.lib.common.utils.DialogUtils;
-import com.ae.apps.lib.common.utils.intents.IntentUtils;
+import com.ae.apps.lib.common.utils.WebPages;
 import com.ae.apps.lib.custom.views.EmptyRecyclerView;
 import com.ae.apps.lib.sample.adapters.FeaturesRecyclerViewAdapter;
 import com.ae.apps.lib.sample.features.Features;
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity
                     R.string.menu_about);
             return true;
         } else if (id == R.id.action_source) {
-            startActivity(IntentUtils.getUriIntent(this, getString(R.string.url_github_source)));
+            WebPages.openWebPage(this, getString(R.string.url_github_source));
             return true;
         }
         return super.onOptionsItemSelected(item);

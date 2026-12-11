@@ -3,6 +3,7 @@
 ## Version 6.0 (Nannyberry)
 #### Version 6.0.0 [Unreleased]
 - lib: start of the 6.0 development line; see `guides/RELEASE-PLAN-v6.md` for the planned changes
+- utilities: new `openWebPage(context, url)` (`WebPages.openWebPage` from Java) opens only `http` and `https` addresses, only in apps that accept web links from other apps, and returns `OPENED`, `NOT_A_WEB_ADDRESS` or `NO_BROWSER` instead of crashing when no browser is installed. It can open the page in a Custom Tab. `CommonUtils.launchWebPage` and `IntentUtils.getUriIntent`, which opened any link including `intent:`, `file:` and `content:`, are removed. `utilities` now depends on `androidx.browser` (#65)
 - review: new module with the in-app review classes (`AppReview`, `AppReviewImpl`), moved out of `core`; the package `com.ae.apps.lib.review` is unchanged. `core`, and every module that depends on it, no longer brings in Google Play In-App Review, Play services or `androidx.preference`, so apps without proprietary dependencies (for example on F-Droid) no longer need to exclude `com.google.android.play`. Apps that use `AppReviewImpl` through `core` must add the `review` artifact; apps that use `aeapps` are not affected
 - agp: upgrade to 9.5.3
 - core: removed `SimpleGraphView` and `ColorThemes`, which no app uses, and the LG hardware menu-key workaround (`onKeyDown`/`onKeyUp`) in `ToolBarBaseActivity` (#60)

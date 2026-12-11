@@ -290,7 +290,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 
 | Task | Refs | Effort |
 |---|---|---|
-| Safe `openWebPage` (http/https only, Custom Tabs, no crash) | S1 | S |
+| Safe `openWebPage` (http/https only, Custom Tabs, no crash) — done (#65) | S1 | S |
 | `ContentUris` for contact data URIs; `ACTION_DIAL` default; `EmailIntentBuilder` fix | S4, S5, S9 | S |
 | Review counters in private storage | S6 | S |
 | Photo `Uri` instead of `Bitmap` in models | S10 | S |

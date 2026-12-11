@@ -18,10 +18,8 @@
 package com.ae.apps.lib.common.utils;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -134,18 +132,6 @@ public class CommonUtils {
                 ViewGroup.LayoutParams.MATCH_PARENT,Gravity.CENTER_HORIZONTAL| Gravity.CENTER_VERTICAL);
         layout.setLayoutParams(lp);
         return layout;
-    }
-
-    /**
-     * Opens a web page in the default browser
-     *
-     * @param context the context
-     * @param webPageUrl the URL to open
-     */
-    public static void launchWebPage(final Context context, final String webPageUrl){
-        final Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(webPageUrl));
-        context.startActivity(intent);
     }
 
 }

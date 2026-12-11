@@ -18,7 +18,6 @@ package com.ae.apps.lib.common.utils.intents;
 
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 
 /**
  * Helper functions for handling intents
@@ -47,19 +46,6 @@ public class IntentUtils {
         shareIntent.putExtra(Intent.EXTRA_TITLE, context.getString(titleResourceId));
         shareIntent.putExtra(Intent.EXTRA_SUBJECT, context.getString(subjectResourceId));
         return shareIntent;
-    }
-
-    /**
-     * Creates an intent for URI
-     *
-     * @param context context
-     * @param url     url
-     * @return intent
-     */
-    public static Intent getUriIntent(final Context context, final String url) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(url));
-        return intent;
     }
 
 }
