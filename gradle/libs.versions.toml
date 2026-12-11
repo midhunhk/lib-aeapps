@@ -20,6 +20,7 @@ ktlint = "1.8.0"
 
 # AndroidX
 androidx-appcompat = "1.8.0"
+androidx-browser = "1.10.0"
 androidx-core = "1.19.1"
 androidx-fragment = "1.9.1"
 androidx-recyclerview = "1.4.0"
@@ -38,6 +39,7 @@ mockito-kotlin = "6.4.0"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+androidx-browser = { module = "androidx.browser:browser", version.ref = "androidx-browser" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
 androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidx-fragment" }
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "androidx-recyclerview" }

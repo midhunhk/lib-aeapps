@@ -6,7 +6,6 @@ public class com/ae/apps/lib/common/utils/CommonUtils {
 	public static fun formatTimeStamp (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 	public static fun isFirstInstall (Landroid/content/Context;)Z
 	public static fun isPackageInstalled (Ljava/lang/String;Landroid/content/Context;)Z
-	public static fun launchWebPage (Landroid/content/Context;Ljava/lang/String;)V
 	public static fun truncateString (Ljava/lang/String;)Ljava/lang/String;
 }
 
@@ -36,9 +35,25 @@ public class com/ae/apps/lib/common/utils/MobileNetworkUtils {
 	public static fun textContact (Landroid/content/Context;Ljava/lang/String;)V
 }
 
+public final class com/ae/apps/lib/common/utils/OpenWebPageResult : java/lang/Enum {
+	public static final field NOT_A_WEB_ADDRESS Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static final field NO_BROWSER Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static final field OPENED Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static fun values ()[Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+}
+
 public class com/ae/apps/lib/common/utils/ValueComparator : java/util/Comparator {
 	public fun <init> (Ljava/util/Map;)V
 	public fun compare (Ljava/lang/Object;Ljava/lang/Object;)I
+}
+
+public final class com/ae/apps/lib/common/utils/WebPages {
+	public static final fun isWebAddress (Ljava/lang/String;)Z
+	public static final fun openWebPage (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static final fun openWebPage (Landroid/content/Context;Ljava/lang/String;Z)Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
+	public static synthetic fun openWebPage$default (Landroid/content/Context;Ljava/lang/String;ZILjava/lang/Object;)Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
 }
 
 public class com/ae/apps/lib/common/utils/intents/EmailIntentBuilder {
@@ -52,6 +67,5 @@ public class com/ae/apps/lib/common/utils/intents/EmailIntentBuilder {
 public class com/ae/apps/lib/common/utils/intents/IntentUtils {
 	public fun <init> ()V
 	public static fun getShareIntent (Landroid/content/Context;III)Landroid/content/Intent;
-	public static fun getUriIntent (Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 }
 
