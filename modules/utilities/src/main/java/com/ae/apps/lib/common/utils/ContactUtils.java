@@ -18,18 +18,16 @@
 package com.ae.apps.lib.common.utils;
 
 import android.content.ActivityNotFoundException;
+import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
-import android.net.Uri;
 import android.provider.ContactsContract;
 import androidx.annotation.NonNull;
 import android.widget.Toast;
 
 import java.util.List;
-
-import static android.net.Uri.withAppendedPath;
 
 /**
  * Helper methods for Contact
@@ -37,7 +35,6 @@ import static android.net.Uri.withAppendedPath;
 public class ContactUtils {
 
     private static final String WHATSAPP_ID_SUFFIX = "@s.whatsapp.net";
-    private static final String CONTENT_CONTACTS_DATA = "content://com.android.contacts/data/";
 
     /**
      * Checks whether the numberToCheck is present in the supplied list
@@ -69,38 +66,6 @@ public class ContactUtils {
     }
 
     /**
-     * Shows this contact in the Android's Contact Manager
-     *
-     * @param context   the context
-     * @param contactId contactId
-     */
-    public static void showContactInAddressBook(Context context, String contactId) {
-        if (null != contactId) {
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-
-            Uri uri = withAppendedPath(ContactsContract.Contacts.CONTENT_URI, contactId);
-            intent.setData(uri);
-
-            context.startActivity(intent);
-        }
-    }
-
-    /**
-     * Tries to open a WhatsApp Contact
-     *
-     * @param context   the context
-     * @param contactId the contact id
-     */
-    public static void openWhatsAppContact(final Context context, String contactId) {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.contacts/data/" + contactId));
-        try {
-            context.startActivity(i);
-        } catch (ActivityNotFoundException ex) {
-            Toast.makeText(context, ex.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    /**
      * This method opens the conversation screen for the contact
      * The number should have the Country code prefixed when it was saved,
      * else whatsapp will not open
@@ -124,7 +89,8 @@ public class ContactUtils {
                         Toast.LENGTH_LONG).show();
                 return;
             }
-            Intent sendIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(CONTENT_CONTACTS_DATA + cursor.getString(0)));
+            Intent sendIntent = new Intent(Intent.ACTION_VIEW,
+                    ContentUris.withAppendedId(ContactsContract.Data.CONTENT_URI, cursor.getLong(0)));
             PackageManager packageManager = context.getPackageManager();
             if (null == sendIntent.resolveActivity(packageManager)) {
                 Toast.makeText(context, "No Activity to handle this Intent", Toast.LENGTH_SHORT).show();
