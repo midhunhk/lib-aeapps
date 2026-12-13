@@ -78,15 +78,15 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
-| `:models` | `models` | `com.ae.apps.lib.models` | Java | `ContactInfo`, `MessageInfo`, `PhoneNumberInfo`. No AndroidX UI or Google Play dependencies |
+| `:models` | `models` | `com.ae.apps.lib.models` | Kotlin | Immutable data classes `ContactInfo` and `PhoneNumber`. No AndroidX UI or Google Play dependencies |
 | `:ui` | `ui` | `com.ae.apps.lib.ui` | Java | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, shared drawables, colours, dimensions and animators |
-| `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Java, Kotlin | Helpers for dialogs and package checks; safe `openWebPage` and contact actions |
+| `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Kotlin | Functions grouped by topic: `WebPages`, `ContactActions`, `PhoneNumbers`, `Packages`, `Dialogs`, `TextFormatting`, `Views`, `Intents` |
 | `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Java | `ContactsApiGateway` and implementation |
 | `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Java | Multi-select contact picker base Activity, layouts |
 | `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
 | `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
 | `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
-| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testMessage`, `testMessages`); fakes for each repository as they are added. For `testImplementation` only; not in `aeapps` |
+| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`); fakes for each repository as they are added. For `testImplementation` only; not in `aeapps` |
 | `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eight production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java | Demo app |
 
@@ -183,7 +183,7 @@ it (for example `mockito-kotlin` for Kotlin tests, or `project(":testing")`). Se
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `contacts`, `permissions`, `utilities`, `billing`, `review`, `testing` | `models`, `ui`, `contacts-picker`, `aeapps`, `sample` |
+| `models`, `contacts`, `permissions`, `utilities`, `billing`, `review`, `testing` | `ui`, `contacts-picker`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.

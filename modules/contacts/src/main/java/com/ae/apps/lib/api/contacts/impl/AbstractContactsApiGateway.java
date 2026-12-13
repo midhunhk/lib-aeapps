@@ -164,16 +164,34 @@ public abstract class AbstractContactsApiGateway implements ContactsApiGateway {
      */
     protected boolean hasMultiplePhoneNumbers(ContactInfo contactInfo) {
         return contactInfo.hasPhoneNumber()
-                && null != contactInfo.getPhoneNumbersList()
-                && contactInfo.getPhoneNumbersList().size() > 1;
+                && null != contactInfo.getPhoneNumbers()
+                && contactInfo.getPhoneNumbers().size() > 1;
     }
 
-    protected void updateWithPhoneDetails(final ContactInfo contactInfo) {
-        if (contactInfo.getPhoneNumbersList() == null && contactInfo.hasPhoneNumber()) {
+    /**
+     * Returns the contact with its phone numbers read, if it has any and they were not read yet.
+     */
+    protected ContactInfo withPhoneDetails(final ContactInfo contactInfo) {
+        if (contactInfo.getPhoneNumbers() == null && contactInfo.hasPhoneNumber()) {
             Cursor phoneCursor = contentResolver.query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
                     null, SELECT_WITH_CONTACT_ID, new String[]{contactInfo.getId()},
                     null);
-            contactInfo.setPhoneNumbersList(ContactsApiUtils.createPhoneNumberList(phoneCursor, resources));
+            return contactInfo.copy(contactInfo.getId(), contactInfo.getName(), contactInfo.hasPhoneNumber(),
+                    ContactsApiUtils.createPhoneNumberList(phoneCursor, resources), contactInfo.getPicture());
+        }
+        return contactInfo;
+    }
+
+    /**
+     * Replaces the cached contact that has the same id, so later reads get the added details.
+     */
+    protected void replaceCachedContact(final ContactInfo contactInfo) {
+        final List<ContactInfo> cached = contacts;
+        for (int i = 0; i < cached.size(); i++) {
+            if (cached.get(i).getId().equals(contactInfo.getId())) {
+                cached.set(i, contactInfo);
+                return;
+            }
         }
     }
 

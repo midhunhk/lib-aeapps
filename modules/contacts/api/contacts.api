@@ -27,8 +27,9 @@ public abstract class com/ae/apps/lib/api/contacts/impl/AbstractContactsApiGatew
 	public fun initialize (Lcom/ae/apps/lib/api/contacts/types/ContactInfoFilterOptions;)V
 	public fun initializeAsync (Lcom/ae/apps/lib/api/contacts/types/ContactInfoFilterOptions;Lcom/ae/apps/lib/api/contacts/types/ContactsDataConsumer;)V
 	protected abstract fun readContacts (Lcom/ae/apps/lib/api/contacts/types/ContactInfoFilterOptions;)V
+	protected fun replaceCachedContact (Lcom/ae/apps/lib/common/models/ContactInfo;)V
 	protected fun throwExceptionIfNotInitialized ()V
-	protected fun updateWithPhoneDetails (Lcom/ae/apps/lib/common/models/ContactInfo;)V
+	protected fun withPhoneDetails (Lcom/ae/apps/lib/common/models/ContactInfo;)Lcom/ae/apps/lib/common/models/ContactInfo;
 }
 
 protected final class com/ae/apps/lib/api/contacts/impl/AbstractContactsApiGateway$STATE : java/lang/Enum {

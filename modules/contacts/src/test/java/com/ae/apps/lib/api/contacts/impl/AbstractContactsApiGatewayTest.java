@@ -61,8 +61,8 @@ public class AbstractContactsApiGatewayTest {
                 throw failure;
             }
             List<ContactInfo> read = new ArrayList<>();
-            read.add(new ContactInfo());
-            read.add(new ContactInfo());
+            read.add(new ContactInfo("1"));
+            read.add(new ContactInfo("2"));
             contacts = read;
         }
 

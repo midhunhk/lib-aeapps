@@ -19,8 +19,7 @@
 package com.ae.apps.lib.testing
 
 import com.ae.apps.lib.common.models.ContactInfo
-import com.ae.apps.lib.common.models.MessageInfo
-import com.ae.apps.lib.common.models.PhoneNumberInfo
+import com.ae.apps.lib.common.models.PhoneNumber
 
 /**
  * Builds a [ContactInfo] for tests. Every value has a plain default, so a test sets only what it
@@ -33,48 +32,16 @@ public fun testContact(
     id: String = "1",
     name: String = "Test Contact",
     phoneNumbers: List<String> = listOf("+1 555 0100")
-): ContactInfo = ContactInfo().apply {
-    this.id = id
-    this.name = name
-    setHasPhoneNumber(phoneNumbers.isNotEmpty())
-    phoneNumbersList = phoneNumbers.map { testPhoneNumber(it) }.toMutableList()
-}
+): ContactInfo = ContactInfo(
+    id = id,
+    name = name,
+    hasPhoneNumber = phoneNumbers.isNotEmpty(),
+    phoneNumbers = phoneNumbers.map { testPhoneNumber(it) }
+)
 
 /**
- * Builds a [PhoneNumberInfo] for tests; the unformatted number keeps only the digits.
+ * Builds a [PhoneNumber] for tests; the unformatted number keeps only the digits.
  */
 @JvmOverloads
-public fun testPhoneNumber(
-    number: String = "+1 555 0100",
-    type: String = "mobile"
-): PhoneNumberInfo = PhoneNumberInfo().apply {
-    phoneNumber = number
-    unformattedPhoneNumber = number.filter { it.isDigit() }
-    phoneType = type
-}
-
-/**
- * Builds a [MessageInfo] for tests. The result is always the same for the same arguments.
- */
-@JvmOverloads
-public fun testMessage(
-    id: String = "1",
-    address: String = "+15550100",
-    body: String = "Test message",
-    type: String = "sent",
-    date: Long = 1_700_000_000_000
-): MessageInfo = MessageInfo().apply {
-    this.id = id
-    this.address = address
-    this.body = body
-    this.type = type
-    this.date = date
-}
-
-/**
- * Builds [count] messages with ids `"1"` to `"count"`, one second apart.
- */
-public fun testMessages(count: Int): List<MessageInfo> {
-    require(count >= 0) { "count must not be negative, was $count" }
-    return (1..count).map { testMessage(id = it.toString(), date = 1_700_000_000_000 + it * 1000L) }
-}
+public fun testPhoneNumber(number: String = "+1 555 0100", type: String = "mobile"): PhoneNumber =
+    PhoneNumber(number = number, type = type)

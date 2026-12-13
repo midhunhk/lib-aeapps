@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015 Midhun Harikumar
+ * Copyright (c) 2026 Midhun Harikumar
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,10 +15,18 @@
  *
  */
 
+package com.ae.apps.lib.common.utils
+
 /**
- * Utility classes and methods
+ * Orders the keys of [map] by their values, largest first. Keys that are not in the map compare
+ * as equal to every other key.
  *
- * @since 1.0
- * @author midhunhk
+ * In Kotlin, `map.keys.sortedByDescending { map[it] }` does the same without this class.
  */
-package com.ae.apps.lib.common.utils;
+public class ValueComparator<K, V : Comparable<V>>(private val map: Map<K, V>) : Comparator<K> {
+    override fun compare(a: K, b: K): Int {
+        val valueA = map[a] ?: return 0
+        val valueB = map[b] ?: return 0
+        return valueB.compareTo(valueA)
+    }
+}
