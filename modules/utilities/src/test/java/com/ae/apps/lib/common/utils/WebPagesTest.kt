@@ -4,22 +4,42 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.ArgumentMatchers.any
+import org.mockito.ArgumentMatchers.anyString
 import org.mockito.ArgumentMatchers.nullable
+import org.mockito.MockedStatic
 import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.mockStatic
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 
 class WebPagesTest {
+
+    // Framework stubs return null from Uri.parse in JVM tests, which toUri() rejects
+    private lateinit var uris: MockedStatic<Uri>
+
+    @BeforeEach
+    fun stubUriParsing() {
+        uris = mockStatic(Uri::class.java)
+        uris.`when`<Uri> { Uri.parse(anyString()) }.thenReturn(mock(Uri::class.java))
+    }
+
+    @AfterEach
+    fun releaseUriParsing() {
+        uris.close()
+    }
 
     @ParameterizedTest
     @ValueSource(

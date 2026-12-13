@@ -27,13 +27,13 @@ lib-aeapps/
 │       └── AndroidLibraryConventionPlugin.kt   aeapps.android.library
 │
 ├── modules/                   The library — one directory per published artifact
-│   ├── core/
+│   ├── models/
+│   ├── ui/
 │   ├── utilities/
-│   ├── contacts-api/
-│   ├── sms-api/
-│   ├── runtime-permissions/
-│   ├── multi-contact/
-│   ├── billing-client/
+│   ├── contacts/
+│   ├── contacts-picker/
+│   ├── permissions/
+│   ├── billing/
 │   ├── review/
 │   ├── testing/               Test-only helpers, not in the umbrella
 │   └── aeapps/                Umbrella artifact, no code of its own
@@ -60,11 +60,12 @@ lib-aeapps/
 ├── guides/                    Versioned planning and migration documents
 │   ├── RELEASE-PLAN-v5.md     5.0 analysis and plan
 │   ├── MIGRATION-v4.md        Client migration guide, 3.x → 4.1
-│   └── MIGRATION-v5.md        Client migration guide, 4.1 → 5.0
+│   ├── MIGRATION-v5.md        Client migration guide, 4.1 → 5.0
+│   └── MIGRATION-v6.md        Client migration guide, 5.x → 6.0 (in progress)
 └── LICENSE                    Apache 2.0
 ```
 
-The Gradle project names are flat (`:core`, `:sms-api`, …) even though the directories sit under
+The Gradle project names are flat (`:models`, `:contacts`, …) even though the directories sit under
 `modules/`. The mapping is done by hand at the bottom of
 [settings.gradle.kts](settings.gradle.kts), so **adding a module means two edits there**: an
 `include(":name")` line and a `project(":name").projectDir = file("modules/name")` line.
@@ -77,14 +78,14 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
-| `:core` | `core` | `com.ae.apps.lib.core` | Java | Models (`ContactInfo`, `MessageInfo`, `PhoneNumberInfo`), custom views, `ToolBarBaseActivity`, shared drawables/colours/dimens |
-| `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Java | Static helpers for intents, dialogs, telephony, package checks |
-| `:contacts-api` | `contacts-api` | `com.ae.apps.lib.contacts_api` | Java | `ContactsApiGateway` and implementation |
-| `:sms-api` | `sms-api` | `com.ae.apps.lib.sms_api` | Java | `SmsApiGateway` and implementation |
-| `:runtime-permissions` | `runtime-permissions` | `com.ae.apps.lib.runtime_permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
-| `:multi-contact` | `multi-contact` | `com.ae.apps.lib.multi_contact` | Java | Multi-select contact picker base Activity, layouts |
-| `:billing-client` | `billing-client` | `com.ae.apps.lib.billing_client` | Kotlin | `AeBillingClient` over Play Billing 8 |
-| `:review` | `review` | `com.ae.apps.lib.review` | Java | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing-client`, the only modules with a Google Play dependency) |
+| `:models` | `models` | `com.ae.apps.lib.models` | Java | `ContactInfo`, `MessageInfo`, `PhoneNumberInfo`. No AndroidX UI or Google Play dependencies |
+| `:ui` | `ui` | `com.ae.apps.lib.ui` | Java | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, shared drawables, colours, dimensions and animators |
+| `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Java, Kotlin | Helpers for dialogs and package checks; safe `openWebPage` and contact actions |
+| `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Java | `ContactsApiGateway` and implementation |
+| `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Java | Multi-select contact picker base Activity, layouts |
+| `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
+| `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
+| `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
 | `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testMessage`, `testMessages`); fakes for each repository as they are added. For `testImplementation` only; not in `aeapps` |
 | `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eight production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java | Demo app |
@@ -92,45 +93,48 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 Two naming details worth knowing:
 
 - **Namespace ≠ Java package.** The Gradle `namespace` (which decides where `R` is generated)
-  uses underscores, e.g. `com.ae.apps.lib.multi_contact`, while the source package is
-  `com.ae.apps.lib.multicontact`. With `android.nonTransitiveRClass=true`, code must import the
-  `R` of the module that owns the resource — for example `multi-contact` references
-  `com.ae.apps.lib.multi_contact.R.id.list` explicitly.
-- **Artifact IDs use hyphens** and are the Gradle project names (`:sms-api` publishes
-  `sms-api`); the convention plugin sets them. Before that they were typed by hand, and an
+  uses underscores, e.g. `com.ae.apps.lib.contacts_picker`, while the source package is still
+  `com.ae.apps.lib.multicontact` (Java packages were not renamed with the artifacts in 6.0). With
+  `android.nonTransitiveRClass=true`, code must import the `R` of the module that owns the
+  resource — for example `contacts-picker` references `com.ae.apps.lib.contacts_picker.R.id.list`
+  explicitly, and the shared resources are in `com.ae.apps.lib.ui.R`.
+- **Artifact IDs use hyphens** and are the Gradle project names (`:contacts-picker` publishes
+  `contacts-picker`); the convention plugin sets them. Before that they were typed by hand, and an
   underscore slipped into `sms_api` once and needed a follow-up release (beta.02) to correct.
 
 ### 2.2 Dependencies between modules
 
 ```
-core  ◄── contacts-api
-  ▲  ◄── multi-contact
-  ├──── sms-api
-  └──── testing   (test-only)
+models ◄── contacts
+   ▲  ◄── contacts-picker ──► ui
+   └──── testing   (test-only)
 
-utilities            (no module dependencies)
-runtime-permissions  (no module dependencies)
-billing-client       (no module dependencies)
-review               (no module dependencies)
+utilities    (no module dependencies)
+permissions  (no module dependencies)
+billing      (no module dependencies)
+review       (no module dependencies)
 
-aeapps ──► all nine (api)
-sample ──► core, contacts-api, sms-api, runtime-permissions, utilities, multi-contact
+aeapps ──► all except testing (api)
+sample ──► models, ui, contacts, contacts-picker, permissions, utilities
 ```
 
-This is the graph from 5.1. In 5.0, `contacts-api`, `multi-contact` and `runtime-permissions`
-also depended on `utilities`, and `runtime-permissions` and `database-helpers` on `core`; those
-dependencies were unused and were removed. 6.0 removed the `database-helpers` module (#57); use
-Room instead. 6.0 also moved the in-app review classes out of `core` into `review`, so
-`core` and the modules built on it have no Google Play dependency.
+In 6.0, `core` was split into `models` and `ui` (#58), and the in-app review classes moved to
+`review`, so a module that needs only the models no longer pulls in AppCompat, RecyclerView or
+Google Play. Four artifacts were renamed at the same time (D11): `contacts-api` → `contacts`,
+`multi-contact` → `contacts-picker`, `runtime-permissions` → `permissions`, `billing-client` →
+`billing`. 6.0 also removed `database-helpers` (#57; use Room), `mocks` (#59; use `testing`) and `sms-api`
+(D10: no app uses it, and Google Play restricts `READ_SMS`; it stays available in 5.x).
+In 5.0, `contacts-api`, `multi-contact` and `runtime-permissions` also depended on `utilities`;
+those dependencies were unused and were removed in 5.1.
 
 All module-to-module edges are `api`, so they appear as compile-scope dependencies in the
-published POMs and a consumer of `contacts-api` gets `core` automatically. Third-party libraries
+published POMs and a consumer of `contacts` gets `models` automatically. Third-party libraries
 that appear in a module's public API are `api` as well; the rest are `implementation`.
 
-**What goes where.** `core` holds what other modules are built on: the shared models, custom
-views, `ToolBarBaseActivity` and shared resources. `utilities` holds stand-alone
-static helpers that apps call directly. A library module should depend on `utilities` only if
-it uses one of those helpers, and on `core` only if it uses a model, view or resource from it.
+**What goes where.** `models` holds the shared data classes and nothing else. `ui` holds the
+shared views, `ToolBarBaseActivity` and shared resources. `utilities` holds stand-alone helpers
+that apps call directly. A library module depends on `models`, `ui` or `utilities` only if it
+uses something from it.
 
 ### 2.3 Inside a module
 
@@ -149,7 +153,7 @@ modules/<name>/
     │   └── res/
     └── test/
         ├── java/…                 Java tests (JUnit 6 / Jupiter)
-        └── kotlin/…               Kotlin tests (billing-client)
+        └── kotlin/…               Kotlin tests (billing)
 ```
 
 A module's `build.gradle.kts` looks like this; everything else comes from the convention plugin:
@@ -160,18 +164,18 @@ plugins {
 }
 
 android {
-    namespace = "com.ae.apps.lib.contacts_api"
+    namespace = "com.ae.apps.lib.contacts"
 }
 
 dependencies {
-    api(project(":core"))
-    implementation(libs.androidx.appcompat)
+    api(project(":models"))
+    implementation(libs.androidx.collection)
     testImplementation(project(":testing"))
 }
 ```
 
 Because the library manifests are empty, **the consuming app must declare permissions itself**
-(`READ_CONTACTS`, `READ_SMS`, `CALL_PHONE`, and `<queries>` entries for package checks).
+(`READ_CONTACTS`, `CALL_PHONE`, and `<queries>` entries for package checks).
 
 All unit tests use **JUnit 6 (Jupiter) and Mockito** on the JUnit Platform. The setup is shared
 and lives in the convention plugin, so a module's own script only adds what is specific to
@@ -179,7 +183,7 @@ it (for example `mockito-kotlin` for Kotlin tests, or `project(":testing")`). Se
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `contacts-api`, `sms-api`, `runtime-permissions`, `utilities`, `billing-client`, `review`, `testing` | `core`, `multi-contact`, `aeapps`, `sample` |
+| `contacts`, `permissions`, `utilities`, `billing`, `review`, `testing` | `models`, `ui`, `contacts-picker`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.
@@ -215,7 +219,7 @@ Things that are easy to miss:
 - The `build-logic` build compiles against AGP, Kotlin and Dokka at the catalog's versions, so
   upgrading one of them is still a one-line change in the catalog.
 - Lint reads the catalog and reports newer dependency versions as `GradleDependency` and
-  `NewerVersionAvailable` warnings (shown once, on `core`).
+  `NewerVersionAvailable` warnings (shown once, on `ui`).
 - `org.gradle.configuration-cache=true` is on. A new plugin or task that is not
   configuration-cache compatible will fail the build rather than warn.
 - JDK 17 is required locally and is what CI and JitPack use.
@@ -371,7 +375,7 @@ python -m http.server 8765 --directory docs
   `build.gradle.kts` merges the coverage of all modules.
 - **Android classes:** unit tests run on the JVM against a stub `android.jar`. Mock framework
   types with Mockito (static ones such as `Uri.parse` with `mockStatic`), or set
-  `testOptions.unitTests.isReturnDefaultValues = true` as `contacts-api` does. Robolectric is not
+  `testOptions.unitTests.isReturnDefaultValues = true` as `contacts` does. Robolectric is not
   used yet; add it for tests that need real framework behaviour.
 - **Coverage:** Kover instruments the debug unit tests of every library module and merges them at
   the root. `./gradlew :koverHtmlReport` writes `build/reports/kover/html/index.html`,
@@ -461,8 +465,8 @@ component, set up by the convention plugin:
 
 ```
 groupId    = aeapps.group (com.github.midhunhk.lib-aeapps)
-artifactId = the project name: core | utilities | contacts-api | sms-api | runtime-permissions |
-             multi-contact | billing-client | review | testing | aeapps
+artifactId = the project name: models | ui | utilities | contacts | contacts-picker |
+             permissions | billing | review | testing | aeapps
 version    = aeapps.version
 ```
 
@@ -490,8 +494,8 @@ dependencyResolutionManagement {
 }
 
 // app/build.gradle.kts — pick individual modules…
-implementation("com.github.midhunhk.lib-aeapps:core:<version>")
-implementation("com.github.midhunhk.lib-aeapps:contacts-api:<version>")
+implementation("com.github.midhunhk.lib-aeapps:models:<version>")
+implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
 
 // …or everything
 implementation("com.github.midhunhk.lib-aeapps:aeapps:<version>")

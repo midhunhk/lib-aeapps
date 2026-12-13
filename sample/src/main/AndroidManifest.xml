@@ -21,11 +21,6 @@
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
-<!--
-    <uses-permission
-        android:name="android.permission.READ_SMS"
-        android:required="true"/>
--->
     <uses-permission
         android:name="android.permission.READ_CONTACTS"
         android:required="true"/>
@@ -58,10 +53,6 @@
         <activity
             android:name=".features.contacts.MultiContactPicker"
             android:label="@string/title_activity_multi_contact_picker_sample"
-            android:theme="@style/AppTheme"/>
-        <activity
-            android:name=".features.sms.SmsSampleActivity"
-            android:label="@string/title_activity_sms_sample"
             android:theme="@style/AppTheme"/>
     </application>
 

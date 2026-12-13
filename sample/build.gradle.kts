@@ -78,21 +78,13 @@ dependencies {
     implementation(libs.material)
 
     // Use these to test library features while in development
-    api (project(":core"))
-    api (project(":contacts-api"))
-    api (project(":sms-api"))
-    api (project(":runtime-permissions"))
-    api (project(":utilities"))
-    api (project(":multi-contact"))
+    implementation(project(":models"))
+    implementation(project(":ui"))
+    implementation(project(":contacts"))
+    implementation(project(":permissions"))
+    implementation(project(":utilities"))
+    implementation(project(":contacts-picker"))
 
-    // Otherwise use these to build sample features against published API
-    /*
-    def libAeAppsVersion = "4.1.0-beta.05"
-    implementation "com.github.midhunhk.lib-aeapps:core:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:contacts-api:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:sms-api:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:runtime-permissions:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:utilities:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:multi-contact:$libAeAppsVersion"
-     */
+    // Otherwise use the published artifacts, for example
+    // implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
 }

@@ -44,9 +44,6 @@ public class Features {
     public static List<FeatureInfo> getFeatures() {
         List<FeatureInfo> features = new ArrayList<>();
         features.add(FeatureInfo.of(1, "Contacts API", "An Abstraction over Android Contacts", ContactsSampleActivity.class));
-        /* TODO: Comment out when publishing to PlayStore due to SMS API Permission restrictions */
-
-        // features.add(FeatureInfo.of(2, "SMS API", "An Abstraction over Android SMS API", SmsSampleActivity.class));
         features.add(FeatureInfo.of(3, "Multi Contact Picker", "Select multiple contacts", MultiContactSampleActivity.class));
 
         // Feature flag: on for debug builds only (see sample/build.gradle.kts), and only on an emulator

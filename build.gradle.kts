@@ -22,13 +22,13 @@ val libraryVersion = providers.gradleProperty("aeapps.version")
 // The sample app and the aeapps umbrella (no sources) are left out on purpose.
 dependencies {
     listOf(
-        ":core",
+        ":models",
+        ":ui",
         ":utilities",
-        ":contacts-api",
-        ":sms-api",
-        ":runtime-permissions",
-        ":multi-contact",
-        ":billing-client",
+        ":contacts",
+        ":contacts-picker",
+        ":permissions",
+        ":billing",
         ":review",
         ":testing",
     ).forEach { module ->

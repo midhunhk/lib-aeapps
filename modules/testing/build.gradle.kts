@@ -10,5 +10,5 @@ android {
 // androidTestImplementation) only, never implementation, so none of it reaches a release build.
 // It is not part of the aeapps umbrella.
 dependencies {
-    api(project(":core"))
+    api(project(":models"))
 }

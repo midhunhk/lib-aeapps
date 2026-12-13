@@ -36,14 +36,6 @@
         Really need the permission granted here.
         Why don\'t you press the button below.
     </string>
-    <string name="title_activity_sms_sample">SMS API</string>
-    <string name="str_need_sms_permissions">
-        This activity needs SMS Permissions!
-        But this feature is disabled, due to restrictions from Google Play regarding permissions.
-        To see this feature in action, you need to make code changes and run locally.
-        Really need the permission granted here.
-        Why don\'t you press the button below.
-    </string>
     <string name="title_activity_multi_contact_picker_sample">Multi Contact Picker</string>
     <string name="str_multi_contact_title">Multi Contact Picker</string>
     <string name="str_multi_contact_pick">Pick Multi Contacts</string>
@@ -56,12 +48,6 @@
     <string name="str_loading_contacts">Reading Contacts</string>
     <string name="str_btn_refresh">Show Random</string>
 
-    <string name="str_sms_count_zero">0</string>
-    <string name="str_sms_count_all">Total Messages</string>
-    <string name="str_sms_count_drafts">Draft</string>
-    <string name="str_sms_count_sent">Sent</string>
-    <string name="str_sms_count_received">Inbox</string>
-    <string name="str_sms_title">SMS API</string>
 
     <string name="str_contacts_title">Contacts API</string>
 

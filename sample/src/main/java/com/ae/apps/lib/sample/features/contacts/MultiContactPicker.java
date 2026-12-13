@@ -61,7 +61,7 @@ public class MultiContactPicker extends MultiContactBaseActivity {
 
     @SuppressLint("UseCompatLoadingForColorStateLists")
     private void customize() {
-        searchView.setBackgroundColor(getResources().getColor(com.ae.apps.lib.core.R.color.color_slate_blue_dark));
+        searchView.setBackgroundColor(getResources().getColor(com.ae.apps.lib.ui.R.color.color_slate_blue_dark));
 
         continueButton.setBackgroundTintList(
                 getResources().getColorStateList(R.color.multi_contact_continue_button_tint));
