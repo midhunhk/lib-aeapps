@@ -135,9 +135,9 @@ public class ContactsSampleActivity extends AppCompatActivity
             ImageView profile = findViewById(R.id.img_contact_profile);
             profile.setImageBitmap(contactInfo.getPicture());
 
-            if (null != contactInfo.getPhoneNumbersList() && contactInfo.getPhoneNumbersList().size() > 0) {
+            if (null != contactInfo.getPhoneNumbers() && !contactInfo.getPhoneNumbers().isEmpty()) {
                 TextView phoneNum1 = findViewById(R.id.text_phone_num1);
-                phoneNum1.setText(contactInfo.getPhoneNumbersList().get(0).getPhoneNumber());
+                phoneNum1.setText(contactInfo.getPhoneNumbers().get(0).getNumber());
             }
 
         }

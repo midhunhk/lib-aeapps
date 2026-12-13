@@ -12,7 +12,7 @@
 
 | 5.x artifact | 6.0 artifact | What changed |
 |---|---|---|
-| `core` | `models` | `ContactInfo`, `MessageInfo`, `PhoneNumberInfo`. No AndroidX UI or Google Play dependencies |
+| `core` | `models` | `ContactInfo`, `PhoneNumber` (was `PhoneNumberInfo`), now immutable Kotlin data classes; `MessageInfo` is removed. No AndroidX UI or Google Play dependencies |
 | `core` | `ui` | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, and the shared drawables, colours, dimensions and animators |
 | `core` (in-app review) | `review` | `AppReview`, `AppReviewImpl` |
 | `utilities` | `utilities` | Same artifact; some helpers replaced (see the changelog) |
@@ -64,6 +64,50 @@ that need code changes in apps:
 
 - `utilities`: `CommonUtils.launchWebPage` and `IntentUtils.getUriIntent` → `openWebPage` (#65);
   `MobileNetworkUtils` and `ContactUtils.showContactInAddressBook` / `openWhatsAppContact` →
-  `dialNumber`, `callNumber`, `textNumber`, `showContact(Long)`, `openContactData(Long)` (#66)
+  `dialNumber`, `callNumber`, `textNumber`, `showContact(Long)`, `openContactData(Long)` (#66);
+  the rest of the helpers → Kotlin functions (#61, section 4)
+- `models`: immutable data classes (#61, section 4)
 - `review`: `AppReviewImpl(threshold)` instead of subclassing (#67)
 - `mocks` → `testing` builders (#59)
+
+## 4. Models and utilities in Kotlin (#61)
+
+### Models
+
+`ContactInfo` and `PhoneNumber` are immutable data classes. Build them with their constructors
+and add details with `copy`; there are no setters.
+
+| 5.x | 6.0 |
+|---|---|
+| `new ContactInfo()` then `setId`, `setName`, `setHasPhoneNumber` | `ContactInfo(id, name, hasPhoneNumber)`; `id` cannot be null |
+| `getPhoneNumbersList()` / `setPhoneNumbersList(list)` | `phoneNumbers` (`getPhoneNumbers()`), `null` until read; `copy(phoneNumbers = list)` |
+| `getPicture()` / `setPicture(bitmap)` | `picture`; `copy(picture = bitmap)` |
+| `hasPhoneNumber()` | `hasPhoneNumber` (still `hasPhoneNumber()` from Java) |
+| `PhoneNumberInfo` | `PhoneNumber` |
+| `getPhoneNumber()`, `getPhoneType()`, `getUnformattedPhoneNumber()` | `number`, `type`, `unformattedNumber` (digits only) |
+| `getLastTimeContacted()` | Removed; the library never set it |
+| `MessageInfo` | Removed with `sms-api` |
+| `equals` compares identity | `equals` compares values |
+
+### Utilities
+
+Each file of functions has a class name for Java callers, shown before the dot. In Kotlin, call
+them as extension functions, for example `context.showInfoDialog(title, message)`.
+
+| 5.x | 6.0 |
+|---|---|
+| `CommonUtils.isFirstInstall(context)` | `Packages.isFirstInstall(context)` / `context.isFirstInstall()` |
+| `CommonUtils.isPackageInstalled(name, context)` | `Packages.isPackageInstalled(context, name)` / `context.isPackageInstalled(name)` |
+| `ContactUtils.cleanupPhoneNumber(number)` | `PhoneNumbers.normalizePhoneNumber(number)` / `number.normalizePhoneNumber()` |
+| `ContactUtils.checkIfPhoneNumberExists(list, number)` | `PhoneNumbers.containsPhoneNumber(list, number)` / `list.containsPhoneNumber(number)` |
+| `ContactUtils.sendWhatsAppMethod(context, number)` | `ContactActions.openWhatsAppChat(context, number)`; returns a `ContactActionResult`, shows no toast, and needs `READ_CONTACTS` |
+| `CommonUtils.formatTimeStamp(String, pattern)` | `TextFormatting.formatTimestamp(Long, pattern)` |
+| `CommonUtils.truncateString(text)` | `TextFormatting.truncate(text)` / `text.truncate()` |
+| `CommonUtils.createAnimation(context, res, offset)` | `Views.loadAnimation(context, res, offset)` |
+| `CommonUtils.createParentLayout(context)` | `Views.createCenteredFrameLayout(context)` |
+| `DialogUtils.showMaterialInfoDialog(context, title, message, button)` | `Dialogs.showInfoDialog(context, title, message, button)` |
+| `DialogUtils.showWithMessageAndOkButton(…)` | `Dialogs.showInfoDialog(…)` (AppCompat dialog) |
+| `DialogUtils.showCustomViewDialog(context, inflater, view, title)` | `Dialogs.showCustomViewDialog(context, view, title)` |
+| `new EmailIntentBuilder().to(…).subject(…).body(…).get()` | `Intents.emailIntent(to, subject, body)` |
+| `IntentUtils.getShareIntent(context, textRes, titleRes, subjectRes)` | `Intents.shareTextIntent(text, subject, title)`; pass strings |
+| `ValueComparator` | Unchanged; in Kotlin, `map.keys.sortedByDescending { map[it] }` |

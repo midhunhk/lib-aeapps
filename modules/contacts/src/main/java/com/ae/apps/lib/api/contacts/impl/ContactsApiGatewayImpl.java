@@ -41,10 +41,10 @@ import com.ae.apps.lib.api.contacts.utils.ContactsApiUtils;
 import com.ae.apps.lib.api.contacts.utils.DefaultPictureCache;
 import com.ae.apps.lib.api.contacts.utils.PictureCache;
 import com.ae.apps.lib.common.models.ContactInfo;
-import com.ae.apps.lib.common.models.PhoneNumberInfo;
+import com.ae.apps.lib.common.models.PhoneNumber;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -101,10 +101,8 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
                     .includeContactPicture(true)
             //        .defaultContactPicture(com.ae.apps.lib.R.drawable.profile_icon_1)
                     .build();
+            // Also replaces the cached contact with the one that has the details
             contactInfo = getContactInfo(contacts.get(contactIndex).getId(), options);
-
-            // Update the contacts list with the updated contact item
-            contacts.set(contactIndex, contactInfo);
         }
         return contactInfo;
     }
@@ -167,17 +165,16 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
             return null;
         }
         if (options.isIncludePhoneDetails()) {
-            updateWithPhoneDetails(contactInfo);
+            contactInfo = withPhoneDetails(contactInfo);
         }
+        List<PhoneNumber> phoneNumbers = contactInfo.getPhoneNumbers();
+        Bitmap picture = contactInfo.getPicture();
         if (options.isIncludeContactPicture()) {
-            Bitmap picture = getContactPicture(contactId);
-            if (null == picture) {
-                if (null != resources && options.getDefaultContactPicture() > 0) {
-                    Bitmap decodedBitmap = getDefaultContactPicture(options);
-                    contactInfo.setPicture(decodedBitmap);
-                }
-            } else {
-                contactInfo.setPicture(picture);
+            Bitmap contactPicture = getContactPicture(contactId);
+            if (null != contactPicture) {
+                picture = contactPicture;
+            } else if (null != resources && options.getDefaultContactPicture() > 0) {
+                picture = getDefaultContactPicture(options);
             }
         }
         // Only run the below logic if the user has more than one phone numbers
@@ -185,16 +182,19 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
                 && options.isIncludePhoneDetails()
                 && hasMultiplePhoneNumbers(contactInfo)) {
             // Put the phone numbers into a map with the unformatted phone number as the key
-            Map<String, PhoneNumberInfo> phoneNumbersMap = new HashMap<>();
-            for (PhoneNumberInfo phoneNumberInfo : contactInfo.getPhoneNumbersList()) {
-                if (!phoneNumbersMap.containsKey(phoneNumberInfo.getUnformattedPhoneNumber())) {
-                    phoneNumbersMap.put(phoneNumberInfo.getUnformattedPhoneNumber(), phoneNumberInfo);
+            // A LinkedHashMap keeps the numbers in the order the address book returned them
+            Map<String, PhoneNumber> phoneNumbersMap = new LinkedHashMap<>();
+            for (PhoneNumber phoneNumber : contactInfo.getPhoneNumbers()) {
+                if (!phoneNumbersMap.containsKey(phoneNumber.getUnformattedNumber())) {
+                    phoneNumbersMap.put(phoneNumber.getUnformattedNumber(), phoneNumber);
                 }
             }
-            List<PhoneNumberInfo> uniqueList = new ArrayList<>( phoneNumbersMap.values() );
-            contactInfo.setPhoneNumbersList(uniqueList);
+            phoneNumbers = new ArrayList<>(phoneNumbersMap.values());
         }
-        return contactInfo;
+        ContactInfo detailed = contactInfo.copy(contactInfo.getId(), contactInfo.getName(),
+                contactInfo.hasPhoneNumber(), phoneNumbers, picture);
+        replaceCachedContact(detailed);
+        return detailed;
     }
 
     private Bitmap getDefaultContactPicture(ContactInfoOptions options) {

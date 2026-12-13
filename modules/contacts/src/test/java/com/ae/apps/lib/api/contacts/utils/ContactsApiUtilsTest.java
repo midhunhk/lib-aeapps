@@ -18,7 +18,7 @@ import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds;
 
 import com.ae.apps.lib.common.models.ContactInfo;
-import com.ae.apps.lib.common.models.PhoneNumberInfo;
+import com.ae.apps.lib.common.models.PhoneNumber;
 
 import org.junit.jupiter.api.Test;
 
@@ -79,15 +79,20 @@ public class ContactsApiUtilsTest {
         assertEquals("42", contactInfo.getId());
         assertEquals("Alice", contactInfo.getName());
         assertTrue(contactInfo.hasPhoneNumber());
-        assertNull(contactInfo.getPhoneNumbersList());
+        assertNull(contactInfo.getPhoneNumbers());
     }
 
     @Test
-    public void createContactInfo_with_null_id_and_name() {
-        ContactInfo contactInfo = ContactsApiUtils.createContactInfo(
-                contactCursorAtFirstRow(null, null, "1"));
+    public void createContactInfo_with_null_id_returns_null() {
+        assertNull(ContactsApiUtils.createContactInfo(contactCursorAtFirstRow(null, "Alice", "1")));
+    }
 
-        assertNull(contactInfo.getId());
+    @Test
+    public void createContactInfo_with_null_name() {
+        ContactInfo contactInfo = ContactsApiUtils.createContactInfo(
+                contactCursorAtFirstRow("7", null, "1"));
+
+        assertEquals("7", contactInfo.getId());
         assertNull(contactInfo.getName());
     }
 
@@ -182,12 +187,12 @@ public class ContactsApiUtilsTest {
                 new String[]{"+1 (555) 123-4567", "2", null},
                 new String[]{"98112 37896", "1", null});
 
-        List<PhoneNumberInfo> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
+        List<PhoneNumber> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
 
         assertEquals(2, phoneNumbers.size());
-        assertEquals("+1 (555) 123-4567", phoneNumbers.get(0).getPhoneNumber());
-        assertEquals("15551234567", phoneNumbers.get(0).getUnformattedPhoneNumber());
-        assertEquals("9811237896", phoneNumbers.get(1).getUnformattedPhoneNumber());
+        assertEquals("+1 (555) 123-4567", phoneNumbers.get(0).getNumber());
+        assertEquals("15551234567", phoneNumbers.get(0).getUnformattedNumber());
+        assertEquals("9811237896", phoneNumbers.get(1).getUnformattedNumber());
         verify(cursor).close();
     }
 
@@ -195,21 +200,22 @@ public class ContactsApiUtilsTest {
     public void createPhoneNumberList_without_resources_leaves_phone_type_unset() {
         Cursor cursor = cursorOf(PHONE_COLUMNS, new String[]{"12345", "2", "Custom"});
 
-        List<PhoneNumberInfo> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
+        List<PhoneNumber> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
 
-        assertNull(phoneNumbers.get(0).getPhoneType());
+        assertNull(phoneNumbers.get(0).getType());
         // The label column is only read when resources are available to resolve it
         verify(cursor, never()).getString(2);
     }
 
     @Test
-    public void createPhoneNumberList_with_null_phone_number() {
-        Cursor cursor = cursorOf(PHONE_COLUMNS, new String[]{null, "2", null});
+    public void createPhoneNumberList_skips_rows_without_a_number() {
+        Cursor cursor = cursorOf(PHONE_COLUMNS,
+                new String[]{null, "2", null},
+                new String[]{"12345", "2", null});
 
-        List<PhoneNumberInfo> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
+        List<PhoneNumber> phoneNumbers = ContactsApiUtils.createPhoneNumberList(cursor, null);
 
         assertEquals(1, phoneNumbers.size());
-        assertNull(phoneNumbers.get(0).getPhoneNumber());
-        assertNull(phoneNumbers.get(0).getUnformattedPhoneNumber());
+        assertEquals("12345", phoneNumbers.get(0).getNumber());
     }
 }

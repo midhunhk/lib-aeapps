@@ -24,8 +24,10 @@ import android.provider.BaseColumns;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds;
 
+import androidx.annotation.Nullable;
+
 import com.ae.apps.lib.common.models.ContactInfo;
-import com.ae.apps.lib.common.models.PhoneNumberInfo;
+import com.ae.apps.lib.common.models.PhoneNumber;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,9 +39,12 @@ public class ContactsApiUtils {
 
     public static final String NON_DIGITS_REGEX = "[^\\d.]";
 
+    /**
+     * Reads the contact at the cursor's position, or returns {@code null} if the row has no id.
+     */
     @SuppressLint("Range")
+    @Nullable
     public static ContactInfo createContactInfo(final Cursor cursor) {
-        ContactInfo contactInfo = new ContactInfo();
         @SuppressLint("Range") String id = cursor.getString(cursor.getColumnIndex(BaseColumns._ID));
         String hasPhoneNumberText;
         boolean hasPhoneNumber;
@@ -48,11 +53,10 @@ public class ContactsApiUtils {
         hasPhoneNumberText = cursor.getString(cursor.getColumnIndex(ContactsContract.Contacts.HAS_PHONE_NUMBER));
         hasPhoneNumber = Integer.parseInt(hasPhoneNumberText) > 0;
 
-        contactInfo.setId(id);
-        contactInfo.setName(name);
-
-        contactInfo.setHasPhoneNumber(hasPhoneNumber);
-        return contactInfo;
+        if (null == id) {
+            return null;
+        }
+        return new ContactInfo(id, name, hasPhoneNumber);
     }
 
     public static List<ContactInfo> createContactsList(Cursor cursor,
@@ -62,7 +66,8 @@ public class ContactsApiUtils {
             ContactInfo contactInfo;
             while (cursor.moveToNext()) {
                 contactInfo = createContactInfo(cursor);
-                boolean addContact = !includeContactsWithPhoneNumbers || contactInfo.hasPhoneNumber();
+                boolean addContact = null != contactInfo
+                        && (!includeContactsWithPhoneNumbers || contactInfo.hasPhoneNumber());
                 if (addContact) {
                     contactsList.add(contactInfo);
                 }
@@ -71,22 +76,28 @@ public class ContactsApiUtils {
         return contactsList;
     }
 
-    public static List<PhoneNumberInfo> createPhoneNumberList(final Cursor phoneCursor, final Resources resources) {
-        List<PhoneNumberInfo> phoneNumbers = new ArrayList<>();
+    /**
+     * Reads every phone number from the cursor and closes it. Rows without a number are skipped.
+     */
+    public static List<PhoneNumber> createPhoneNumberList(final Cursor phoneCursor, final Resources resources) {
+        List<PhoneNumber> phoneNumbers = new ArrayList<>();
 
         // Prefetch some column indexes from the cursor
         if (null != phoneCursor) {
-            PhoneNumberInfo phoneNumberInfo;
+            PhoneNumber phoneNumber;
             while (phoneCursor.moveToNext()) {
-                phoneNumberInfo = createPhoneNumber(phoneCursor, resources);
-                phoneNumbers.add(phoneNumberInfo);
+                phoneNumber = createPhoneNumber(phoneCursor, resources);
+                if (null != phoneNumber) {
+                    phoneNumbers.add(phoneNumber);
+                }
             }
             phoneCursor.close();
         }
         return phoneNumbers;
     }
 
-    private static PhoneNumberInfo createPhoneNumber(Cursor phoneCursor, Resources resources) {
+    @Nullable
+    private static PhoneNumber createPhoneNumber(Cursor phoneCursor, Resources resources) {
         String phoneLabel = null;
         String customLabel;
         int phoneNumberIndex = phoneCursor.getColumnIndex(CommonDataKinds.Phone.NUMBER);
@@ -101,15 +112,10 @@ public class ContactsApiUtils {
             phoneLabel = (String) CommonDataKinds.Phone.getTypeLabel(resources, phoneType, customLabel);
         }
 
-        PhoneNumberInfo phoneNumberInfo = new PhoneNumberInfo();
-        phoneNumberInfo.setPhoneNumber(phoneNumber);
-        phoneNumberInfo.setPhoneType(phoneLabel);
-        if(null != phoneNumber){
-            // Populate the unformatted phone number field by removing all non numeric characters
-            phoneNumberInfo.setUnformattedPhoneNumber(
-                    phoneNumber.replaceAll(NON_DIGITS_REGEX, "") );
+        if (null == phoneNumber) {
+            return null;
         }
-
-        return phoneNumberInfo;
+        // PhoneNumber works out the unformatted number, keeping only the digits
+        return new PhoneNumber(phoneNumber, phoneLabel);
     }
 }

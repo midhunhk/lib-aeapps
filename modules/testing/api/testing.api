@@ -4,17 +4,9 @@ public final class com/ae/apps/lib/testing/TestModels {
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static synthetic fun testContact$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	public static final fun testMessage ()Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessage (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessage (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessage (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessage (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessage (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static synthetic fun testMessage$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/ae/apps/lib/common/models/MessageInfo;
-	public static final fun testMessages (I)Ljava/util/List;
-	public static final fun testPhoneNumber ()Lcom/ae/apps/lib/common/models/PhoneNumberInfo;
-	public static final fun testPhoneNumber (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumberInfo;
-	public static final fun testPhoneNumber (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumberInfo;
-	public static synthetic fun testPhoneNumber$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/PhoneNumberInfo;
+	public static final fun testPhoneNumber ()Lcom/ae/apps/lib/common/models/PhoneNumber;
+	public static final fun testPhoneNumber (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumber;
+	public static final fun testPhoneNumber (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumber;
+	public static synthetic fun testPhoneNumber$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/PhoneNumber;
 }
 

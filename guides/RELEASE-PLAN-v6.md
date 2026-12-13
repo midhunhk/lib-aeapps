@@ -274,7 +274,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 | Split `core` into `models`, `ui` and `review`; rename artifacts if D11 agrees — done (#58; `review` in #80) | D7, D11 | M |
 | Remove `mocks` from `aeapps`; introduce `testing` with fakes — done (#59): `mocks` deleted, `testing` has model builders; each repository adds its fake (#62, #71) | D3, S7 | M |
 | Delete obsolete code: LG key workaround, duplicate helpers, D9 removals | A8, P2 | S |
-| Convert `models` and `utilities` to Kotlin | A6, A8, D12 | M |
+| Convert `models` and `utilities` to Kotlin — done (#61) | A6, A8, D12 | M |
 
 ### Phase 2 — Modern APIs (6.0.0-beta)
 

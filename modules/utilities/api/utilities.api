@@ -1,14 +1,3 @@
-public class com/ae/apps/lib/common/utils/CommonUtils {
-	public static final field MINIMUM_STRING_LENGTH I
-	public fun <init> ()V
-	public static fun createAnimation (Landroid/content/Context;II)Landroid/view/animation/Animation;
-	public static fun createParentLayout (Landroid/content/Context;)Landroid/view/ViewGroup;
-	public static fun formatTimeStamp (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-	public static fun isFirstInstall (Landroid/content/Context;)Z
-	public static fun isPackageInstalled (Ljava/lang/String;Landroid/content/Context;)Z
-	public static fun truncateString (Ljava/lang/String;)Ljava/lang/String;
-}
-
 public final class com/ae/apps/lib/common/utils/ContactActionResult : java/lang/Enum {
 	public static final field INVALID Lcom/ae/apps/lib/common/utils/ContactActionResult;
 	public static final field NOT_PERMITTED Lcom/ae/apps/lib/common/utils/ContactActionResult;
@@ -23,22 +12,16 @@ public final class com/ae/apps/lib/common/utils/ContactActions {
 	public static final fun callNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
 	public static final fun dialNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
 	public static final fun openContactData (Landroid/content/Context;J)Lcom/ae/apps/lib/common/utils/ContactActionResult;
+	public static final fun openWhatsAppChat (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
 	public static final fun showContact (Landroid/content/Context;J)Lcom/ae/apps/lib/common/utils/ContactActionResult;
 	public static final fun textNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/ContactActionResult;
 }
 
-public class com/ae/apps/lib/common/utils/ContactUtils {
-	public fun <init> ()V
-	public static fun checkIfPhoneNumberExists (Ljava/util/List;Ljava/lang/String;)Z
-	public static fun cleanupPhoneNumber (Ljava/lang/String;)Ljava/lang/String;
-	public static fun sendWhatsAppMethod (Landroid/content/Context;Ljava/lang/String;)V
-}
-
-public class com/ae/apps/lib/common/utils/DialogUtils {
-	public fun <init> ()V
-	public static fun showCustomViewDialog (Landroid/content/Context;Landroid/view/LayoutInflater;II)V
-	public static fun showMaterialInfoDialog (Landroid/content/Context;III)V
-	public static fun showWithMessageAndOkButton (Landroid/content/Context;III)V
+public final class com/ae/apps/lib/common/utils/Dialogs {
+	public static final fun showCustomViewDialog (Landroid/content/Context;II)V
+	public static final fun showInfoDialog (Landroid/content/Context;II)V
+	public static final fun showInfoDialog (Landroid/content/Context;III)V
+	public static synthetic fun showInfoDialog$default (Landroid/content/Context;IIIILjava/lang/Object;)V
 }
 
 public final class com/ae/apps/lib/common/utils/OpenWebPageResult : java/lang/Enum {
@@ -50,9 +33,36 @@ public final class com/ae/apps/lib/common/utils/OpenWebPageResult : java/lang/En
 	public static fun values ()[Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
 }
 
-public class com/ae/apps/lib/common/utils/ValueComparator : java/util/Comparator {
+public final class com/ae/apps/lib/common/utils/Packages {
+	public static final fun isFirstInstall (Landroid/content/Context;)Z
+	public static final fun isPackageInstalled (Landroid/content/Context;Ljava/lang/String;)Z
+}
+
+public final class com/ae/apps/lib/common/utils/PhoneNumbers {
+	public static final fun containsPhoneNumber (Ljava/util/Collection;Ljava/lang/String;)Z
+	public static final fun normalizePhoneNumber (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/common/utils/TextFormatting {
+	public static final field DEFAULT_TRUNCATE_LENGTH I
+	public static final fun formatTimestamp (JLjava/lang/String;)Ljava/lang/String;
+	public static final fun formatTimestamp (JLjava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun formatTimestamp$default (JLjava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun truncate (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun truncate (Ljava/lang/String;I)Ljava/lang/String;
+	public static synthetic fun truncate$default (Ljava/lang/String;IILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/common/utils/ValueComparator : java/util/Comparator {
 	public fun <init> (Ljava/util/Map;)V
 	public fun compare (Ljava/lang/Object;Ljava/lang/Object;)I
+}
+
+public final class com/ae/apps/lib/common/utils/Views {
+	public static final fun createCenteredFrameLayout (Landroid/content/Context;)Landroid/widget/FrameLayout;
+	public static final fun loadAnimation (Landroid/content/Context;I)Landroid/view/animation/Animation;
+	public static final fun loadAnimation (Landroid/content/Context;IJ)Landroid/view/animation/Animation;
+	public static synthetic fun loadAnimation$default (Landroid/content/Context;IJILjava/lang/Object;)Landroid/view/animation/Animation;
 }
 
 public final class com/ae/apps/lib/common/utils/WebPages {
@@ -62,16 +72,15 @@ public final class com/ae/apps/lib/common/utils/WebPages {
 	public static synthetic fun openWebPage$default (Landroid/content/Context;Ljava/lang/String;ZILjava/lang/Object;)Lcom/ae/apps/lib/common/utils/OpenWebPageResult;
 }
 
-public class com/ae/apps/lib/common/utils/intents/EmailIntentBuilder {
-	public fun <init> ()V
-	public fun body (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
-	public fun get ()Landroid/content/Intent;
-	public fun subject (Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
-	public fun to ([Ljava/lang/String;)Lcom/ae/apps/lib/common/utils/intents/EmailIntentBuilder;
-}
-
-public class com/ae/apps/lib/common/utils/intents/IntentUtils {
-	public fun <init> ()V
-	public static fun getShareIntent (Landroid/content/Context;III)Landroid/content/Intent;
+public final class com/ae/apps/lib/common/utils/intents/Intents {
+	public static final fun emailIntent ()Landroid/content/Intent;
+	public static final fun emailIntent (Ljava/util/List;)Landroid/content/Intent;
+	public static final fun emailIntent (Ljava/util/List;Ljava/lang/String;)Landroid/content/Intent;
+	public static final fun emailIntent (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+	public static synthetic fun emailIntent$default (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Landroid/content/Intent;
+	public static final fun shareTextIntent (Ljava/lang/String;)Landroid/content/Intent;
+	public static final fun shareTextIntent (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+	public static final fun shareTextIntent (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+	public static synthetic fun shareTextIntent$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Landroid/content/Intent;
 }
 

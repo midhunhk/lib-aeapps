@@ -13,7 +13,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.ae.apps.lib.common.utils.DialogUtils;
+import com.ae.apps.lib.common.utils.Dialogs;
 import com.ae.apps.lib.common.utils.WebPages;
 import com.ae.apps.lib.custom.views.EmptyRecyclerView;
 import com.ae.apps.lib.sample.adapters.FeaturesRecyclerViewAdapter;
@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity
         } else {
             if (featureInfo.getSpecialFeature() == Features.SpecialFeature.ABOUT) {
                 // Dialog Utils from Library
-                DialogUtils.showCustomViewDialog(this, getLayoutInflater(),
+                Dialogs.showCustomViewDialog(this,
                         R.layout.about_view,
                         R.string.menu_about);
             } else if (featureInfo.getSpecialFeature() == Features.SpecialFeature.CONTACT_GENERATOR) {
@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_about) {
-            DialogUtils.showCustomViewDialog(this, getLayoutInflater(),
+            Dialogs.showCustomViewDialog(this,
                     R.layout.about_view,
                     R.string.menu_about);
             return true;

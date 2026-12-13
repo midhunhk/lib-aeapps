@@ -101,6 +101,39 @@ public fun Context.openContactData(dataId: Long): ContactActionResult {
     return start(Intent(Intent.ACTION_VIEW, uri))
 }
 
+/**
+ * Opens the WhatsApp chat with [number], found through the contact data WhatsApp adds to the
+ * address book. The number must include its country code, as WhatsApp stores it.
+ *
+ * Needs the `READ_CONTACTS` permission, which the app must declare and request; without it nothing
+ * happens and [ContactActionResult.NOT_PERMITTED] is returned. Returns
+ * [ContactActionResult.INVALID] when the number is blank or no WhatsApp contact has it.
+ *
+ * From Java: `ContactActions.openWhatsAppChat(context, number)`.
+ */
+public fun Context.openWhatsAppChat(number: String): ContactActionResult {
+    if (number.isBlank()) return ContactActionResult.INVALID
+    if (checkSelfPermission(Manifest.permission.READ_CONTACTS) !=
+        PackageManager.PERMISSION_GRANTED
+    ) {
+        return ContactActionResult.NOT_PERMITTED
+    }
+    val whatsAppId = number.normalizePhoneNumber() + WHATSAPP_ID_SUFFIX
+    val dataId =
+        contentResolver
+            .query(
+                ContactsContract.Data.CONTENT_URI,
+                arrayOf(ContactsContract.Data._ID),
+                "${ContactsContract.Data.DATA1}=?",
+                arrayOf(whatsAppId),
+                null
+            )?.use { cursor -> if (cursor.moveToFirst()) cursor.getLong(0) else null }
+            ?: return ContactActionResult.INVALID
+    return openContactData(dataId)
+}
+
+private const val WHATSAPP_ID_SUFFIX = "@s.whatsapp.net"
+
 private fun Context.start(intent: Intent): ContactActionResult {
     // Starting an activity from outside an activity needs a new task
     if (this !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
