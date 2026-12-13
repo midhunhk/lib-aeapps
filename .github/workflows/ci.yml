@@ -23,7 +23,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # Caches Gradle downloads and build state. By default only the default branch (main)
+      # saves the cache, so 6.0 branches downloaded every dependency on every run and hit
+      # Maven Central's rate limit (HTTP 429). Push runs on any branch now save their own
+      # cache (re-runs and later pushes reuse it); pull_request runs only read, as advised.
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       # gradlew is committed without the executable bit
       - name: Make gradlew executable
