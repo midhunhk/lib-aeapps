@@ -14,6 +14,4 @@ dependencies {
     api(project(":core"))
 
     implementation(libs.androidx.appcompat)
-
-    testImplementation(project(":mocks"))
 }

@@ -30,7 +30,7 @@ dependencies {
         ":multi-contact",
         ":billing-client",
         ":review",
-        ":mocks",
+        ":testing",
     ).forEach { module ->
         dokka(project(module))
         kover(project(module))

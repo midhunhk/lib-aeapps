@@ -11,7 +11,6 @@ dependencies {
 
     // The umbrella artifact: every library module
     api(project(":core"))
-    api(project(":mocks"))
     api(project(":contacts-api"))
     api(project(":multi-contact"))
     api(project(":runtime-permissions"))

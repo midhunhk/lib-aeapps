@@ -145,7 +145,7 @@ Severity: **A** = must have for 6.0 · **B** = should have · **C** = nice to ha
 | P2 | A | **Predictive back.** `onKeyDown`/`onKeyUp` overrides and Activity-based navigation predate `OnBackPressedDispatcher`; predictive back becomes the default for apps targeting recent SDKs (**verify** level). | Use `OnBackPressedDispatcher` in library screens; remove the key overrides. |
 | P3 | A | **minSdk 21.** AndroidX and Play libraries have been moving to 23 (D1). | Raise to 23 at least; consider 24 or 26 (decision D8). Removes every pre-Marshmallow permission branch. |
 | P4 | C | **Notification permission.** Apps targeting 33+ must request `POST_NOTIFICATIONS`. Only Message Counter posts notifications, and it is dormant. | No module in 6.0; `permissions` covers the request if an app needs it (see 5.3). |
-| P5 | B | **`READ_SMS` policy.** Google Play allows `READ_SMS` only for default SMS apps and a few approved uses, so `sms-api` cannot be used by most Play apps, including Message Counter. | Do not port `sms-api` to 6.0; it stays available in 5.x (D10). |
+| P5 | B | **`READ_SMS` policy.** Google Play allows `READ_SMS` only for default SMS apps and a few approved uses, so `sms-api` cannot be used by most Play apps. Message Counter, now outside Play, reads SMS with its own code and does not use `sms-api`. | Do not port `sms-api` to 6.0; it stays available in 5.x (D10). |
 
 ### 4.4 Build, release and quality
 
@@ -221,7 +221,7 @@ Considered and left out of 6.0:
 |---|---|---|
 | **D8** | Which minSdk for 6.0? | **Decided 2026-11-25: 26 (Android 8.0).** Random Contact, the only app moving to 6.0, has most installs on Android 13 and newer (Android 17: 39%, 16: 15%, 13: 16%). Older devices keep the last 5.x-based release. |
 | **D9** | Keep `SimpleGraphView`, `ColorThemes` and `RoundedImageView`? | **Decided 2026-11-25: delete `SimpleGraphView` and `ColorThemes`** (#60). No app uses them (rechecked 2026-11-25: Random Contact, Trip O Meter, Message Counter, PNR Status, the sticker app and the sample). Keep `RoundedImageView` (12 uses) and `EmptyRecyclerView` (18 uses) in `ui`; rewrite `RoundedImageView` without per-frame bitmap allocations. |
-| **D10** | Port `sms-api` to 6.0? | **No.** Google Play restricts `READ_SMS`, and its only user, Message Counter, cannot function on Play for that reason. Leave it on 5.x; revive it in a later 6.x if an app needs it. |
+| **D10** | Port `sms-api` to 6.0? | **No** (confirmed 2026-12-12). No app uses it: Message Counter, the only app that reads SMS, does so with its own code and dropped `sms-api` as unused; Google Play restricts `READ_SMS` for most other apps. Leave it on 5.x; revive it in a later 6.x if an app needs it. |
 | **D11** | Rename artifacts (`contacts-api` → `contacts`, …)? | **Yes**, once, in 6.0 — renaming is cheapest when every app is migrating anyway. |
 | **D12** | Kotlin-only, or keep Java callers working? | **Decided 2026-11-19: Kotlin-first.** Sources and public APIs are Kotlin; Java interop is not a goal. Trip O Meter stays on 5.x until it is converted to Kotlin. |
 | **D13** | Is a coroutines dependency acceptable in data modules? | **Yes.** Random Contact already uses coroutines, and `suspend`/`Flow` replace the callback APIs. |
@@ -272,7 +272,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|---|
 | Remove `database-helpers` — done (#57) | D5, S3 | S |
 | Split `core` into `models`, `ui` and `review`; rename artifacts if D11 agrees | D7, D11 | M |
-| Remove `mocks` from `aeapps`; introduce `testing` with fakes | D3, S7 | M |
+| Remove `mocks` from `aeapps`; introduce `testing` with fakes — done (#59): `mocks` deleted, `testing` has model builders; each repository adds its fake (#62, #71) | D3, S7 | M |
 | Delete obsolete code: LG key workaround, duplicate helpers, D9 removals | A8, P2 | S |
 | Convert `models` and `utilities` to Kotlin | A6, A8, D12 | M |
 
@@ -320,7 +320,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|
 | Random Contact | Replace its random-contact gateway with `ContactsRepository`; offer Google Contacts labels as a source of random contacts (random-contact#38); picker contract; drop Anko and the preferences wrapper; a tip jar on `billing` (random-contact#59, section 11) |
 | Trip O Meter | Stays on 5.x (D12, D14). To move to 6.0 it first needs converting to Kotlin and replacing `DataBaseHelper` with Room (D5). |
-| Message Counter | None. Unpublished from Google Play on 2026-12-08 and distributed outside Play; it keeps 5.1 (`sms-api` is not ported, D10). |
+| Message Counter | None for now. Unpublished from Google Play on 2026-12-08 and distributed outside Play; it stays on 5.1. It uses `core`, `utilities`, `contacts-api` and `runtime-permissions` (not `sms-api`), all of which carry into 6.0, so it can move later without waiting on D10. |
 | Keep in Touch (new) | Built on 6.0 after its release. Needs contact lookup keys (#83), labels (#40), the picker contract, `permissions`, `preferences` and `billing`. See [KEEP-IN-TOUCH-PLAN.md](KEEP-IN-TOUCH-PLAN.md). |
 
 Random Contact is the first adopter: it uses the most-changed modules (contacts, picker,

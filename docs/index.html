@@ -145,16 +145,16 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <p>Ask for a Google Play rating after enough positive interactions, using Play In-App Review.</p>
                 </article>
                 <article class="card">
-                    <span class="artifact">mocks</span>
-                    <h3>Mocks</h3>
-                    <p>Fake contacts and messages for demos and unit tests. Best added as a test or debug dependency.</p>
+                    <span class="artifact">testing</span>
+                    <h3>Testing</h3>
+                    <p>Test data builders for contacts and messages. Add it with <code>testImplementation</code> only; it is not part of <code>aeapps</code>.</p>
                     <p class="depends">Uses <code>core</code></p>
                 </article>
             </div>
 
             <figure class="diagram">
                 <svg viewBox="0 0 760 250" role="img" aria-labelledby="diagram-title">
-                    <title id="diagram-title">Module dependencies: contacts-api, multi-contact, sms-api and mocks depend on core; utilities, runtime-permissions, billing-client and review have no module dependencies.</title>
+                    <title id="diagram-title">Module dependencies: contacts-api, multi-contact, sms-api and testing depend on core; utilities, runtime-permissions, billing-client and review have no module dependencies.</title>
                     <defs>
                         <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
@@ -172,7 +172,7 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <g class="node"><rect x="20" y="24" width="120" height="40" rx="8"/><text x="80" y="44">contacts-api</text></g>
                     <g class="node"><rect x="156" y="24" width="120" height="40" rx="8"/><text x="216" y="44">multi-contact</text></g>
                     <g class="node"><rect x="292" y="24" width="120" height="40" rx="8"/><text x="352" y="44">sms-api</text></g>
-                    <g class="node"><rect x="428" y="24" width="120" height="40" rx="8"/><text x="488" y="44">mocks</text></g>
+                    <g class="node"><rect x="428" y="24" width="120" height="40" rx="8"/><text x="488" y="44">testing</text></g>
 
                     <g class="node base"><rect x="224" y="170" width="120" height="40" rx="8"/><text x="284" y="190">core</text></g>
 
@@ -184,7 +184,7 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <text class="caption-text" x="665" y="230" text-anchor="middle">no module dependencies</text>
                 </svg>
                 <figcaption>
-                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all nine.
+                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all of them except <code>testing</code>.
                     “permissions” is <code>runtime-permissions</code>.
                 </figcaption>
             </figure>
