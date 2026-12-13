@@ -45,7 +45,6 @@ dependencyResolutionManagement {
 rootProject.name = "lib-aeapps"
 
 include (":core")
-include (":mocks")
 include (":utilities")
 include (":contacts-api")
 include (":multi-contact")
@@ -53,12 +52,12 @@ include (":runtime-permissions")
 include (":billing-client")
 include (":review")
 include (":sms-api")
+include (":testing")
 include (":aeapps")
 
 include (":sample")
 
 project(":core").projectDir = file("modules/core")
-project(":mocks").projectDir = file("modules/mocks")
 project(":utilities").projectDir = file("modules/utilities")
 project(":contacts-api").projectDir = file("modules/contacts-api")
 project(":multi-contact").projectDir = file("modules/multi-contact")
@@ -66,6 +65,7 @@ project(":runtime-permissions").projectDir = file("modules/runtime-permissions")
 project(":billing-client").projectDir = file("modules/billing-client")
 project(":review").projectDir = file("modules/review")
 project(":sms-api").projectDir = file("modules/sms-api")
+project(":testing").projectDir = file("modules/testing")
 
 project(":aeapps").projectDir = file("modules/aeapps")
 

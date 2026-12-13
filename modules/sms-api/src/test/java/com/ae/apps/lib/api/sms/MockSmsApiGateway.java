@@ -21,7 +21,7 @@ import android.content.ContentResolver;
 
 import com.ae.apps.lib.api.sms.impl.AbstractSmsApiGateway;
 import com.ae.apps.lib.common.models.MessageInfo;
-import com.ae.apps.lib.mock.MockSmsApiUtils;
+import com.ae.apps.lib.testing.TestModels;
 
 import java.util.List;
 
@@ -35,12 +35,12 @@ public class MockSmsApiGateway extends AbstractSmsApiGateway {
 
     @Override
     public List<MessageInfo> getMessagesForUri(String uri) {
-        return MockSmsApiUtils.getMessageInfoList(MESSAGE_INFO_COUNT);
+        return TestModels.testMessages(MESSAGE_INFO_COUNT);
     }
 
     @Override
     public List<MessageInfo> getMessagesForContact(String uri, String contactId) {
-        return MockSmsApiUtils.getMessageInfoList(MESSAGE_INFO_COUNT);
+        return TestModels.testMessages(MESSAGE_INFO_COUNT);
     }
 
 }

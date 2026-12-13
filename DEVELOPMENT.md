@@ -35,7 +35,7 @@ lib-aeapps/
 │   ├── multi-contact/
 │   ├── billing-client/
 │   ├── review/
-│   ├── mocks/
+│   ├── testing/               Test-only helpers, not in the umbrella
 │   └── aeapps/                Umbrella artifact, no code of its own
 │
 ├── sample/                    Demo application (not published)
@@ -85,8 +85,8 @@ The Gradle project names are flat (`:core`, `:sms-api`, …) even though the dir
 | `:multi-contact` | `multi-contact` | `com.ae.apps.lib.multi_contact` | Java | Multi-select contact picker base Activity, layouts |
 | `:billing-client` | `billing-client` | `com.ae.apps.lib.billing_client` | Kotlin | `AeBillingClient` over Play Billing 8 |
 | `:review` | `review` | `com.ae.apps.lib.review` | Java | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing-client`, the only modules with a Google Play dependency) |
-| `:mocks` | `mocks` | `com.ae.apps.lib.mocks` | Kotlin | Fake contacts and messages, mock names in en/es/fr |
-| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on all nine modules above |
+| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testMessage`, `testMessages`); fakes for each repository as they are added. For `testImplementation` only; not in `aeapps` |
+| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eight production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java | Demo app |
 
 Two naming details worth knowing:
@@ -106,7 +106,7 @@ Two naming details worth knowing:
 core  ◄── contacts-api
   ▲  ◄── multi-contact
   ├──── sms-api
-  └──── mocks
+  └──── testing   (test-only)
 
 utilities            (no module dependencies)
 runtime-permissions  (no module dependencies)
@@ -149,7 +149,7 @@ modules/<name>/
     │   └── res/
     └── test/
         ├── java/…                 Java tests (JUnit 6 / Jupiter)
-        └── kotlin/…               Kotlin tests (billing-client, mocks)
+        └── kotlin/…               Kotlin tests (billing-client)
 ```
 
 A module's `build.gradle.kts` looks like this; everything else comes from the convention plugin:
@@ -166,7 +166,7 @@ android {
 dependencies {
     api(project(":core"))
     implementation(libs.androidx.appcompat)
-    testImplementation(project(":mocks"))
+    testImplementation(project(":testing"))
 }
 ```
 
@@ -175,11 +175,11 @@ Because the library manifests are empty, **the consuming app must declare permis
 
 All unit tests use **JUnit 6 (Jupiter) and Mockito** on the JUnit Platform. The setup is shared
 and lives in the convention plugin, so a module's own script only adds what is specific to
-it (for example `mockito-kotlin` for Kotlin tests, or `project(":mocks")`). See section 3.6.
+it (for example `mockito-kotlin` for Kotlin tests, or `project(":testing")`). See section 3.6.
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `contacts-api`, `sms-api`, `runtime-permissions`, `utilities`, `billing-client`, `mocks` | `core`, `multi-contact`, `review`, `aeapps`, `sample` |
+| `contacts-api`, `sms-api`, `runtime-permissions`, `utilities`, `billing-client`, `review`, `testing` | `core`, `multi-contact`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.
@@ -462,7 +462,7 @@ component, set up by the convention plugin:
 ```
 groupId    = aeapps.group (com.github.midhunhk.lib-aeapps)
 artifactId = the project name: core | utilities | contacts-api | sms-api | runtime-permissions |
-             multi-contact | billing-client | review | mocks | aeapps
+             multi-contact | billing-client | review | testing | aeapps
 version    = aeapps.version
 ```
 
