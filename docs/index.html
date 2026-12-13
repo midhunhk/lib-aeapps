@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>lib-aeapps · Android library</title>
-    <meta name="description" content="lib-aeapps is a modular Android library with reusable building blocks for contacts, SMS, runtime permissions, Play Billing, in-app reviews and more.">
+    <meta name="description" content="lib-aeapps is a modular Android library with reusable building blocks for contacts, runtime permissions, Play Billing, in-app reviews and more.">
     <meta name="theme-color" content="#1e0757">
     <link rel="icon" href="assets/img/icon/favicon.ico">
     <link rel="stylesheet" href="assets/css/site.css">
@@ -32,7 +32,7 @@
         <div class="container">
             <h1>Reusable building blocks for Android apps</h1>
             <p class="lead">
-                lib-aeapps packages the boilerplate behind contacts, SMS, runtime permissions,
+                lib-aeapps packages the boilerplate behind contacts, runtime permissions,
                 Google Play Billing and in-app reviews into small modules. Use one, or use them all.
             </p>
             <div class="hero-meta">
@@ -97,46 +97,45 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
             <h2>Modules</h2>
             <p class="intro">
                 Each module is a separate artifact. Modules bring in the ones they depend on, so adding
-                <code>contacts-api</code> also adds <code>core</code>.
+                <code>contacts</code> also adds <code>models</code>.
             </p>
 
             <div class="grid grid-3">
                 <article class="card">
-                    <span class="artifact">core</span>
-                    <h3>Core</h3>
-                    <p>Shared models, custom views, a toolbar base activity and common resources.</p>
+                    <span class="artifact">models</span>
+                    <h3>Models</h3>
+                    <p>The shared data classes for contacts, phone numbers and messages, with no UI or Google Play dependencies.</p>
+                </article>
+                <article class="card">
+                    <span class="artifact">ui</span>
+                    <h3>UI</h3>
+                    <p>An empty-state RecyclerView, a rounded image view, a toolbar base activity and shared resources.</p>
                 </article>
                 <article class="card">
                     <span class="artifact">utilities</span>
                     <h3>Utilities</h3>
-                    <p>Helpers for intents, dialogs, phone calls, texts, package checks and formatting.</p>
+                    <p>Safe helpers for opening web pages, dialling, texting, showing contacts and email, plus dialogs and package checks.</p>
                 </article>
                 <article class="card">
-                    <span class="artifact">contacts-api</span>
-                    <h3>Contacts API</h3>
+                    <span class="artifact">contacts</span>
+                    <h3>Contacts</h3>
                     <p>Read and cache device contacts, look up phone numbers and pictures, pick a random contact.</p>
-                    <p class="depends">Uses <code>core</code></p>
+                    <p class="depends">Uses <code>models</code></p>
                 </article>
                 <article class="card">
-                    <span class="artifact">sms-api</span>
-                    <h3>SMS API</h3>
-                    <p>Count and read messages by folder or by contact through a simple gateway.</p>
-                    <p class="depends">Uses <code>core</code></p>
+                    <span class="artifact">contacts-picker</span>
+                    <h3>Contacts picker</h3>
+                    <p>A searchable screen for selecting several contacts, plus a single-contact picker fragment.</p>
+                    <p class="depends">Uses <code>models</code>, <code>ui</code></p>
                 </article>
                 <article class="card">
-                    <span class="artifact">runtime-permissions</span>
-                    <h3>Runtime permissions</h3>
+                    <span class="artifact">permissions</span>
+                    <h3>Permissions</h3>
                     <p>Base activities, a fragment and a checker that handle requesting and reacting to permissions.</p>
                 </article>
                 <article class="card">
-                    <span class="artifact">multi-contact</span>
-                    <h3>Multi-contact picker</h3>
-                    <p>A searchable screen for selecting several contacts, plus a single-contact picker fragment.</p>
-                    <p class="depends">Uses <code>core</code></p>
-                </article>
-                <article class="card">
-                    <span class="artifact">billing-client</span>
-                    <h3>Billing client</h3>
+                    <span class="artifact">billing</span>
+                    <h3>Billing</h3>
                     <p>A lifecycle-aware wrapper around Google Play Billing Library 8 for one-time products.</p>
                 </article>
                 <article class="card">
@@ -148,13 +147,13 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     <span class="artifact">testing</span>
                     <h3>Testing</h3>
                     <p>Test data builders for contacts and messages. Add it with <code>testImplementation</code> only; it is not part of <code>aeapps</code>.</p>
-                    <p class="depends">Uses <code>core</code></p>
+                    <p class="depends">Uses <code>models</code></p>
                 </article>
             </div>
 
             <figure class="diagram">
                 <svg viewBox="0 0 760 250" role="img" aria-labelledby="diagram-title">
-                    <title id="diagram-title">Module dependencies: contacts-api, multi-contact, sms-api and testing depend on core; utilities, runtime-permissions, billing-client and review have no module dependencies.</title>
+                    <title id="diagram-title">Module dependencies: contacts, contacts-picker and testing depend on models; contacts-picker also depends on ui; utilities, permissions, billing and review have no module dependencies.</title>
                     <defs>
                         <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
@@ -163,29 +162,28 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
 
                     <!-- edges: from each feature module to the module it depends on -->
                     <g class="edges">
-                        <line class="edge" x1="80" y1="64" x2="254" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="216" y1="64" x2="274" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="352" y1="64" x2="294" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="488" y1="64" x2="314" y2="168" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="80" y1="64" x2="194" y2="168" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="216" y1="64" x2="214" y2="168" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="236" y1="64" x2="410" y2="168" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="352" y1="64" x2="244" y2="168" marker-end="url(#arrowhead)"/>
                     </g>
 
-                    <g class="node"><rect x="20" y="24" width="120" height="40" rx="8"/><text x="80" y="44">contacts-api</text></g>
-                    <g class="node"><rect x="156" y="24" width="120" height="40" rx="8"/><text x="216" y="44">multi-contact</text></g>
-                    <g class="node"><rect x="292" y="24" width="120" height="40" rx="8"/><text x="352" y="44">sms-api</text></g>
-                    <g class="node"><rect x="428" y="24" width="120" height="40" rx="8"/><text x="488" y="44">testing</text></g>
+                    <g class="node"><rect x="20" y="24" width="120" height="40" rx="8"/><text x="80" y="44">contacts</text></g>
+                    <g class="node"><rect x="156" y="24" width="120" height="40" rx="8"/><text x="216" y="44">contacts-picker</text></g>
+                    <g class="node"><rect x="292" y="24" width="120" height="40" rx="8"/><text x="352" y="44">testing</text></g>
 
-                    <g class="node base"><rect x="224" y="170" width="120" height="40" rx="8"/><text x="284" y="190">core</text></g>
+                    <g class="node base"><rect x="164" y="170" width="120" height="40" rx="8"/><text x="224" y="190">models</text></g>
+                    <g class="node base"><rect x="380" y="170" width="120" height="40" rx="8"/><text x="440" y="190">ui</text></g>
 
                     <!-- modules with no module dependencies -->
                     <g class="node base"><rect x="590" y="24" width="150" height="36" rx="8"/><text x="665" y="42">utilities</text></g>
                     <g class="node"><rect x="590" y="72" width="150" height="36" rx="8"/><text x="665" y="90">permissions</text></g>
-                    <g class="node"><rect x="590" y="120" width="150" height="36" rx="8"/><text x="665" y="138">billing-client</text></g>
+                    <g class="node"><rect x="590" y="120" width="150" height="36" rx="8"/><text x="665" y="138">billing</text></g>
                     <g class="node"><rect x="590" y="168" width="150" height="36" rx="8"/><text x="665" y="186">review</text></g>
                     <text class="caption-text" x="665" y="230" text-anchor="middle">no module dependencies</text>
                 </svg>
                 <figcaption>
                     Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all of them except <code>testing</code>.
-                    “permissions” is <code>runtime-permissions</code>.
                 </figcaption>
             </figure>
         </div>
@@ -227,10 +225,6 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                     A sample app on Google Play shows the contacts API, the multi-contact picker and more, built on
                     the library. Its source lives in the <a href="https://github.com/midhunhk/lib-aeapps/tree/main/sample"><code>sample</code></a> folder.
                 </p>
-                <p class="note">
-                    The Play Store build leaves out the SMS feature, because Google Play restricts the
-                    <code>READ_SMS</code> permission. Build the sample from source to try it.
-                </p>
                 <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ae.apps.lib.sample">
                     <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png">
                 </a>
@@ -238,7 +232,6 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
             <div class="screenshots">
                 <img src="resources/v4/screenshots/01-home.png" alt="Sample app home screen listing library features" loading="lazy" width="1080" height="2220">
                 <img src="resources/v4/screenshots/03-contacts.png" alt="Contacts API showing a random contact" loading="lazy" width="1080" height="2220">
-                <img src="resources/v4/screenshots/04-sms.png" alt="SMS API showing message counts" loading="lazy" width="1080" height="2220">
             </div>
         </div>
     </section>

@@ -82,7 +82,7 @@ marked **verify**. Re-check them against current documentation when the work sta
 | D1 | Raise minSdk 21 → 23 | Superseded by D8: raised to 26 in 6.0 (#56) |
 | D3 | Remove `mocks` from the `aeapps` umbrella | Not applied; release APKs of umbrella users ship mock data |
 | D5 | Remove `database-helpers` in 6.0 | Done on `nannyberry` (#57) |
-| D7 | Split `core` into models and UI in 6.0 | Pending — this release |
+| D7 | Split `core` into models and UI in 6.0 | Done (#58) |
 
 ### 3.3 How the apps use the library
 
@@ -179,7 +179,7 @@ Severity: **A** = must have for 6.0 · **B** = should have · **C** = nice to ha
 | `testing` | replaces `mocks` | Fakes for every repository, test data builders | `models`, coroutines-test |
 | `aeapps` | `aeapps` | Umbrella of the production modules | all of the above except `testing` |
 | — | `database-helpers` | **Removed** (D5, S3) | — |
-| — | `sms-api` | **Not ported**; stays available in 5.x (D10, P5) | — |
+| — | `sms-api` | **Not ported**; removed from the 6.0 line in #58, stays available in 5.x (D10, P5) | — |
 
 Module names drop the `-api` suffix because the artifacts are already namespaced. Renaming is
 optional: if D11 decides to keep the 5.x artifact IDs where the purpose is unchanged, the plan
@@ -222,7 +222,7 @@ Considered and left out of 6.0:
 | **D8** | Which minSdk for 6.0? | **Decided 2026-11-25: 26 (Android 8.0).** Random Contact, the only app moving to 6.0, has most installs on Android 13 and newer (Android 17: 39%, 16: 15%, 13: 16%). Older devices keep the last 5.x-based release. |
 | **D9** | Keep `SimpleGraphView`, `ColorThemes` and `RoundedImageView`? | **Decided 2026-11-25: delete `SimpleGraphView` and `ColorThemes`** (#60). No app uses them (rechecked 2026-11-25: Random Contact, Trip O Meter, Message Counter, PNR Status, the sticker app and the sample). Keep `RoundedImageView` (12 uses) and `EmptyRecyclerView` (18 uses) in `ui`; rewrite `RoundedImageView` without per-frame bitmap allocations. |
 | **D10** | Port `sms-api` to 6.0? | **No** (confirmed 2026-12-12). No app uses it: Message Counter, the only app that reads SMS, does so with its own code and dropped `sms-api` as unused; Google Play restricts `READ_SMS` for most other apps. Leave it on 5.x; revive it in a later 6.x if an app needs it. |
-| **D11** | Rename artifacts (`contacts-api` → `contacts`, …)? | **Yes**, once, in 6.0 — renaming is cheapest when every app is migrating anyway. |
+| **D11** | Rename artifacts (`contacts-api` → `contacts`, …)? | **Yes**, once, in 6.0 — renaming is cheapest when every app is migrating anyway. **Confirmed 2026-12-12 and done (#58)**: `contacts`, `contacts-picker`, `permissions`, `billing`; namespaces follow, Java packages unchanged. `sms-api` keeps its name (D10). |
 | **D12** | Kotlin-only, or keep Java callers working? | **Decided 2026-11-19: Kotlin-first.** Sources and public APIs are Kotlin; Java interop is not a goal. Trip O Meter stays on 5.x until it is converted to Kotlin. |
 | **D13** | Is a coroutines dependency acceptable in data modules? | **Yes.** Random Contact already uses coroutines, and `suspend`/`Flow` replace the callback APIs. |
 | **D14** | How long is 5.x maintained? | **Critical and security fixes only**, as `5.1.x` patch releases from the `mulberry` branch, for as long as Trip O Meter depends on it. No new features. |
@@ -271,7 +271,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 | Task | Refs | Effort |
 |---|---|---|
 | Remove `database-helpers` — done (#57) | D5, S3 | S |
-| Split `core` into `models`, `ui` and `review`; rename artifacts if D11 agrees | D7, D11 | M |
+| Split `core` into `models`, `ui` and `review`; rename artifacts if D11 agrees — done (#58; `review` in #80) | D7, D11 | M |
 | Remove `mocks` from `aeapps`; introduce `testing` with fakes — done (#59): `mocks` deleted, `testing` has model builders; each repository adds its fake (#62, #71) | D3, S7 | M |
 | Delete obsolete code: LG key workaround, duplicate helpers, D9 removals | A8, P2 | S |
 | Convert `models` and `utilities` to Kotlin | A6, A8, D12 | M |
@@ -306,7 +306,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 
 | Task | Refs | Effort |
 |---|---|---|
-| `guides/MIGRATION-v6.md`: artifact map, API before/after, the 5.x maintenance policy | D14 | L |
+| `guides/MIGRATION-v6.md`: artifact map (started in #58), API before/after, the 5.x maintenance policy; update the docs site's getting-started snippet to the 6.0 artifacts | D14 | L |
 | Sample app rewritten against 6.0, including a tip-jar billing demo and permissions demos | — | L |
 | Migrate Random Contact against each pre-release | — | L |
 | Release automation workflow | Q6 | M |

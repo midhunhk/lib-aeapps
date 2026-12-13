@@ -7,15 +7,14 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
-
-    // The umbrella artifact: every library module
-    api(project(":core"))
-    api(project(":contacts-api"))
-    api(project(":multi-contact"))
-    api(project(":runtime-permissions"))
-    api(project(":billing-client"))
-    api(project(":review"))
-    api(project(":sms-api"))
+    // The umbrella artifact: every production module. testing is left out on purpose: it is
+    // for testImplementation only.
+    api(project(":models"))
+    api(project(":ui"))
     api(project(":utilities"))
+    api(project(":contacts"))
+    api(project(":contacts-picker"))
+    api(project(":permissions"))
+    api(project(":billing"))
+    api(project(":review"))
 }
