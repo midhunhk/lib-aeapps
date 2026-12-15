@@ -1,8 +1,8 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
-#### Version 6.0.0 [Unreleased]
-- lib: start of the 6.0 development line; see `guides/RELEASE-PLAN-v6.md` for the planned changes
+#### Version 6.0.0-alpha.01 [Dec 2026]
+- lib: first 6.0 pre-release. Artifacts are renamed and several APIs change; see `guides/MIGRATION-v6.md`. The remaining work is in `guides/RELEASE-PLAN-v6.md` and issue #78
 - lib: `core` is split into `models` (the data classes, with no AndroidX UI or Google Play dependencies) and `ui` (`EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity` and the shared resources). Four artifacts are renamed: `contacts-api` → `contacts`, `multi-contact` → `contacts-picker`, `runtime-permissions` → `permissions`, `billing-client` → `billing`. Namespaces follow, so the `R` classes move (`com.ae.apps.lib.core.R` → `com.ae.apps.lib.ui.R`, and so on); Java packages are unchanged. Each module now depends only on what it uses: `contacts` no longer brings in AppCompat or RecyclerView. See `guides/MIGRATION-v6.md` for the old → new table (#58)
 - sms-api: removed (decision D10). No app uses it, and Google Play allows `READ_SMS` only for default SMS apps. v5.1.0 stays available on JitPack; the sample's SMS screen is removed too
 - models, contacts: `ContactInfo` no longer holds the contact's decoded photo, which stayed in memory for as long as the gateway did. It has `photoUri` and `photoThumbnailUri` instead, `content://` links that the contacts gateway reads with the contact at no extra cost; apps load them with their image loader or `ImageView.setImageURI` and show their own placeholder when they are `null`. `ContactInfoOptions.includeContactPicture` and `defaultContactPicture` are removed, along with `PictureCache` and `DefaultPictureCache` (#68)
