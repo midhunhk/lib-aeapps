@@ -122,8 +122,6 @@ public class ContactsSampleActivity extends AppCompatActivity
         if(null != randomContact) {
             ContactInfoOptions options = new ContactInfoOptions.Builder()
                     .includePhoneDetails(true)
-                    .includeContactPicture(true)
-                    .defaultContactPicture(com.ae.apps.lib.ui.R.drawable.profile_icon_3)
                     .filterDuplicatePhoneNumbers(true)
                     .build();
             ContactInfo contactInfo = contactsApiGateway.getContactInfo(
@@ -133,7 +131,12 @@ public class ContactsSampleActivity extends AppCompatActivity
             contactName.setText(contactInfo.getName());
 
             ImageView profile = findViewById(R.id.img_contact_profile);
-            profile.setImageBitmap(contactInfo.getPicture());
+            // The contact holds a link to its photo; show a placeholder when it has none
+            if (null != contactInfo.getPhotoUri()) {
+                profile.setImageURI(contactInfo.getPhotoUri());
+            } else {
+                profile.setImageResource(com.ae.apps.lib.ui.R.drawable.profile_icon_3);
+            }
 
             if (null != contactInfo.getPhoneNumbers() && !contactInfo.getPhoneNumbers().isEmpty()) {
                 TextView phoneNum1 = findViewById(R.id.text_phone_num1);

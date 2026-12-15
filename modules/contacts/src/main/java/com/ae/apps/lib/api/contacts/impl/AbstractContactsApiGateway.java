@@ -20,12 +20,8 @@ package com.ae.apps.lib.api.contacts.impl;
 import static com.ae.apps.lib.api.contacts.utils.ContactsApiConstants.SELECT_WITH_CONTACT_ID;
 
 import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.res.Resources;
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.ContactsContract;
@@ -39,8 +35,6 @@ import com.ae.apps.lib.api.contacts.types.ContactsDataConsumer;
 import com.ae.apps.lib.api.contacts.utils.ContactsApiUtils;
 import com.ae.apps.lib.common.models.ContactInfo;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -177,7 +171,8 @@ public abstract class AbstractContactsApiGateway implements ContactsApiGateway {
                     null, SELECT_WITH_CONTACT_ID, new String[]{contactInfo.getId()},
                     null);
             return contactInfo.copy(contactInfo.getId(), contactInfo.getName(), contactInfo.hasPhoneNumber(),
-                    ContactsApiUtils.createPhoneNumberList(phoneCursor, resources), contactInfo.getPicture());
+                    ContactsApiUtils.createPhoneNumberList(phoneCursor, resources), contactInfo.getPhotoUri(),
+                    contactInfo.getPhotoThumbnailUri());
         }
         return contactInfo;
     }
@@ -191,28 +186,6 @@ public abstract class AbstractContactsApiGateway implements ContactsApiGateway {
             if (cached.get(i).getId().equals(contactInfo.getId())) {
                 cached.set(i, contactInfo);
                 return;
-            }
-        }
-    }
-
-    @Nullable
-    protected Bitmap getContactPicture(final String contactId) {
-        long contactIdLong = Long.parseLong(contactId);
-        Uri contactPhotoUri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactIdLong);
-
-        InputStream photoDataStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver,
-                contactPhotoUri);
-
-        if (null == photoDataStream) {
-            return null;
-        }
-        try {
-            return BitmapFactory.decodeStream(photoDataStream);
-        } finally {
-            try {
-                photoDataStream.close();
-            } catch (IOException e) {
-                // Nothing useful to do if the stream fails to close
             }
         }
     }

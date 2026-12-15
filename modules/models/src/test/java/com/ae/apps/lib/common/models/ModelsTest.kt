@@ -22,7 +22,8 @@ class ModelsTest {
         assertNull(contact.name)
         assertFalse(contact.hasPhoneNumber)
         assertNull(contact.phoneNumbers)
-        assertNull(contact.picture)
+        assertNull(contact.photoUri)
+        assertNull(contact.photoThumbnailUri)
     }
 
     @Test

@@ -30,7 +30,9 @@ public interface ContactsApiConstants {
     String[] PROJECTION_CONTACTS = new String[]{
             ContactsContract.Contacts._ID,
             ContactsContract.Contacts.DISPLAY_NAME,
-            ContactsContract.Contacts.HAS_PHONE_NUMBER
+            ContactsContract.Contacts.HAS_PHONE_NUMBER,
+            ContactsContract.Contacts.PHOTO_URI,
+            ContactsContract.Contacts.PHOTO_THUMBNAIL_URI
     };
 
     String[] PROJECTION_ID_RAW_CONTACT_ID = new String[]{
