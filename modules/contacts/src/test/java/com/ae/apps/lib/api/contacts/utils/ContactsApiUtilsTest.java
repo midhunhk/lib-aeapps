@@ -8,11 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.database.Cursor;
+import android.net.Uri;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds;
@@ -21,6 +23,7 @@ import com.ae.apps.lib.common.models.ContactInfo;
 import com.ae.apps.lib.common.models.PhoneNumber;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import java.util.Arrays;
 import java.util.List;
@@ -31,6 +34,14 @@ public class ContactsApiUtilsTest {
             BaseColumns._ID,
             ContactsContract.Contacts.DISPLAY_NAME,
             ContactsContract.Contacts.HAS_PHONE_NUMBER
+    };
+
+    private static final String[] CONTACT_COLUMNS_WITH_PHOTOS = {
+            BaseColumns._ID,
+            ContactsContract.Contacts.DISPLAY_NAME,
+            ContactsContract.Contacts.HAS_PHONE_NUMBER,
+            ContactsContract.Contacts.PHOTO_URI,
+            ContactsContract.Contacts.PHOTO_THUMBNAIL_URI
     };
 
     private static final String[] PHONE_COLUMNS = {
@@ -80,6 +91,35 @@ public class ContactsApiUtilsTest {
         assertEquals("Alice", contactInfo.getName());
         assertTrue(contactInfo.hasPhoneNumber());
         assertNull(contactInfo.getPhoneNumbers());
+    }
+
+    @Test
+    public void createContactInfo_reads_photo_links_not_photos() {
+        Uri photo = mock(Uri.class);
+        Uri thumbnail = mock(Uri.class);
+        try (MockedStatic<Uri> uris = mockStatic(Uri.class)) {
+            uris.when(() -> Uri.parse("content://contacts/1/photo")).thenReturn(photo);
+            uris.when(() -> Uri.parse("content://contacts/1/thumbnail")).thenReturn(thumbnail);
+            Cursor cursor = cursorOf(CONTACT_COLUMNS_WITH_PHOTOS, new String[]{
+                    "1", "Alice", "1", "content://contacts/1/photo", "content://contacts/1/thumbnail"});
+            cursor.moveToFirst();
+
+            ContactInfo contactInfo = ContactsApiUtils.createContactInfo(cursor);
+
+            assertEquals(photo, contactInfo.getPhotoUri());
+            assertEquals(thumbnail, contactInfo.getPhotoThumbnailUri());
+        }
+    }
+
+    @Test
+    public void createContactInfo_without_a_photo_has_no_photo_links() {
+        Cursor cursor = cursorOf(CONTACT_COLUMNS_WITH_PHOTOS, new String[]{"1", "Alice", "1", null, ""});
+        cursor.moveToFirst();
+
+        ContactInfo contactInfo = ContactsApiUtils.createContactInfo(cursor);
+
+        assertNull(contactInfo.getPhotoUri());
+        assertNull(contactInfo.getPhotoThumbnailUri());
     }
 
     @Test

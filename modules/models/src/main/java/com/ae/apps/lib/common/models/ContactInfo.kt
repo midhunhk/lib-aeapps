@@ -17,7 +17,7 @@
 
 package com.ae.apps.lib.common.models
 
-import android.graphics.Bitmap
+import android.net.Uri
 
 /**
  * A contact read from the device's address book.
@@ -31,7 +31,11 @@ import android.graphics.Bitmap
  * @property hasPhoneNumber whether the address book has at least one phone number for this contact
  * @property phoneNumbers the contact's phone numbers, or `null` if they have not been read yet.
  *   An empty list means they were read and there are none.
- * @property picture the contact's photo, or `null` if it has not been read or there is none
+ * @property photoUri a `content://` link to the contact's photo, or `null` if it has none. Load it
+ *   with an image loader, or `ImageView.setImageURI`, when it is shown; the contact does not hold
+ *   the image itself. Reading it needs the `READ_CONTACTS` permission.
+ * @property photoThumbnailUri a link to a small version of the photo, for lists, or `null` if the
+ *   contact has none
  * @since 6.0 (a mutable Java class with setters before 6.0)
  */
 public data class ContactInfo
@@ -42,7 +46,8 @@ constructor(
     @get:JvmName("hasPhoneNumber")
     val hasPhoneNumber: Boolean = false,
     val phoneNumbers: List<PhoneNumber>? = null,
-    val picture: Bitmap? = null
+    val photoUri: Uri? = null,
+    val photoThumbnailUri: Uri? = null
 ) : Comparable<ContactInfo> {
     override fun compareTo(other: ContactInfo): Int = id.compareTo(other.id)
 }

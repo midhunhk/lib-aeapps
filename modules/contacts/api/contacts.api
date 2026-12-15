@@ -21,7 +21,6 @@ public abstract class com/ae/apps/lib/api/contacts/impl/AbstractContactsApiGatew
 	protected fun createCallbackExecutor ()Ljava/util/concurrent/Executor;
 	public fun getAllContacts ()Ljava/util/List;
 	public fun getContactInfo (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	protected fun getContactPicture (Ljava/lang/String;)Landroid/graphics/Bitmap;
 	public fun getReadContactsCount ()J
 	protected fun hasMultiplePhoneNumbers (Lcom/ae/apps/lib/common/models/ContactInfo;)Z
 	public fun initialize (Lcom/ae/apps/lib/api/contacts/types/ContactInfoFilterOptions;)V
@@ -61,18 +60,14 @@ public final class com/ae/apps/lib/api/contacts/types/ContactInfoFilterOptions {
 }
 
 public final class com/ae/apps/lib/api/contacts/types/ContactInfoOptions {
-	public fun getDefaultContactPicture ()I
 	public fun isFilterDuplicatePhoneNumbers ()Z
-	public fun isIncludeContactPicture ()Z
 	public fun isIncludePhoneDetails ()Z
 }
 
 public class com/ae/apps/lib/api/contacts/types/ContactInfoOptions$Builder {
 	public fun <init> ()V
 	public fun build ()Lcom/ae/apps/lib/api/contacts/types/ContactInfoOptions;
-	public fun defaultContactPicture (I)Lcom/ae/apps/lib/api/contacts/types/ContactInfoOptions$Builder;
 	public fun filterDuplicatePhoneNumbers (Z)Lcom/ae/apps/lib/api/contacts/types/ContactInfoOptions$Builder;
-	public fun includeContactPicture (Z)Lcom/ae/apps/lib/api/contacts/types/ContactInfoOptions$Builder;
 	public fun includePhoneDetails (Z)Lcom/ae/apps/lib/api/contacts/types/ContactInfoOptions$Builder;
 }
 
@@ -100,18 +95,5 @@ public class com/ae/apps/lib/api/contacts/utils/ContactsApiUtils {
 	public static fun createContactInfo (Landroid/database/Cursor;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static fun createContactsList (Landroid/database/Cursor;Z)Ljava/util/List;
 	public static fun createPhoneNumberList (Landroid/database/Cursor;Landroid/content/res/Resources;)Ljava/util/List;
-}
-
-public class com/ae/apps/lib/api/contacts/utils/DefaultPictureCache : com/ae/apps/lib/api/contacts/utils/PictureCache {
-	public fun insert (Ljava/lang/String;Landroid/graphics/Bitmap;)V
-	public static fun newInstance ()Lcom/ae/apps/lib/api/contacts/utils/DefaultPictureCache;
-	public fun remove (Ljava/lang/String;)V
-	public fun retrieve (Ljava/lang/String;)Landroid/graphics/Bitmap;
-}
-
-public abstract interface class com/ae/apps/lib/api/contacts/utils/PictureCache {
-	public abstract fun insert (Ljava/lang/String;Landroid/graphics/Bitmap;)V
-	public abstract fun remove (Ljava/lang/String;)V
-	public abstract fun retrieve (Ljava/lang/String;)Landroid/graphics/Bitmap;
 }
 

@@ -20,6 +20,7 @@ package com.ae.apps.lib.api.contacts.utils;
 import android.annotation.SuppressLint;
 import android.content.res.Resources;
 import android.database.Cursor;
+import android.net.Uri;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds;
@@ -56,7 +57,23 @@ public class ContactsApiUtils {
         if (null == id) {
             return null;
         }
-        return new ContactInfo(id, name, hasPhoneNumber);
+        return new ContactInfo(id, name, hasPhoneNumber, null,
+                readUri(cursor, ContactsContract.Contacts.PHOTO_URI),
+                readUri(cursor, ContactsContract.Contacts.PHOTO_THUMBNAIL_URI));
+    }
+
+    /**
+     * Reads the column as a link, or returns {@code null} if the cursor has no such column or the
+     * value is empty.
+     */
+    @Nullable
+    private static Uri readUri(final Cursor cursor, final String column) {
+        int index = cursor.getColumnIndex(column);
+        if (index < 0) {
+            return null;
+        }
+        String value = cursor.getString(index);
+        return null == value || value.isEmpty() ? null : Uri.parse(value);
     }
 
     public static List<ContactInfo> createContactsList(Cursor cursor,

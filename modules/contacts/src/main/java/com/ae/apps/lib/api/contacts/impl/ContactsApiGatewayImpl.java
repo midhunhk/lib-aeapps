@@ -25,8 +25,6 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.provider.ContactsContract;
 
@@ -38,8 +36,6 @@ import com.ae.apps.lib.api.contacts.types.ContactInfoFilterOptions;
 import com.ae.apps.lib.api.contacts.types.ContactInfoOptions;
 import com.ae.apps.lib.api.contacts.utils.ContactsApiConstants;
 import com.ae.apps.lib.api.contacts.utils.ContactsApiUtils;
-import com.ae.apps.lib.api.contacts.utils.DefaultPictureCache;
-import com.ae.apps.lib.api.contacts.utils.PictureCache;
 import com.ae.apps.lib.common.models.ContactInfo;
 import com.ae.apps.lib.common.models.PhoneNumber;
 
@@ -54,12 +50,10 @@ import java.util.Random;
  */
 public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
 
-    private final PictureCache bitmapCache;
 
     private ContactsApiGatewayImpl(Builder builder) {
         this.resources = builder.resources;
         this.contentResolver = builder.contentResolver;
-        this.bitmapCache = DefaultPictureCache.newInstance();
     }
 
     @Override
@@ -98,8 +92,6 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
             int contactIndex = random.nextInt(Integer.parseInt(getReadContactsCount() + ""));
             final ContactInfoOptions options = new ContactInfoOptions.Builder()
                     .includePhoneDetails(true)
-                    .includeContactPicture(true)
-            //        .defaultContactPicture(com.ae.apps.lib.R.drawable.profile_icon_1)
                     .build();
             // Also replaces the cached contact with the one that has the details
             contactInfo = getContactInfo(contacts.get(contactIndex).getId(), options);
@@ -168,15 +160,6 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
             contactInfo = withPhoneDetails(contactInfo);
         }
         List<PhoneNumber> phoneNumbers = contactInfo.getPhoneNumbers();
-        Bitmap picture = contactInfo.getPicture();
-        if (options.isIncludeContactPicture()) {
-            Bitmap contactPicture = getContactPicture(contactId);
-            if (null != contactPicture) {
-                picture = contactPicture;
-            } else if (null != resources && options.getDefaultContactPicture() > 0) {
-                picture = getDefaultContactPicture(options);
-            }
-        }
         // Only run the below logic if the user has more than one phone numbers
         if (options.isFilterDuplicatePhoneNumbers()
                 && options.isIncludePhoneDetails()
@@ -192,22 +175,10 @@ public class ContactsApiGatewayImpl extends AbstractContactsApiGateway {
             phoneNumbers = new ArrayList<>(phoneNumbersMap.values());
         }
         ContactInfo detailed = contactInfo.copy(contactInfo.getId(), contactInfo.getName(),
-                contactInfo.hasPhoneNumber(), phoneNumbers, picture);
+                contactInfo.hasPhoneNumber(), phoneNumbers, contactInfo.getPhotoUri(),
+                contactInfo.getPhotoThumbnailUri());
         replaceCachedContact(detailed);
         return detailed;
-    }
-
-    private Bitmap getDefaultContactPicture(ContactInfoOptions options) {
-        String key = String.valueOf(options.getDefaultContactPicture());
-        // This should improve performance if there are a lot of contacts without a profile picture
-        // Using a cache should allow to reuse already decoded default pictures as Bitmap objects
-        // are big and expensive to create
-        Bitmap decodedBitmap = bitmapCache.retrieve(key);
-        if(null == decodedBitmap){
-            decodedBitmap = BitmapFactory.decodeResource(resources, options.getDefaultContactPicture());
-            bitmapCache.insert(key, decodedBitmap);
-        }
-        return decodedBitmap;
     }
 
     /**

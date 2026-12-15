@@ -81,7 +81,7 @@ and add details with `copy`; there are no setters.
 |---|---|
 | `new ContactInfo()` then `setId`, `setName`, `setHasPhoneNumber` | `ContactInfo(id, name, hasPhoneNumber)`; `id` cannot be null |
 | `getPhoneNumbersList()` / `setPhoneNumbersList(list)` | `phoneNumbers` (`getPhoneNumbers()`), `null` until read; `copy(phoneNumbers = list)` |
-| `getPicture()` / `setPicture(bitmap)` | `picture`; `copy(picture = bitmap)` |
+| `getPicture()` / `setPicture(bitmap)` | `photoUri` and `photoThumbnailUri` (`content://` links, `null` when there is no photo); see section 5 |
 | `hasPhoneNumber()` | `hasPhoneNumber` (still `hasPhoneNumber()` from Java) |
 | `PhoneNumberInfo` | `PhoneNumber` |
 | `getPhoneNumber()`, `getPhoneType()`, `getUnformattedPhoneNumber()` | `number`, `type`, `unformattedNumber` (digits only) |
@@ -111,3 +111,26 @@ them as extension functions, for example `context.showInfoDialog(title, message)
 | `new EmailIntentBuilder().to(…).subject(…).body(…).get()` | `Intents.emailIntent(to, subject, body)` |
 | `IntentUtils.getShareIntent(context, textRes, titleRes, subjectRes)` | `Intents.shareTextIntent(text, subject, title)`; pass strings |
 | `ValueComparator` | Unchanged; in Kotlin, `map.keys.sortedByDescending { map[it] }` |
+
+## 5. Contact photos as links (#68)
+
+`ContactInfo` no longer carries a decoded `Bitmap`. It has `photoUri` (the full photo) and
+`photoThumbnailUri` (a small version, for lists): `content://` links read with the contact, so
+every contact from the gateway has them, without asking. Load the photo only when you show it,
+and keep your own placeholder for contacts without one.
+
+| 5.x | 6.0 |
+|---|---|
+| `ContactInfoOptions.Builder().includeContactPicture(true)` | Remove; the links are always there |
+| `.defaultContactPicture(R.drawable.placeholder)` | Remove; show the placeholder yourself when `photoUri` is `null` |
+| `imageView.setImageBitmap(contact.getPicture())` | `imageView.setImageURI(contact.getPhotoUri())`, or your image loader |
+| `PictureCache`, `DefaultPictureCache` | Removed |
+
+```kotlin
+val photo = contact.photoUri
+if (photo != null) imageView.setImageURI(photo) else imageView.setImageResource(R.drawable.placeholder)
+```
+
+`setImageURI` decodes on the main thread. That is fine for one photo; in a list, use
+`photoThumbnailUri` with an image loader such as Coil or Glide. Reading the links needs the
+`READ_CONTACTS` permission, which your app already holds to read contacts.

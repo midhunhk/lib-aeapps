@@ -66,7 +66,6 @@ public class ContactsApiGatewayImplTest {
         gateway.initialize(ContactInfoFilterOptions.of(false));
         ContactInfoOptions options = new ContactInfoOptions.Builder()
                 .includePhoneDetails(true)
-                .includeContactPicture(true)
                 .build();
 
         assertNull(gateway.getContactInfo("unknown-id", options));
