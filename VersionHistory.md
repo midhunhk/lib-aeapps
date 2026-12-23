@@ -3,7 +3,8 @@
 ## Version 6.0 (Nannyberry)
 #### Version 6.0.0 [Unreleased]
 - contacts: `ContactsApiGateway` is replaced by `ContactsRepository`, written in Kotlin. There is no `initialize` step, so the "not initialized" crash of 5.0 cannot happen: `suspend` functions query the address book when called (`getContacts`, `getContact`, `getRandomContact`, `getPhoneNumbers`, `findContactIdByPhoneNumber`, `findContactIdByRawContactId`), and `observeContacts` is a `Flow` that emits again when contacts change in the Contacts app. A missing permission throws `SecurityException` instead of returning nothing. Removed: `ContactsApiGateway`, `ContactsApiGatewayImpl`, `ContactsDataConsumer`, `ContactsApiGatewayFactory`, `ContactInfoOptions`, `ContactInfoFilterOptions`, `ContactsApiConstants` and `ContactsApiUtils`. `contacts` now depends on `kotlinx-coroutines-core` (decision D13); see `guides/MIGRATION-v6.md` section 6 (#62)
-- testing: `FakeContactsRepository`, an in-memory `ContactsRepository` for tests (#62)
+- contacts: Google Contacts labels (contact groups). `getLabels()` lists the labels the user made with their member counts, sorted by title, and `observeLabels()` emits again when labels or their members change; `getContactsInLabel(labelId)` returns a label's contacts, and `getRandomContact(labelId = …)` picks from one label. `getContact` and `getRandomContact` fill the new `ContactInfo.labelIds`. System groups ("My Contacts", "Starred in Android") and deleted labels are left out; a label with the same title in two accounts stays two labels, told apart by `accountName`. New model: `ContactLabel` in `models` (#40)
+- testing: `FakeContactsRepository`, an in-memory `ContactsRepository` for tests (#62), with labels taken from each contact's `labelIds` and a `testLabel` builder (#40)
 - sample: the contacts screens use `ContactsRepository` and are written in Kotlin (#62)
 
 #### Version 6.0.0-alpha.01 [Dec 2026]

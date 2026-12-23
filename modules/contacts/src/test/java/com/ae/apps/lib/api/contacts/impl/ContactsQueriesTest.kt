@@ -132,4 +132,48 @@ class ContactsQueriesTest {
         assertNull(numbers.single().type)
         verify(cursor, never()).getString(2)
     }
+
+    @Test
+    fun `reads memberships, skipping incomplete rows`() {
+        val cursor = fakeCursor(
+            ContactsQueries.MEMBERSHIP_COLUMNS,
+            arrayOf("1", "10"),
+            arrayOf(null, "10"),
+            arrayOf("2", null)
+        )
+
+        assertEquals(listOf(LabelMembership("1", "10")), cursor.toMemberships())
+    }
+
+    @Test
+    fun `reads labels with member counts, each contact counted once`() {
+        val memberships = listOf(
+            LabelMembership("1", "10"),
+            LabelMembership("1", "10"),
+            LabelMembership("2", "10"),
+            LabelMembership("1", "20")
+        )
+        val labels = labelsCursor(
+            labelRow("10", "Friends"),
+            labelRow("20", "Work", accountName = null),
+            labelRow("30", "Empty")
+        ).toLabelList(memberships)
+
+        assertEquals(listOf(2, 1, 0), labels.map { it.memberCount })
+        assertEquals("a@example.com", labels[0].accountName)
+        assertEquals("com.google", labels[0].accountType)
+        assertNull(labels[1].accountName)
+    }
+
+    @Test
+    fun `labels without an id or title are skipped`() {
+        val labels = labelsCursor(
+            labelRow(null, "No id"),
+            labelRow("2", null),
+            labelRow("3", "  "),
+            labelRow("4", "Kept")
+        ).toLabelList(emptyList())
+
+        assertEquals(listOf("Kept"), labels.map { it.title })
+    }
 }

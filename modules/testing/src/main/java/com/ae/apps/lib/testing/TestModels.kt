@@ -19,6 +19,7 @@
 package com.ae.apps.lib.testing
 
 import com.ae.apps.lib.common.models.ContactInfo
+import com.ae.apps.lib.common.models.ContactLabel
 import com.ae.apps.lib.common.models.PhoneNumber
 
 /**
@@ -31,12 +32,31 @@ import com.ae.apps.lib.common.models.PhoneNumber
 public fun testContact(
     id: String = "1",
     name: String = "Test Contact",
-    phoneNumbers: List<String> = listOf("+1 555 0100")
+    phoneNumbers: List<String> = listOf("+1 555 0100"),
+    labelIds: List<String> = emptyList()
 ): ContactInfo = ContactInfo(
     id = id,
     name = name,
     hasPhoneNumber = phoneNumbers.isNotEmpty(),
-    phoneNumbers = phoneNumbers.map { testPhoneNumber(it) }
+    phoneNumbers = phoneNumbers.map { testPhoneNumber(it) },
+    labelIds = labelIds
+)
+
+/**
+ * Builds a [ContactLabel] for tests, in a Google account by default.
+ */
+@JvmOverloads
+public fun testLabel(
+    id: String = "1",
+    title: String = "Friends",
+    accountName: String? = "test@example.com",
+    memberCount: Int = 0
+): ContactLabel = ContactLabel(
+    id = id,
+    title = title,
+    accountName = accountName,
+    accountType = accountName?.let { "com.google" },
+    memberCount = memberCount
 )
 
 /**

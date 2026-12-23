@@ -60,3 +60,19 @@ internal fun phonesCursor(vararg numbers: String?): Cursor = fakeCursor(
         arrayOf(it, "2", null)
     }.toTypedArray()
 )
+
+/** A membership cursor; each pair is (contact id, label id). */
+internal fun membershipsCursor(vararg rows: Pair<String, String>): Cursor = fakeCursor(
+    ContactsQueries.MEMBERSHIP_COLUMNS,
+    *rows.map { arrayOf<String?>(it.first, it.second) }.toTypedArray()
+)
+
+/** A label row: id, title, account name, account type. */
+internal fun labelRow(
+    id: String?,
+    title: String?,
+    accountName: String? = "a@example.com"
+): Array<String?> = arrayOf(id, title, accountName, accountName?.let { "com.google" })
+
+internal fun labelsCursor(vararg rows: Array<String?>): Cursor =
+    fakeCursor(ContactsQueries.LABEL_COLUMNS, *rows)

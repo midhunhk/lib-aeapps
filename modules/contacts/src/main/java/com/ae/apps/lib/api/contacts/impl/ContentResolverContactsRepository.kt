@@ -20,12 +20,16 @@ import android.content.ContentResolver
 import android.content.res.Resources
 import android.database.ContentObserver
 import android.net.Uri
+import android.provider.ContactsContract
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Data
+import android.provider.ContactsContract.Groups
 import android.provider.ContactsContract.PhoneLookup
 import android.provider.ContactsContract.RawContacts
 import com.ae.apps.lib.api.contacts.ContactsRepository
 import com.ae.apps.lib.common.models.ContactInfo
+import com.ae.apps.lib.common.models.ContactLabel
 import com.ae.apps.lib.common.models.PhoneNumber
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
@@ -62,17 +66,19 @@ internal class ContentResolverContactsRepository(
             .distinctUntilChanged()
 
     /**
-     * Emits once when collected and again on every change to the address book. The observer is
+     * Emits once when collected and again on every change to the contacts, or with
+     * [includeLabels] to anything in the provider, which covers labels and memberships. The observer is
      * registered before the first emission, so a change made while the first query runs is not
      * missed.
      */
-    internal fun contactChanges(): Flow<Unit> = callbackFlow {
+    internal fun contactChanges(includeLabels: Boolean = false): Flow<Unit> = callbackFlow {
+        val uri = if (includeLabels) ContactsContract.AUTHORITY_URI else Contacts.CONTENT_URI
         val observer = object : ContentObserver(null) {
             override fun onChange(selfChange: Boolean) {
                 trySend(Unit)
             }
         }
-        contentResolver.registerContentObserver(Contacts.CONTENT_URI, true, observer)
+        contentResolver.registerContentObserver(uri, true, observer)
         trySend(Unit)
         awaitClose { contentResolver.unregisterContentObserver(observer) }
     }
@@ -85,18 +91,58 @@ internal class ContentResolverContactsRepository(
             arrayOf(contactId),
             null
         )?.use { cursor -> if (cursor.moveToFirst()) cursor.toContactInfo() else null }
-        contact?.withPhoneNumbers()
+        contact?.withDetails()
     }
 
     override suspend fun getRandomContact(
         withPhoneNumbersOnly: Boolean,
-        random: Random
+        random: Random,
+        labelId: String?
     ): ContactInfo? {
-        val contacts = getContacts(withPhoneNumbersOnly)
+        val contacts = if (labelId == null) {
+            getContacts(withPhoneNumbersOnly)
+        } else {
+            getContactsInLabel(labelId, withPhoneNumbersOnly)
+        }
         if (contacts.isEmpty()) {
             return null
         }
-        return withContext(ioDispatcher) { contacts.random(random).withPhoneNumbers() }
+        return withContext(ioDispatcher) { contacts.random(random).withDetails() }
+    }
+
+    override suspend fun getLabels(): List<ContactLabel> = withContext(ioDispatcher) {
+        val memberships =
+            queryMemberships(
+                ContactsQueries.SELECT_MEMBERSHIPS,
+                arrayOf(ContactsQueries.MEMBERSHIP_MIME_TYPE)
+            )
+        queryLabels(memberships)
+            .sortedWith(
+                compareBy(String.CASE_INSENSITIVE_ORDER, ContactLabel::title).thenBy {
+                    it.accountName.orEmpty()
+                }
+            )
+    }
+
+    override fun observeLabels(): Flow<List<ContactLabel>> = contactChanges(includeLabels = true)
+        .conflate()
+        .map { getLabels() }
+        .distinctUntilChanged()
+
+    override suspend fun getContactsInLabel(
+        labelId: String,
+        withPhoneNumbersOnly: Boolean
+    ): List<ContactInfo> {
+        val memberIds = withContext(ioDispatcher) {
+            queryMemberships(
+                ContactsQueries.SELECT_MEMBERSHIPS_OF_LABEL,
+                arrayOf(ContactsQueries.MEMBERSHIP_MIME_TYPE, labelId)
+            ).mapTo(HashSet()) { it.contactId }
+        }
+        if (memberIds.isEmpty()) {
+            return emptyList()
+        }
+        return getContacts(withPhoneNumbersOnly).filter { it.id in memberIds }
     }
 
     override suspend fun getPhoneNumbers(contactId: String): List<PhoneNumber> =
@@ -134,14 +180,47 @@ internal class ContentResolverContactsRepository(
             }
         }
 
-    /** Must run on [ioDispatcher]. */
-    private fun ContactInfo.withPhoneNumbers(): ContactInfo = if (hasPhoneNumber) {
-        copy(
-            phoneNumbers = queryPhoneNumbers(id)
+    /** Adds the phone numbers and label ids. Must run on [ioDispatcher]. */
+    private fun ContactInfo.withDetails(): ContactInfo {
+        val labelIds = queryMemberships(
+            ContactsQueries.SELECT_MEMBERSHIPS_OF_CONTACT,
+            arrayOf(ContactsQueries.MEMBERSHIP_MIME_TYPE, id)
+        ).map { it.labelId }.distinct()
+        // Keep only the labels the user made, not system groups
+        val userLabelIds = if (labelIds.isEmpty()) {
+            emptySet()
+        } else {
+            queryLabels(
+                emptyList()
+            ).mapTo(HashSet()) {
+                it.id
+            }
+        }
+        return copy(
+            phoneNumbers = if (hasPhoneNumber) queryPhoneNumbers(id) else emptyList(),
+            labelIds = labelIds.filter { it in userLabelIds }
         )
-    } else {
-        copy(phoneNumbers = emptyList())
     }
+
+    private fun queryMemberships(
+        selection: String,
+        selectionArgs: Array<String>
+    ): List<LabelMembership> = contentResolver.query(
+        Data.CONTENT_URI,
+        ContactsQueries.MEMBERSHIP_COLUMNS,
+        selection,
+        selectionArgs,
+        null
+    )?.use { it.toMemberships() }.orEmpty()
+
+    private fun queryLabels(memberships: List<LabelMembership>): List<ContactLabel> =
+        contentResolver.query(
+            Groups.CONTENT_URI,
+            ContactsQueries.LABEL_COLUMNS,
+            ContactsQueries.SELECT_USER_LABELS,
+            null,
+            null
+        )?.use { it.toLabelList(memberships) }.orEmpty()
 
     private fun queryPhoneNumbers(contactId: String): List<PhoneNumber> = contentResolver.query(
         Phone.CONTENT_URI,

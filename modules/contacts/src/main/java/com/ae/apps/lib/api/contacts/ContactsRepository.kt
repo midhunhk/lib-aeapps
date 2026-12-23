@@ -19,6 +19,7 @@ package com.ae.apps.lib.api.contacts
 import android.content.Context
 import com.ae.apps.lib.api.contacts.impl.ContentResolverContactsRepository
 import com.ae.apps.lib.common.models.ContactInfo
+import com.ae.apps.lib.common.models.ContactLabel
 import com.ae.apps.lib.common.models.PhoneNumber
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
@@ -35,8 +36,12 @@ import kotlinx.coroutines.flow.Flow
  * All functions need the `READ_CONTACTS` permission and throw [SecurityException] without it.
  * Asking for the permission is up to the app.
  *
- * Contacts in lists carry no phone numbers ([ContactInfo.phoneNumbers] is null), which keeps
- * large address books fast; [getContact] and [getRandomContact] load them.
+ * Contacts in lists carry no phone numbers or labels ([ContactInfo.phoneNumbers] and
+ * [ContactInfo.labelIds] are null), which keeps large address books fast; [getContact] and
+ * [getRandomContact] load them.
+ *
+ * Labels ([ContactLabel]) are the ones the user made, such as Google Contacts labels. System
+ * groups ("My Contacts", "Starred in Android") and deleted labels are left out.
  */
 public interface ContactsRepository {
     /**
@@ -56,23 +61,49 @@ public interface ContactsRepository {
     public fun observeContacts(withPhoneNumbersOnly: Boolean = false): Flow<List<ContactInfo>>
 
     /**
-     * Returns the contact with this id, including its phone numbers, or null if there is no such
-     * contact, for example because it was deleted.
+     * Returns the contact with this id, including its phone numbers and label ids, or null if
+     * there is no such contact, for example because it was deleted.
      */
     public suspend fun getContact(contactId: String): ContactInfo?
 
     /**
-     * Returns a contact picked at random, including its phone numbers, or null if the address
-     * book has no matching contacts.
+     * Returns a contact picked at random, including its phone numbers and label ids, or null if
+     * the address book has no matching contacts.
      *
      * @param withPhoneNumbersOnly when true (the default), picks only from contacts that have a
      *   phone number
      * @param random the source of randomness; pass a seeded one for repeatable results
+     * @param labelId when given, picks only from contacts with this label ([ContactLabel.id])
      */
     public suspend fun getRandomContact(
         withPhoneNumbersOnly: Boolean = true,
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        labelId: String? = null
     ): ContactInfo?
+
+    /**
+     * Returns the labels the user made, sorted by title and then account, each with its member
+     * count.
+     */
+    public suspend fun getLabels(): List<ContactLabel>
+
+    /**
+     * Emits the labels when collected, and again whenever labels or their members change.
+     * Consecutive identical lists are emitted once.
+     */
+    public fun observeLabels(): Flow<List<ContactLabel>>
+
+    /**
+     * Returns the contacts that have this label, in the order the provider returns them, or an
+     * empty list if the label has no members or does not exist.
+     *
+     * @param labelId the label's [ContactLabel.id]
+     * @param withPhoneNumbersOnly when true, leaves out contacts that have no phone number
+     */
+    public suspend fun getContactsInLabel(
+        labelId: String,
+        withPhoneNumbersOnly: Boolean = false
+    ): List<ContactInfo>
 
     /**
      * Returns the phone numbers of a contact, in the order the provider returns them. Numbers

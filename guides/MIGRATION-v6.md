@@ -179,3 +179,18 @@ Lists carry no phone numbers (`phoneNumbers` is `null`), which keeps large addre
 
 In tests, use `FakeContactsRepository` from `testing`: set `contacts` to change the address book
 and `error` to act out a missing permission.
+
+### Labels (#40)
+
+New in 6.0, with no 5.x equivalent: the repository reads Google Contacts labels, which are
+contact groups on the device. They need only `READ_CONTACTS`.
+
+```kotlin
+val labels = contacts.getLabels()          // title, accountName, memberCount
+val friends = contacts.getContactsInLabel(labels.first().id)
+val pick = contacts.getRandomContact(labelId = labels.first().id)
+```
+
+System groups ("My Contacts", "Starred in Android") and deleted labels are left out. A label with
+the same title in two accounts is two labels; show `accountName` to tell them apart.
+`ContactInfo.labelIds` is filled by `getContact` and `getRandomContact`, and is `null` in lists.

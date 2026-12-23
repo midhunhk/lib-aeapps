@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -84,5 +85,48 @@ class FakeContactsRepositoryTest {
                 repository.observeContacts().first()
             }.exceptionOrNull() is SecurityException
         )
+    }
+
+    @Test
+    fun labelsCountTheirMembers() = runTest {
+        val repository = FakeContactsRepository(
+            contacts = listOf(
+                testContact(id = "1", name = "Ann", labelIds = listOf("7")),
+                testContact(id = "2", name = "Bob", labelIds = listOf("7", "8"))
+            ),
+            labels = listOf(
+                testLabel(id = "8", title = "Work"),
+                testLabel(id = "7", title = "Book club", memberCount = 99)
+            )
+        )
+
+        assertEquals(
+            listOf("Book club" to 2, "Work" to 1),
+            repository.getLabels().map {
+                it.title to
+                    it.memberCount
+            }
+        )
+        assertEquals(listOf("2"), repository.getContactsInLabel("8").map { it.id })
+        assertEquals("2", repository.getRandomContact(labelId = "8")!!.id)
+        assertNull(repository.getRandomContact(labelId = "9"))
+    }
+
+    @Test
+    fun observeLabelsSeesNewMembers() = runTest {
+        val repository = FakeContactsRepository(labels = listOf(testLabel(id = "7")))
+        val counts = mutableListOf<Int>()
+        val job = launch {
+            repository.observeLabels().take(2).toList().forEach {
+                counts +=
+                    it.single().memberCount
+            }
+        }
+        runCurrent()
+
+        repository.contacts = listOf(testContact(labelIds = listOf("7")))
+        job.join()
+
+        assertEquals(listOf(0, 1), counts)
     }
 }

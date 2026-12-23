@@ -78,10 +78,10 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
-| `:models` | `models` | `com.ae.apps.lib.models` | Kotlin | Immutable data classes `ContactInfo` and `PhoneNumber`. No AndroidX UI or Google Play dependencies |
+| `:models` | `models` | `com.ae.apps.lib.models` | Kotlin | Immutable data classes `ContactInfo`, `PhoneNumber` and `ContactLabel`. No AndroidX UI or Google Play dependencies |
 | `:ui` | `ui` | `com.ae.apps.lib.ui` | Java | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, shared drawables, colours, dimensions and animators |
 | `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Kotlin | Functions grouped by topic: `WebPages`, `ContactActions`, `PhoneNumbers`, `Packages`, `Dialogs`, `TextFormatting`, `Views`, `Intents` |
-| `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Kotlin | `ContactsRepository`: `suspend` queries and a `Flow` of the address book. Depends on coroutines |
+| `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Kotlin | `ContactsRepository`: `suspend` queries and `Flow`s of the address book and its labels. Depends on coroutines |
 | `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Java | Multi-select contact picker base Activity, layouts |
 | `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
 | `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
