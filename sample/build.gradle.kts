@@ -18,6 +18,7 @@
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
@@ -40,6 +41,12 @@ android {
         // it. The screen, its manifest entry and the WRITE_CONTACTS permission live in src/debug,
         // so release builds do not contain them at all.
         buildConfigField("boolean", "FEATURE_CONTACT_GENERATOR", "false")
+    }
+
+    compileOptions {
+        val javaLevel = JavaVersion.toVersion(libs.versions.jvmTarget.get().toInt())
+        sourceCompatibility = javaLevel
+        targetCompatibility = javaLevel
     }
 
     buildFeatures {
@@ -77,6 +84,7 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // Use these to test library features while in development
     implementation(project(":models"))
@@ -88,4 +96,8 @@ dependencies {
 
     // Otherwise use the published artifacts, for example
     // implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
+}
+
+kotlin {
+    jvmToolchain(libs.versions.jvmTarget.get().toInt())
 }

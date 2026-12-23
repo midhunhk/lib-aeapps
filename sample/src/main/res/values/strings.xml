@@ -51,4 +51,8 @@
 
     <string name="str_contacts_title">Contacts API</string>
 
+    <plurals name="contacts_found">
+        <item quantity="one">%1$d contact found</item>
+        <item quantity="other">%1$d contacts found</item>
+    </plurals>
 </resources>

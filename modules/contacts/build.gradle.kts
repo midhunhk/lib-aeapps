@@ -12,7 +12,9 @@ android {
 
 dependencies {
     api(project(":models"))
+    // ContactsRepository exposes suspend functions and Flow
+    api(libs.kotlinx.coroutines.core)
 
-    implementation(libs.androidx.annotation)
-    implementation(libs.androidx.collection)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockito.kotlin)
 }

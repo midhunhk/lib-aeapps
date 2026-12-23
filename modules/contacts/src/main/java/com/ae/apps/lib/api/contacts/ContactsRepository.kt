@@ -1,0 +1,111 @@
+/*
+ * Copyright (c) 2026 Midhun Harikumar
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+package com.ae.apps.lib.api.contacts
+
+import android.content.Context
+import com.ae.apps.lib.api.contacts.impl.ContentResolverContactsRepository
+import com.ae.apps.lib.common.models.ContactInfo
+import com.ae.apps.lib.common.models.PhoneNumber
+import kotlin.random.Random
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Reads contacts from the device address book.
+ *
+ * Every call queries the Contacts provider, so results are always current and there is nothing
+ * to initialize first. Queries run on the dispatcher given to [ContactsRepository] (the IO
+ * dispatcher by default), so the functions are safe to call from the main thread.
+ *
+ * All functions need the `READ_CONTACTS` permission and throw [SecurityException] without it.
+ * Asking for the permission is up to the app.
+ *
+ * Contacts in lists carry no phone numbers ([ContactInfo.phoneNumbers] is null), which keeps
+ * large address books fast; [getContact] and [getRandomContact] load them.
+ */
+public interface ContactsRepository {
+    /**
+     * Returns the contacts in the address book, in the order the provider returns them.
+     *
+     * @param withPhoneNumbersOnly when true, leaves out contacts that have no phone number
+     */
+    public suspend fun getContacts(withPhoneNumbersOnly: Boolean = false): List<ContactInfo>
+
+    /**
+     * Emits the contacts when collected, and again whenever the address book changes, for
+     * example after a contact is added or edited in the Contacts app. Consecutive identical lists
+     * are emitted once. The observer is unregistered when collection stops.
+     *
+     * @param withPhoneNumbersOnly when true, leaves out contacts that have no phone number
+     */
+    public fun observeContacts(withPhoneNumbersOnly: Boolean = false): Flow<List<ContactInfo>>
+
+    /**
+     * Returns the contact with this id, including its phone numbers, or null if there is no such
+     * contact, for example because it was deleted.
+     */
+    public suspend fun getContact(contactId: String): ContactInfo?
+
+    /**
+     * Returns a contact picked at random, including its phone numbers, or null if the address
+     * book has no matching contacts.
+     *
+     * @param withPhoneNumbersOnly when true (the default), picks only from contacts that have a
+     *   phone number
+     * @param random the source of randomness; pass a seeded one for repeatable results
+     */
+    public suspend fun getRandomContact(
+        withPhoneNumbersOnly: Boolean = true,
+        random: Random = Random.Default
+    ): ContactInfo?
+
+    /**
+     * Returns the phone numbers of a contact, in the order the provider returns them. Numbers
+     * that differ only in formatting (the same digits) are returned once.
+     */
+    public suspend fun getPhoneNumbers(contactId: String): List<PhoneNumber>
+
+    /**
+     * Returns the id of the contact that has this phone number, or null if no contact has it or
+     * the number is blank.
+     */
+    public suspend fun findContactIdByPhoneNumber(phoneNumber: String): String?
+
+    /**
+     * Returns the id of the contact that a raw contact belongs to, or null if there is no such
+     * raw contact. Raw contact ids come, for example, from sync adapters and some intents.
+     */
+    public suspend fun findContactIdByRawContactId(rawContactId: String): String?
+}
+
+/**
+ * Creates a [ContactsRepository] that reads the device address book.
+ *
+ * It holds the application context only, so one instance can be shared for the life of the app.
+ *
+ * @param ioDispatcher where queries run; tests can pass a test dispatcher
+ */
+@JvmOverloads
+public fun ContactsRepository(
+    context: Context,
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+): ContactsRepository = ContentResolverContactsRepository(
+    contentResolver = context.applicationContext.contentResolver,
+    resources = context.applicationContext.resources,
+    ioDispatcher = ioDispatcher
+)

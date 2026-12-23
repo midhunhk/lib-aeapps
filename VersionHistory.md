@@ -1,6 +1,11 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
+#### Version 6.0.0 [Unreleased]
+- contacts: `ContactsApiGateway` is replaced by `ContactsRepository`, written in Kotlin. There is no `initialize` step, so the "not initialized" crash of 5.0 cannot happen: `suspend` functions query the address book when called (`getContacts`, `getContact`, `getRandomContact`, `getPhoneNumbers`, `findContactIdByPhoneNumber`, `findContactIdByRawContactId`), and `observeContacts` is a `Flow` that emits again when contacts change in the Contacts app. A missing permission throws `SecurityException` instead of returning nothing. Removed: `ContactsApiGateway`, `ContactsApiGatewayImpl`, `ContactsDataConsumer`, `ContactsApiGatewayFactory`, `ContactInfoOptions`, `ContactInfoFilterOptions`, `ContactsApiConstants` and `ContactsApiUtils`. `contacts` now depends on `kotlinx-coroutines-core` (decision D13); see `guides/MIGRATION-v6.md` section 6 (#62)
+- testing: `FakeContactsRepository`, an in-memory `ContactsRepository` for tests (#62)
+- sample: the contacts screens use `ContactsRepository` and are written in Kotlin (#62)
+
 #### Version 6.0.0-alpha.01 [Dec 2026]
 - lib: first 6.0 pre-release. Artifacts are renamed and several APIs change; see `guides/MIGRATION-v6.md`. The remaining work is in `guides/RELEASE-PLAN-v6.md` and issue #78
 - lib: `core` is split into `models` (the data classes, with no AndroidX UI or Google Play dependencies) and `ui` (`EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity` and the shared resources). Four artifacts are renamed: `contacts-api` → `contacts`, `multi-contact` → `contacts-picker`, `runtime-permissions` → `permissions`, `billing-client` → `billing`. Namespaces follow, so the `R` classes move (`com.ae.apps.lib.core.R` → `com.ae.apps.lib.ui.R`, and so on); Java packages are unchanged. Each module now depends only on what it uses: `contacts` no longer brings in AppCompat or RecyclerView. See `guides/MIGRATION-v6.md` for the old → new table (#58)
