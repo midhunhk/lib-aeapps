@@ -198,7 +198,7 @@ permission flows is planned with the 6.0 API rewrite.
 |---|---|
 | AGP, Kotlin, Dokka or Kover version | [libs.versions.toml](gradle/libs.versions.toml) `[versions]` |
 | A dependency or its version | [libs.versions.toml](gradle/libs.versions.toml) `[libraries]`, then `libs.…` in the module |
-| compileSdk, minSdk, targetSdk, Java level | [libs.versions.toml](gradle/libs.versions.toml) (`compileSdk`, `minSdk`, `targetSdk`, `jvmTarget`) — used by every library module and the sample |
+| compileSdk, build tools, minSdk, targetSdk, Java level | [libs.versions.toml](gradle/libs.versions.toml) (`compileSdk`, `buildTools`, `minSdk`, `targetSdk`, `jvmTarget`) — used by every library module and the sample |
 | Anything shared by all library modules | [AndroidLibraryConventionPlugin.kt](build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt) |
 | Library version and group | [gradle.properties](gradle.properties) (`aeapps.version`, `aeapps.group`) |
 | A module's namespace or dependencies | That module's `build.gradle.kts` |
@@ -233,6 +233,7 @@ Things that are easy to miss:
 | Kotlin | 2.4.21 |
 | ktlint | 1.8.0 (Gradle plugin 14.2.0) |
 | compileSdk | 37 |
+| Build tools | 37.0.0 |
 | minSdk | 26 (Android 8.0), from 6.0 (#56) |
 | Java source/target | 17 |
 

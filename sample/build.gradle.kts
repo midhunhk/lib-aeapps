@@ -24,6 +24,7 @@ android {
     namespace = "com.ae.apps.lib.sample"
 
     compileSdk = libs.versions.compileSdk.get().toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
         applicationId = "com.ae.apps.lib.sample"

@@ -4,6 +4,8 @@
 [versions]
 # Android SDK levels and Java/Kotlin bytecode level for all modules
 compileSdk = "37"
+# Build tools (aapt2, d8); AGP picks 36.0.0 by default, so pin the version that matches compileSdk
+buildTools = "37.0.0"
 minSdk = "26"
 targetSdk = "37"
 jvmTarget = "17"
