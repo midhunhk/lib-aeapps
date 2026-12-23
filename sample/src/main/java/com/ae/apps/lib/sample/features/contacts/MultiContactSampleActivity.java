@@ -1,31 +1,41 @@
 package com.ae.apps.lib.sample.features.contacts;
 
 import android.Manifest;
-import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.ae.apps.lib.multicontact.MultiContactPickerConstants;
+import com.ae.apps.lib.multicontact.PickContacts;
+import com.ae.apps.lib.multicontact.PickContactsRequest;
 import com.ae.apps.lib.permissions.PermissionRequester;
 import com.ae.apps.lib.permissions.PermissionRequesters;
 import com.ae.apps.lib.permissions.PermissionResult;
 import com.ae.apps.lib.sample.R;
 
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Opens the library's contact picker with {@link PickContacts} and shows the ids it returns.
+ * Picking again starts with the previous selection.
+ */
 public class MultiContactSampleActivity extends AppCompatActivity {
 
     // Created before onCreate, as Activity Result launchers must be
     private final PermissionRequester contactsPermission = PermissionRequesters.permissionRequester(
             this, new String[]{Manifest.permission.READ_CONTACTS}, this::onPermissionResult);
-    private static final int MULTI_CONTACT_PICKER_RESULT = 2001;
+
+    private final ActivityResultLauncher<PickContactsRequest> pickContacts =
+            registerForActivityResult(new PickContacts(), this::onContactsPicked);
+
     private View requestLayout;
     private View contactsLayout;
 
-    private String selectedContactIds = "";
+    private List<String> selectedContactIds = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,37 +45,21 @@ public class MultiContactSampleActivity extends AppCompatActivity {
         requestLayout = findViewById(R.id.layout_need_permissions);
         contactsLayout = findViewById(R.id.text_permissions_granted);
 
-        View requestPermissionBtn = findViewById(R.id.btn_request_permissions);
-        requestPermissionBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                contactsPermission.request();
-            }
-        });
-
-        View multiContactBtn = findViewById(R.id.btn_multi_contact);
-        multiContactBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent multiContactPickerIntent = new Intent(getBaseContext(), MultiContactPicker.class);
-                multiContactPickerIntent.putExtra(MultiContactPickerConstants.PRESELECTED_CONTACT_IDS, selectedContactIds);
-                startActivityForResult(multiContactPickerIntent, MULTI_CONTACT_PICKER_RESULT);
-            }
-        });
+        findViewById(R.id.btn_request_permissions).setOnClickListener(view -> contactsPermission.request());
+        findViewById(R.id.btn_multi_contact).setOnClickListener(view ->
+                pickContacts.launch(new PickContactsRequest(selectedContactIds)));
 
         showPermissionsRequired(!contactsPermission.isGranted());
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == Activity.RESULT_OK) {
-            if (requestCode == MULTI_CONTACT_PICKER_RESULT && data != null) {
-                selectedContactIds = data.getStringExtra(MultiContactPickerConstants.RESULT_CONTACT_IDS);
-                TextView txtContactIds = findViewById(R.id.txt_contact_ids);
-                txtContactIds.setText(selectedContactIds);
-            }
+    private void onContactsPicked(List<String> contactIds) {
+        // Empty when the user went back without confirming
+        if (contactIds.isEmpty()) {
+            return;
         }
+        selectedContactIds = contactIds;
+        TextView txtContactIds = findViewById(R.id.txt_contact_ids);
+        txtContactIds.setText(TextUtils.join(", ", contactIds));
     }
 
     private void onPermissionResult(PermissionResult result) {

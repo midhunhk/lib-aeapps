@@ -30,6 +30,9 @@
         <item name="android:colorForeground" tools:ignore="PrivateResource">@color/foreground_material_dark</item>
     </style>
 
+    <!-- Gives the library's contact picker this app's look -->
+    <style name="Theme.AeApps.ContactPicker" parent="AppTheme" tools:ignore="UnusedResources" />
+
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>

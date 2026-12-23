@@ -16,7 +16,7 @@
  */
 
 /**
- * Base Activity and utilities for supporting multiple contact picker
+ * Lets users pick several contacts through {@link com.ae.apps.lib.multicontact.PickContacts}
  *
  * @since 2.2.1
  * @author midhunhk

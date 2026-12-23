@@ -8,10 +8,16 @@ android {
 
 dependencies {
     api(project(":models"))
-    // EmptyRecyclerView and the dimensions and colours used by the layouts
-    api(project(":ui"))
+    // PickContacts is an ActivityResultContract
+    api(libs.androidx.activity)
 
-    // Exposed in the public API of this module
-    api(libs.androidx.appcompat)
-    api(libs.androidx.recyclerview)
+    // The picker reads contacts itself
+    implementation(project(":contacts"))
+    // EmptyRecyclerView, the inset helper, and the dimensions used by the layouts
+    implementation(project(":ui"))
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    testImplementation(project(":testing"))
 }

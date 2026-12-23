@@ -50,10 +50,6 @@
             android:name=".features.contacts.MultiContactSampleActivity"
             android:label="@string/title_activity_multi_contact_picker_sample"
             android:theme="@style/AppTheme"/>
-        <activity
-            android:name=".features.contacts.MultiContactPicker"
-            android:label="@string/title_activity_multi_contact_picker_sample"
-            android:theme="@style/AppTheme"/>
     </application>
 
 </manifest>

@@ -71,6 +71,8 @@ that need code changes in apps:
 - `mocks` → `testing` builders (#59)
 - `contacts`: `ContactsApiGateway` → `ContactsRepository` (#62, section 6)
 - `permissions`: base classes and `RuntimePermissionChecker` → `PermissionRequester` (#63, section 7)
+- `contacts-picker`: `MultiContactBaseActivity` → the `PickContacts` contract; `ui`:
+  `ToolBarBaseActivity` removed (#64, section 8)
 
 ## 4. Models and utilities in Kotlin (#61)
 
@@ -242,3 +244,52 @@ button.setOnClickListener {
 ```
 
 From Java: `PermissionRequesters.permissionRequester(this, new String[]{...}, result -> {...})`.
+
+
+## 8. Contact picker (#64)
+
+The picker is no longer a base Activity that each app subclasses and declares. The library ships
+the screen, reads the contacts itself with `ContactsRepository`, and is launched with the
+`PickContacts` Activity Result contract, which returns the selected ids as a list.
+
+| 5.x | 6.0 |
+|---|---|
+| `class MyPicker extends MultiContactBaseActivity`, declared in the app's manifest | Nothing to write or declare; the library's manifest declares the screen |
+| `contactsList()` | The picker reads the contacts; `PickContactsRequest(withPhoneNumbersOnly = …)` chooses which |
+| `getLayoutResourceId()` | The library's layout; give it your look by redefining the `Theme.AeApps.ContactPicker` style (it must have no action bar) |
+| `startActivityForResult` with `PRESELECTED_CONTACT_IDS`, a comma-joined string | `launch(PickContactsRequest(preselectedContactIds = ids))` |
+| `RESULT_CONTACT_IDS`, a comma-joined string, read in `onActivityResult` | A `List<String>` in the callback; empty when the user goes back |
+| `MultiContactPickerConstants` | Internal |
+| `ContactPickerFragment` (single contact through `ACTION_PICK`) | `ActivityResultContracts.PickContact` from AndroidX |
+
+```kotlin
+private val pickContacts = registerForActivityResult(PickContacts()) { ids ->
+    if (ids.isNotEmpty()) saveGroup(ids)
+}
+
+pickContacts.launch(PickContactsRequest(preselectedContactIds = group.memberIds))
+```
+
+The app must hold `READ_CONTACTS` before launching; without it the picker closes with an empty
+result. Selections survive rotation and process death, the screen is drawn edge-to-edge with the
+toolbar and button kept clear of the system bars, and back clears a search before it closes the
+picker, through `OnBackPressedDispatcher` so predictive back works.
+
+To match your app, add to your themes:
+
+```xml
+<style name="Theme.AeApps.ContactPicker" parent="Theme.Material3.DayNight.NoActionBar" />
+```
+
+### `ToolBarBaseActivity`
+
+Removed from `ui`. Call `setSupportActionBar(toolbar)` in your activity. For screens drawn
+edge-to-edge, `ui` adds `View.applySystemBarInsets(top, bottom, sides)` (`Insets.applySystemBarInsets`
+from Java), which pads a view for the system bars, cutout and keyboard on top of its own padding:
+
+```kotlin
+enableEdgeToEdge()
+setContentView(R.layout.activity_main)
+toolbar.applySystemBarInsets(top = true)
+bottomBar.applySystemBarInsets(bottom = true)
+```

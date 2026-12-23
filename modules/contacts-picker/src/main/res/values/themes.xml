@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The contact picker's theme. Redefine a style with this name in your app's resources to match
+      your app, for example with Theme.Material3.DayNight.NoActionBar as the parent. It must have
+      no action bar: the picker has its own toolbar.
+    -->
+    <style name="Theme.AeApps.ContactPicker" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
