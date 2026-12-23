@@ -84,9 +84,9 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 | `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Kotlin | `ContactsRepository`: `suspend` queries and `Flow`s of the address book and its labels. Depends on coroutines |
 | `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Kotlin | `PickContacts` Activity Result contract and the multi-select picker screen |
 | `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Kotlin | `PermissionRequester` on the Activity Result API, for any `ComponentActivity` or `Fragment`; `openAppSettings` |
-| `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
+| `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 9: consumable products such as tips, with results as a `Flow` |
 | `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
-| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |
+| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`, `FakeBillingClient`, `testProduct`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |
 | `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eight production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java, Kotlin | Demo app |
 
@@ -106,8 +106,8 @@ Two naming details worth knowing:
 
 ```
 models ◄── contacts ◄── contacts-picker ──► ui
-   ▲
-   └──── testing   (test-only)
+   ▲          ▲
+   └──────────┴──── testing ──► billing   (test-only)
 
 utilities    (no module dependencies)
 permissions  (no module dependencies)
