@@ -176,4 +176,14 @@ class ContactsQueriesTest {
 
         assertEquals(listOf("Kept"), labels.map { it.title })
     }
+
+    @Test
+    fun `reads the lookup key, treating an empty one as unknown`() {
+        assertEquals(
+            "0r1-ABC",
+            contactAt(contactRow("1", "Ann", "0", lookupKey = "0r1-ABC"))!!.lookupKey
+        )
+        assertNull(contactAt(contactRow("1", "Ann", "0", lookupKey = ""))!!.lookupKey)
+        assertNull(contactAt(contactRow("1", "Ann", "0"))!!.lookupKey)
+    }
 }

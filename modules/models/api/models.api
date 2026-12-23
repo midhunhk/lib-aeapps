@@ -6,7 +6,8 @@ public final class com/ae/apps/lib/common/models/ContactInfo : java/lang/Compara
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun compareTo (Lcom/ae/apps/lib/common/models/ContactInfo;)I
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public final fun component1 ()Ljava/lang/String;
@@ -16,11 +17,13 @@ public final class com/ae/apps/lib/common/models/ContactInfo : java/lang/Compara
 	public final fun component5 ()Landroid/net/Uri;
 	public final fun component6 ()Landroid/net/Uri;
 	public final fun component7 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	public static synthetic fun copy$default (Lcom/ae/apps/lib/common/models/ContactInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/common/models/ContactInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
 	public final fun getLabelIds ()Ljava/util/List;
+	public final fun getLookupKey ()Ljava/lang/String;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getPhoneNumbers ()Ljava/util/List;
 	public final fun getPhotoThumbnailUri ()Landroid/net/Uri;

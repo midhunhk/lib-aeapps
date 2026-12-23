@@ -67,6 +67,22 @@ public interface ContactsRepository {
     public suspend fun getContact(contactId: String): ContactInfo?
 
     /**
+     * Finds a contact by its [ContactInfo.lookupKey], including its phone numbers and label ids,
+     * or returns null if the contact was deleted or the key is blank.
+     *
+     * Contact ids change when the provider merges or splits contacts, for example after a sync;
+     * the lookup key follows the person, so the result may have a different [ContactInfo.id] from
+     * the one stored. Store the lookup key and the id together and update the id from the result.
+     *
+     * @param contactIdHint the last known [ContactInfo.id], which makes the lookup faster and more
+     *   reliable when the key alone has changed; ignored when it is not a number
+     */
+    public suspend fun getContactByLookupKey(
+        lookupKey: String,
+        contactIdHint: String? = null
+    ): ContactInfo?
+
+    /**
      * Returns a contact picked at random, including its phone numbers and label ids, or null if
      * the address book has no matching contacts.
      *

@@ -37,7 +37,8 @@ internal object ContactsQueries {
         Contacts.DISPLAY_NAME,
         Contacts.HAS_PHONE_NUMBER,
         Contacts.PHOTO_URI,
-        Contacts.PHOTO_THUMBNAIL_URI
+        Contacts.PHOTO_THUMBNAIL_URI,
+        Contacts.LOOKUP_KEY
     )
     const val SELECT_CONTACT_BY_ID: String = Contacts._ID + " = ?"
     const val SELECT_WITH_PHONE_NUMBER: String = Contacts.HAS_PHONE_NUMBER + " > 0"
@@ -78,7 +79,8 @@ internal fun Cursor.toContactInfo(): ContactInfo? {
         hasPhoneNumber = (stringOrNull(Contacts.HAS_PHONE_NUMBER)?.toIntOrNull() ?: 0) > 0,
         phoneNumbers = null,
         photoUri = uriOrNull(Contacts.PHOTO_URI),
-        photoThumbnailUri = uriOrNull(Contacts.PHOTO_THUMBNAIL_URI)
+        photoThumbnailUri = uriOrNull(Contacts.PHOTO_THUMBNAIL_URI),
+        lookupKey = stringOrNull(Contacts.LOOKUP_KEY)?.takeIf { it.isNotEmpty() }
     )
 }
 

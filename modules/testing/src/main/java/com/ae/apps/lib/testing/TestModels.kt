@@ -33,13 +33,15 @@ public fun testContact(
     id: String = "1",
     name: String = "Test Contact",
     phoneNumbers: List<String> = listOf("+1 555 0100"),
-    labelIds: List<String> = emptyList()
+    labelIds: List<String> = emptyList(),
+    lookupKey: String? = null
 ): ContactInfo = ContactInfo(
     id = id,
     name = name,
     hasPhoneNumber = phoneNumbers.isNotEmpty(),
     phoneNumbers = phoneNumbers.map { testPhoneNumber(it) },
-    labelIds = labelIds
+    labelIds = labelIds,
+    lookupKey = lookupKey
 )
 
 /**

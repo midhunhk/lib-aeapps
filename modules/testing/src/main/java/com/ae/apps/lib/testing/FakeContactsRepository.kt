@@ -33,7 +33,8 @@ import kotlinx.coroutines.flow.onStart
  * dispatcher.
  *
  * Set [contacts] to change the address book; [observeContacts] emits the new list. Phone numbers
- * come from each contact's [ContactInfo.phoneNumbers]. Set [labels] to change the labels; a
+ * come from each contact's [ContactInfo.phoneNumbers], and [getContactByLookupKey] matches
+ * [ContactInfo.lookupKey]. Set [labels] to change the labels; a
  * contact has the labels listed in its [ContactInfo.labelIds], and member counts are worked out
  * from those. Set [error] to make every call throw it, for example a [SecurityException] to act
  * out a missing permission.
@@ -101,6 +102,17 @@ public class FakeContactsRepository(
     override suspend fun getContact(contactId: String): ContactInfo? {
         checkError()
         return contacts.firstOrNull { it.id == contactId }
+    }
+
+    override suspend fun getContactByLookupKey(
+        lookupKey: String,
+        contactIdHint: String?
+    ): ContactInfo? {
+        checkError()
+        if (lookupKey.isBlank()) {
+            return null
+        }
+        return contacts.firstOrNull { it.lookupKey == lookupKey }
     }
 
     override suspend fun getRandomContact(
