@@ -93,6 +93,8 @@ dependencies {
     implementation(project(":permissions"))
     implementation(project(":utilities"))
     implementation(project(":contacts-picker"))
+    implementation(project(":tipjar"))
+    implementation(project(":support"))
 
     // Otherwise use the published artifacts, for example
     // implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
