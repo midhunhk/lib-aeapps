@@ -16,7 +16,7 @@
  */
 
 /**
- * Helpers to perform runtime permission checks
+ * Asks for runtime permissions with {@link com.ae.apps.lib.permissions.PermissionRequester}
  *
  * @since 3.0
  * @author midhunhk
