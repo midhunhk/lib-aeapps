@@ -7,7 +7,7 @@ android {
 }
 
 dependencies {
-    // Exposed in the public API of this module
-    api(libs.androidx.appcompat)
+    // ComponentActivity and Fragment are in the public API of this module
+    api(libs.androidx.activity)
     api(libs.androidx.fragment)
 }

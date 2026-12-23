@@ -11,14 +11,16 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.ae.apps.lib.multicontact.MultiContactPickerConstants;
-import com.ae.apps.lib.permissions.PermissionsAwareComponent;
-import com.ae.apps.lib.permissions.RuntimePermissionChecker;
+import com.ae.apps.lib.permissions.PermissionRequester;
+import com.ae.apps.lib.permissions.PermissionRequesters;
+import com.ae.apps.lib.permissions.PermissionResult;
 import com.ae.apps.lib.sample.R;
 
-public class MultiContactSampleActivity extends AppCompatActivity
-        implements PermissionsAwareComponent {
+public class MultiContactSampleActivity extends AppCompatActivity {
 
-    private static final int PERMISSION_CODE = 2000;
+    // Created before onCreate, as Activity Result launchers must be
+    private final PermissionRequester contactsPermission = PermissionRequesters.permissionRequester(
+            this, new String[]{Manifest.permission.READ_CONTACTS}, this::onPermissionResult);
     private static final int MULTI_CONTACT_PICKER_RESULT = 2001;
     private View requestLayout;
     private View contactsLayout;
@@ -37,7 +39,7 @@ public class MultiContactSampleActivity extends AppCompatActivity
         requestPermissionBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                requestForPermissions();
+                contactsPermission.request();
             }
         });
 
@@ -51,8 +53,7 @@ public class MultiContactSampleActivity extends AppCompatActivity
             }
         });
 
-        RuntimePermissionChecker permissionChecker = RuntimePermissionChecker.newInstance(this);
-        permissionChecker.checkPermissions();
+        showPermissionsRequired(!contactsPermission.isGranted());
     }
 
     @Override
@@ -67,36 +68,12 @@ public class MultiContactSampleActivity extends AppCompatActivity
         }
     }
 
-    @Override
-    public String[] requiredPermissions() {
-        return new String[]{
-                Manifest.permission.READ_CONTACTS
-        };
+    private void onPermissionResult(PermissionResult result) {
+        showPermissionsRequired(!(result instanceof PermissionResult.Granted));
     }
 
-    @Override
-    public void requestForPermissions() {
-        requestPermissions(requiredPermissions(), PERMISSION_CODE);
-    }
-
-    @Override
-    public void onPermissionsRequired() {
-        showPermissionsRequiredView();
-    }
-
-    protected void showPermissionsRequiredView() {
-        contactsLayout.setVisibility(View.GONE);
-        requestLayout.setVisibility(View.VISIBLE);
-    }
-
-    @Override
-    public void onPermissionsGranted() {
-        contactsLayout.setVisibility(View.VISIBLE);
-        requestLayout.setVisibility(View.GONE);
-    }
-
-    @Override
-    public void onPermissionsDenied() {
-        showPermissionsRequiredView();
+    private void showPermissionsRequired(boolean required) {
+        contactsLayout.setVisibility(required ? View.GONE : View.VISIBLE);
+        requestLayout.setVisibility(required ? View.VISIBLE : View.GONE);
     }
 }

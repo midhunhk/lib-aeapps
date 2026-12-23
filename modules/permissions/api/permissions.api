@@ -1,60 +1,47 @@
-public abstract class com/ae/apps/lib/permissions/AbstractPermissionsAwareActivity : androidx/appcompat/app/AppCompatActivity, com/ae/apps/lib/permissions/PermissionsAwareComponent, com/ae/apps/lib/permissions/PermissionsRequestableComponent {
-	protected static final field PERMISSION_CHECK_REQUEST_CODE I
-	public fun <init> ()V
-	protected fun checkPermissions ()V
-	public fun invokeRequestPermissions ()V
-	public fun onPermissionsDenied ()V
-	public fun onPermissionsRequired ()V
-	public fun onRequestPermissionsResult (I[Ljava/lang/String;[I)V
-	public fun requestForPermissions ()V
-	protected fun requestPermissionsForAPI ()V
-	public abstract fun showPermissionsRequiredView ()V
+public abstract interface class com/ae/apps/lib/permissions/PermissionCallback {
+	public abstract fun onResult (Lcom/ae/apps/lib/permissions/PermissionResult;)V
 }
 
-public abstract class com/ae/apps/lib/permissions/PermissionCheckingActivity : androidx/appcompat/app/AppCompatActivity, com/ae/apps/lib/permissions/PermissionsAwareComponent {
-	protected field permissionChecker Lcom/ae/apps/lib/permissions/RuntimePermissionChecker;
-	public fun <init> ()V
-	protected abstract fun getPermissionDeniedLayout ()Landroid/view/View;
-	protected abstract fun getPermissionGrantedLayout ()Landroid/view/View;
-	protected fun onCreate (Landroid/os/Bundle;)V
-	public fun onPermissionsDenied ()V
-	public fun onPermissionsGranted ()V
-	public fun onPermissionsRequired ()V
-	public fun onRequestPermissionsResult (I[Ljava/lang/String;[I)V
-	public fun requestForPermissions ()V
+public final class com/ae/apps/lib/permissions/PermissionRequester {
+	public final fun getPermissions ()Ljava/util/List;
+	public final fun isGranted ()Z
+	public final fun request ()V
+	public final fun request (Lcom/ae/apps/lib/permissions/RationaleCallback;)V
+	public static synthetic fun request$default (Lcom/ae/apps/lib/permissions/PermissionRequester;Lcom/ae/apps/lib/permissions/RationaleCallback;ILjava/lang/Object;)V
+	public final fun shouldShowRationale ()Z
 }
 
-public abstract class com/ae/apps/lib/permissions/PermissionCheckingFragment : androidx/fragment/app/Fragment {
-	protected field container Landroid/view/ViewGroup;
-	protected field context Landroid/content/Context;
-	protected field inflater Landroid/view/LayoutInflater;
-	public fun <init> ()V
-	protected abstract fun getRequiredPermissions ()[Ljava/lang/String;
-	public fun onAttach (Landroid/content/Context;)V
-	public final fun onCreateView (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-	public fun onDetach ()V
-	protected abstract fun onPermissionNotGranted (I[Ljava/lang/String;[I)V
-	public fun onRequestPermissionsResult (I[Ljava/lang/String;[I)V
-	protected fun requestForPermissions ()V
-	protected abstract fun setupViewWithPermission (Landroid/os/Bundle;)Landroid/view/View;
-	protected abstract fun setupViewWithoutPermission ()Landroid/view/View;
+public final class com/ae/apps/lib/permissions/PermissionRequesters {
+	public static final fun openAppSettings (Landroid/content/Context;)Z
+	public static final fun permissionRequester (Landroidx/activity/ComponentActivity;[Ljava/lang/String;Lcom/ae/apps/lib/permissions/PermissionCallback;)Lcom/ae/apps/lib/permissions/PermissionRequester;
+	public static final fun permissionRequester (Landroidx/fragment/app/Fragment;[Ljava/lang/String;Lcom/ae/apps/lib/permissions/PermissionCallback;)Lcom/ae/apps/lib/permissions/PermissionRequester;
 }
 
-public abstract interface class com/ae/apps/lib/permissions/PermissionsAwareComponent {
-	public abstract fun onPermissionsDenied ()V
-	public abstract fun onPermissionsGranted ()V
-	public abstract fun onPermissionsRequired ()V
-	public abstract fun requestForPermissions ()V
-	public abstract fun requiredPermissions ()[Ljava/lang/String;
+public abstract interface class com/ae/apps/lib/permissions/PermissionResult {
 }
 
-public abstract interface class com/ae/apps/lib/permissions/PermissionsRequestableComponent {
-	public abstract fun invokeRequestPermissions ()V
+public final class com/ae/apps/lib/permissions/PermissionResult$Denied : com/ae/apps/lib/permissions/PermissionResult {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcom/ae/apps/lib/permissions/PermissionResult$Denied;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/permissions/PermissionResult$Denied;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/permissions/PermissionResult$Denied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanAskAgain ()Z
+	public final fun getDenied ()Ljava/util/List;
+	public final fun getPermanentlyDenied ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
-public class com/ae/apps/lib/permissions/RuntimePermissionChecker {
-	public fun checkPermissions ()V
-	public fun handlePermissionsResult ([Ljava/lang/String;[I)V
-	public static fun newInstance (Lcom/ae/apps/lib/permissions/PermissionsAwareComponent;)Lcom/ae/apps/lib/permissions/RuntimePermissionChecker;
+public final class com/ae/apps/lib/permissions/PermissionResult$Granted : com/ae/apps/lib/permissions/PermissionResult {
+	public static final field INSTANCE Lcom/ae/apps/lib/permissions/PermissionResult$Granted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ae/apps/lib/permissions/RationaleCallback {
+	public abstract fun onRationale (Ljava/lang/Runnable;)V
 }
 

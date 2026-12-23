@@ -83,7 +83,7 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 | `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Kotlin | Functions grouped by topic: `WebPages`, `ContactActions`, `PhoneNumbers`, `Packages`, `Dialogs`, `TextFormatting`, `Views`, `Intents` |
 | `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Kotlin | `ContactsRepository`: `suspend` queries and `Flow`s of the address book and its labels. Depends on coroutines |
 | `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Java | Multi-select contact picker base Activity, layouts |
-| `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Java | Permission-aware base Activity/Fragment, `RuntimePermissionChecker` |
+| `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Kotlin | `PermissionRequester` on the Activity Result API, for any `ComponentActivity` or `Fragment`; `openAppSettings` |
 | `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
 | `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
 | `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |

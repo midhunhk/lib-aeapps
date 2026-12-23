@@ -70,6 +70,7 @@ that need code changes in apps:
 - `review`: `AppReviewImpl(threshold)` instead of subclassing (#67)
 - `mocks` → `testing` builders (#59)
 - `contacts`: `ContactsApiGateway` → `ContactsRepository` (#62, section 6)
+- `permissions`: base classes and `RuntimePermissionChecker` → `PermissionRequester` (#63, section 7)
 
 ## 4. Models and utilities in Kotlin (#61)
 
@@ -209,3 +210,35 @@ if (contact == null) {
     // Merged or split: save the new id (and lookup key)
 }
 ```
+
+## 7. Permissions (#63)
+
+The base classes are replaced by `PermissionRequester`, which works from any `ComponentActivity`
+or `Fragment` without inheritance and uses the Activity Result API. Create it as a property (or in
+`onCreate`), because Activity Result launchers must exist before the screen starts.
+`permissions` no longer brings in AppCompat.
+
+| 5.x | 6.0 |
+|---|---|
+| `extends AbstractPermissionsAwareActivity`, `PermissionCheckingActivity` or `PermissionCheckingFragment` | Your own base class, plus a `permissionRequester(...)` property |
+| `PermissionsAwareComponent.requiredPermissions()` | The arguments of `permissionRequester(...)` |
+| `RuntimePermissionChecker.checkPermissions()` | `requester.isGranted()`, or `requester.request()`, which reports `Granted` at once when nothing is missing |
+| `requestPermissions(...)` and `onRequestPermissionsResult(...)` | `requester.request()`; the result arrives in the callback |
+| `onPermissionsGranted()` / `onPermissionsDenied()` | `PermissionResult.Granted` / `PermissionResult.Denied` |
+| — | `Denied.permanentlyDenied` and `canAskAgain`, with `openAppSettings()` to let the user grant them there |
+| — | `request(onRationale = ...)` to explain before asking again |
+
+```kotlin
+private val contactsPermission = permissionRequester(Manifest.permission.READ_CONTACTS) { result ->
+    when (result) {
+        PermissionResult.Granted -> showContacts()
+        is PermissionResult.Denied -> showPermissionNeeded(openSettings = !result.canAskAgain)
+    }
+}
+
+button.setOnClickListener {
+    contactsPermission.request(onRationale = { proceed -> explainThen(proceed) })
+}
+```
+
+From Java: `PermissionRequesters.permissionRequester(this, new String[]{...}, result -> {...})`.
