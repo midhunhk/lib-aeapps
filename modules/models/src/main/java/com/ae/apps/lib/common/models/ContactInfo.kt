@@ -36,6 +36,8 @@ import android.net.Uri
  *   the image itself. Reading it needs the `READ_CONTACTS` permission.
  * @property photoThumbnailUri a link to a small version of the photo, for lists, or `null` if the
  *   contact has none
+ * @property labelIds the ids of the [ContactLabel]s the contact has, or `null` if they have not been
+ *   read yet. An empty list means they were read and there are none.
  * @since 6.0 (a mutable Java class with setters before 6.0)
  */
 public data class ContactInfo
@@ -47,7 +49,8 @@ constructor(
     val hasPhoneNumber: Boolean = false,
     val phoneNumbers: List<PhoneNumber>? = null,
     val photoUri: Uri? = null,
-    val photoThumbnailUri: Uri? = null
+    val photoThumbnailUri: Uri? = null,
+    val labelIds: List<String>? = null
 ) : Comparable<ContactInfo> {
     override fun compareTo(other: ContactInfo): Int = id.compareTo(other.id)
 }

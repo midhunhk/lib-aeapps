@@ -4,16 +4,21 @@ public abstract interface class com/ae/apps/lib/api/contacts/ContactsRepository 
 	public abstract fun getContact (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getContacts (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getContactsInLabel (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getContactsInLabel$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getLabels (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPhoneNumbers (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun getRandomContact (ZLkotlin/random/Random;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun getRandomContact$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/random/Random;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getRandomContact (ZLkotlin/random/Random;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getRandomContact$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/random/Random;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun observeContacts (Z)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun observeContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeLabels ()Lkotlinx/coroutines/flow/Flow;
 }
 
 public final class com/ae/apps/lib/api/contacts/ContactsRepository$DefaultImpls {
 	public static synthetic fun getContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public static synthetic fun getRandomContact$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/random/Random;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getContactsInLabel$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getRandomContact$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/random/Random;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun observeContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
 

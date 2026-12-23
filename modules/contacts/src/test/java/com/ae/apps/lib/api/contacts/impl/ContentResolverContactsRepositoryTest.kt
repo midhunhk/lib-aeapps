@@ -316,4 +316,186 @@ class ContentResolverContactsRepositoryTest {
 
         assertEquals(1, first.size)
     }
+
+    private fun stubMemberships(selection: String, cursor: Cursor?) {
+        whenever(
+            resolver.query(
+                anyOrNull(),
+                same(ContactsQueries.MEMBERSHIP_COLUMNS),
+                eq(selection),
+                anyOrNull(),
+                anyOrNull()
+            )
+        ).thenReturn(cursor)
+    }
+
+    private fun stubLabels(cursor: Cursor?) {
+        whenever(
+            resolver.query(
+                anyOrNull(),
+                same(ContactsQueries.LABEL_COLUMNS),
+                anyOrNull(),
+                anyOrNull(),
+                anyOrNull()
+            )
+        ).thenReturn(cursor)
+    }
+
+    @Test
+    fun `getLabels lists user labels sorted by title with member counts`() = test {
+        stubMemberships(
+            ContactsQueries.SELECT_MEMBERSHIPS,
+            membershipsCursor(
+                "1" to "10",
+                "2" to "10",
+                "2" to "20"
+            )
+        )
+        stubLabels(labelsCursor(labelRow("20", "work"), labelRow("10", "Friends")))
+
+        val labels = repository.getLabels()
+
+        assertEquals(listOf("Friends", "work"), labels.map { it.title })
+        assertEquals(listOf(2, 1), labels.map { it.memberCount })
+        verify(
+            resolver
+        ).query(
+            anyOrNull(),
+            same(ContactsQueries.LABEL_COLUMNS),
+            eq(ContactsQueries.SELECT_USER_LABELS),
+            isNull(),
+            isNull()
+        )
+        verify(resolver).query(
+            anyOrNull(),
+            same(ContactsQueries.MEMBERSHIP_COLUMNS),
+            eq(ContactsQueries.SELECT_MEMBERSHIPS),
+            eq(arrayOf(ContactsQueries.MEMBERSHIP_MIME_TYPE)),
+            isNull()
+        )
+    }
+
+    @Test
+    fun `labels with the same title in two accounts stay apart, ordered by account`() = test {
+        stubLabels(
+            labelsCursor(
+                labelRow("2", "Friends", "z@example.com"),
+                labelRow("1", "Friends", "b@example.com")
+            )
+        )
+
+        assertEquals(listOf("1", "2"), repository.getLabels().map { it.id })
+    }
+
+    @Test
+    fun `getContactsInLabel returns the members only`() = test {
+        stubMemberships(
+            ContactsQueries.SELECT_MEMBERSHIPS_OF_LABEL,
+            membershipsCursor(
+                "1" to "10",
+                "3" to "10"
+            )
+        )
+        stubContacts(
+            contactsCursor(
+                contactRow("1", "Ann", "1"),
+                contactRow("2", "Bob", "1"),
+                contactRow("3", "Cy", "0")
+            )
+        )
+
+        val contacts = repository.getContactsInLabel("10")
+
+        assertEquals(listOf("Ann", "Cy"), contacts.map { it.name })
+        verify(resolver).query(
+            anyOrNull(),
+            same(ContactsQueries.MEMBERSHIP_COLUMNS),
+            eq(ContactsQueries.SELECT_MEMBERSHIPS_OF_LABEL),
+            eq(arrayOf(ContactsQueries.MEMBERSHIP_MIME_TYPE, "10")),
+            isNull()
+        )
+    }
+
+    @Test
+    fun `an empty label does not read the contacts`() = test {
+        stubMemberships(ContactsQueries.SELECT_MEMBERSHIPS_OF_LABEL, membershipsCursor())
+
+        assertTrue(repository.getContactsInLabel("10").isEmpty())
+        verify(
+            resolver,
+            never()
+        ).query(
+            anyOrNull(),
+            same(ContactsQueries.CONTACT_COLUMNS),
+            anyOrNull(),
+            anyOrNull(),
+            anyOrNull()
+        )
+    }
+
+    @Test
+    fun `getContact lists the user labels only, not system groups`() = test {
+        stubContacts(contactsCursor(contactRow("7", "Ann", "0")))
+        // Group 1 is a system group such as My Contacts, so the label query does not return it
+        stubMemberships(
+            ContactsQueries.SELECT_MEMBERSHIPS_OF_CONTACT,
+            membershipsCursor(
+                "7" to "1",
+                "7" to "10",
+                "7" to "10"
+            )
+        )
+        stubLabels(labelsCursor(labelRow("10", "Friends")))
+
+        assertEquals(listOf("10"), repository.getContact("7")!!.labelIds)
+    }
+
+    @Test
+    fun `getContact without labels does not read the labels`() = test {
+        stubContacts(contactsCursor(contactRow("7", "Ann", "0")))
+
+        assertEquals(emptyList<String>(), repository.getContact("7")!!.labelIds)
+        verify(
+            resolver,
+            never()
+        ).query(
+            anyOrNull(),
+            same(ContactsQueries.LABEL_COLUMNS),
+            anyOrNull(),
+            anyOrNull(),
+            anyOrNull()
+        )
+    }
+
+    @Test
+    fun `getRandomContact can pick from a label`() = test {
+        stubMemberships(ContactsQueries.SELECT_MEMBERSHIPS_OF_LABEL, membershipsCursor("3" to "10"))
+        stubContacts(contactsCursor(contactRow("1", "Ann", "1"), contactRow("3", "Cy", "1")))
+
+        assertEquals("Cy", repository.getRandomContact(labelId = "10", random = Random(5))!!.name)
+    }
+
+    @Test
+    fun `observeLabels re-emits when labels change`() = test {
+        stubLabels(labelsCursor(labelRow("10", "Friends")))
+        val emissions = mutableListOf<List<String>>()
+        val job = launch {
+            repository.observeLabels().collect { list ->
+                emissions +=
+                    list.map { it.title }
+            }
+        }
+        advanceUntilIdle()
+        val observer = argumentCaptor<ContentObserver>().run {
+            verify(resolver).registerContentObserver(anyOrNull(), eq(true), capture())
+            firstValue
+        }
+
+        stubLabels(labelsCursor(labelRow("10", "Friends"), labelRow("20", "Work")))
+        observer.onChange(false)
+        advanceUntilIdle()
+        job.cancel()
+
+        assertEquals(listOf(listOf("Friends"), listOf("Friends", "Work")), emissions)
+    }
 }

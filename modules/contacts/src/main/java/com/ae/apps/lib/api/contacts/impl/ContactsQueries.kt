@@ -19,11 +19,15 @@ package com.ae.apps.lib.api.contacts.impl
 import android.content.res.Resources
 import android.database.Cursor
 import android.net.Uri
+import android.provider.ContactsContract.CommonDataKinds.GroupMembership
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Data
+import android.provider.ContactsContract.Groups
 import android.provider.ContactsContract.PhoneLookup
 import android.provider.ContactsContract.RawContacts
 import com.ae.apps.lib.common.models.ContactInfo
+import com.ae.apps.lib.common.models.ContactLabel
 import com.ae.apps.lib.common.models.PhoneNumber
 
 /** Projections and selections for the Contacts provider queries. */
@@ -45,6 +49,21 @@ internal object ContactsQueries {
     const val SELECT_RAW_CONTACT_BY_ID: String = RawContacts._ID + " = ?"
 
     val PHONE_LOOKUP_COLUMNS: Array<String> = arrayOf(PhoneLookup._ID)
+
+    val LABEL_COLUMNS: Array<String> =
+        arrayOf(Groups._ID, Groups.TITLE, Groups.ACCOUNT_NAME, Groups.ACCOUNT_TYPE)
+
+    /** Labels the user made: not deleted, and not system groups such as "My Contacts" or "Starred in Android". */
+    const val SELECT_USER_LABELS: String =
+        Groups.DELETED + " = 0 AND " + Groups.SYSTEM_ID + " IS NULL"
+
+    val MEMBERSHIP_COLUMNS: Array<String> = arrayOf(Data.CONTACT_ID, GroupMembership.GROUP_ROW_ID)
+    const val SELECT_MEMBERSHIPS: String = Data.MIMETYPE + " = ?"
+    const val SELECT_MEMBERSHIPS_OF_LABEL: String =
+        SELECT_MEMBERSHIPS + " AND " + GroupMembership.GROUP_ROW_ID + " = ?"
+    const val SELECT_MEMBERSHIPS_OF_CONTACT: String =
+        SELECT_MEMBERSHIPS + " AND " + Data.CONTACT_ID + " = ?"
+    const val MEMBERSHIP_MIME_TYPE: String = GroupMembership.CONTENT_ITEM_TYPE
 }
 
 /**
@@ -89,6 +108,41 @@ internal fun Cursor.toPhoneNumberList(resources: Resources?): List<PhoneNumber> 
             if (seenDigits.add(phoneNumber.unformattedNumber)) {
                 add(phoneNumber)
             }
+        }
+    }
+}
+
+/** A contact's membership in a label: one row of the group membership data. */
+internal data class LabelMembership(val contactId: String, val labelId: String)
+
+/** Reads every membership row, skipping rows without a contact or label id. */
+internal fun Cursor.toMemberships(): List<LabelMembership> = buildList {
+    while (moveToNext()) {
+        val contactId = stringOrNull(Data.CONTACT_ID) ?: continue
+        val labelId = stringOrNull(GroupMembership.GROUP_ROW_ID) ?: continue
+        add(LabelMembership(contactId, labelId))
+    }
+}
+
+/**
+ * Reads every label row, skipping rows without an id or title. [memberships] gives the member
+ * counts; a contact counts once per label even if several of its raw contacts have the label.
+ */
+internal fun Cursor.toLabelList(memberships: List<LabelMembership>): List<ContactLabel> {
+    val counts = memberships.distinct().groupingBy { it.labelId }.eachCount()
+    return buildList {
+        while (moveToNext()) {
+            val id = stringOrNull(Groups._ID) ?: continue
+            val title = stringOrNull(Groups.TITLE)?.takeIf { it.isNotBlank() } ?: continue
+            add(
+                ContactLabel(
+                    id = id,
+                    title = title,
+                    accountName = stringOrNull(Groups.ACCOUNT_NAME),
+                    accountType = stringOrNull(Groups.ACCOUNT_TYPE),
+                    memberCount = counts[id] ?: 0
+                )
+            )
         }
     }
 }

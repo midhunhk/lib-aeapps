@@ -5,7 +5,8 @@ public final class com/ae/apps/lib/common/models/ContactInfo : java/lang/Compara
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun compareTo (Lcom/ae/apps/lib/common/models/ContactInfo;)I
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public final fun component1 ()Ljava/lang/String;
@@ -14,15 +15,40 @@ public final class com/ae/apps/lib/common/models/ContactInfo : java/lang/Compara
 	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Landroid/net/Uri;
 	public final fun component6 ()Landroid/net/Uri;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	public static synthetic fun copy$default (Lcom/ae/apps/lib/common/models/ContactInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/common/models/ContactInfo;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getId ()Ljava/lang/String;
+	public final fun getLabelIds ()Ljava/util/List;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getPhoneNumbers ()Ljava/util/List;
 	public final fun getPhotoThumbnailUri ()Landroid/net/Uri;
 	public final fun getPhotoUri ()Landroid/net/Uri;
 	public final fun hasPhoneNumber ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/common/models/ContactLabel {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/common/models/ContactLabel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccountName ()Ljava/lang/String;
+	public final fun getAccountType ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMemberCount ()I
+	public final fun getTitle ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

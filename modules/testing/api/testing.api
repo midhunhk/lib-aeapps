@@ -1,19 +1,24 @@
 public final class com/ae/apps/lib/testing/FakeContactsRepository : com/ae/apps/lib/api/contacts/ContactsRepository {
 	public fun <init> ()V
-	public fun <init> (Ljava/util/List;Ljava/util/Map;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun findContactIdByPhoneNumber (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findContactIdByRawContactId (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getContact (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getContacts ()Ljava/util/List;
 	public fun getContacts (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getContactsInLabel (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getLabels ()Ljava/util/List;
+	public fun getLabels (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPhoneNumbers (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getRandomContact (ZLkotlin/random/Random;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getRandomContact (ZLkotlin/random/Random;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getRawContactIds ()Ljava/util/Map;
 	public fun observeContacts (Z)Lkotlinx/coroutines/flow/Flow;
+	public fun observeLabels ()Lkotlinx/coroutines/flow/Flow;
 	public final fun setContacts (Ljava/util/List;)V
 	public final fun setError (Ljava/lang/Throwable;)V
+	public final fun setLabels (Ljava/util/List;)V
 	public final fun setRawContactIds (Ljava/util/Map;)V
 }
 
@@ -22,7 +27,14 @@ public final class com/ae/apps/lib/testing/TestModels {
 	public static final fun testContact (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	public static synthetic fun testContact$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static synthetic fun testContact$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static final fun testLabel ()Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static final fun testLabel (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static final fun testLabel (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static final fun testLabel (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static final fun testLabel (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Lcom/ae/apps/lib/common/models/ContactLabel;
+	public static synthetic fun testLabel$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactLabel;
 	public static final fun testPhoneNumber ()Lcom/ae/apps/lib/common/models/PhoneNumber;
 	public static final fun testPhoneNumber (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumber;
 	public static final fun testPhoneNumber (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/PhoneNumber;
