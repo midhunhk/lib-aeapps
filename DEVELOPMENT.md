@@ -79,10 +79,10 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 | Gradle project | Published artifact | Namespace | Language | Contents |
 |---|---|---|---|---|
 | `:models` | `models` | `com.ae.apps.lib.models` | Kotlin | Immutable data classes `ContactInfo`, `PhoneNumber` and `ContactLabel`. No AndroidX UI or Google Play dependencies |
-| `:ui` | `ui` | `com.ae.apps.lib.ui` | Java | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, shared drawables, colours, dimensions and animators |
+| `:ui` | `ui` | `com.ae.apps.lib.ui` | Java, Kotlin | `EmptyRecyclerView`, `RoundedImageView`, the `applySystemBarInsets` helper, shared drawables, colours, dimensions and animators |
 | `:utilities` | `utilities` | `com.ae.apps.lib.utilities` | Kotlin | Functions grouped by topic: `WebPages`, `ContactActions`, `PhoneNumbers`, `Packages`, `Dialogs`, `TextFormatting`, `Views`, `Intents` |
 | `:contacts` | `contacts` | `com.ae.apps.lib.contacts` | Kotlin | `ContactsRepository`: `suspend` queries and `Flow`s of the address book and its labels. Depends on coroutines |
-| `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Java | Multi-select contact picker base Activity, layouts |
+| `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Kotlin | `PickContacts` Activity Result contract and the multi-select picker screen |
 | `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Kotlin | `PermissionRequester` on the Activity Result API, for any `ComponentActivity` or `Fragment`; `openAppSettings` |
 | `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 8 |
 | `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
@@ -105,8 +105,8 @@ Two naming details worth knowing:
 ### 2.2 Dependencies between modules
 
 ```
-models ◄── contacts
-   ▲  ◄── contacts-picker ──► ui
+models ◄── contacts ◄── contacts-picker ──► ui
+   ▲
    └──── testing   (test-only)
 
 utilities    (no module dependencies)
@@ -132,7 +132,7 @@ published POMs and a consumer of `contacts` gets `models` automatically. Third-p
 that appear in a module's public API are `api` as well; the rest are `implementation`.
 
 **What goes where.** `models` holds the shared data classes and nothing else. `ui` holds the
-shared views, `ToolBarBaseActivity` and shared resources. `utilities` holds stand-alone helpers
+shared views, the inset helper and shared resources. `utilities` holds stand-alone helpers
 that apps call directly. A library module depends on `models`, `ui` or `utilities` only if it
 uses something from it.
 

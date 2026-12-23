@@ -1,23 +1,27 @@
-public abstract class com/ae/apps/lib/multicontact/ContactPickerFragment : androidx/fragment/app/Fragment {
+public final class com/ae/apps/lib/multicontact/PickContacts : androidx/activity/result/contract/ActivityResultContract {
 	public fun <init> ()V
-	public abstract fun onContactPicked (Landroid/net/Uri;)V
-	public fun pickContact ()V
+	public fun createIntent (Landroid/content/Context;Lcom/ae/apps/lib/multicontact/PickContactsRequest;)Landroid/content/Intent;
+	public synthetic fun createIntent (Landroid/content/Context;Ljava/lang/Object;)Landroid/content/Intent;
+	public synthetic fun parseResult (ILandroid/content/Intent;)Ljava/lang/Object;
+	public fun parseResult (ILandroid/content/Intent;)Ljava/util/List;
 }
 
-public abstract class com/ae/apps/lib/multicontact/MultiContactBaseActivity : androidx/appcompat/app/AppCompatActivity, com/ae/apps/lib/multicontact/MultiContactInteractionListener {
-	protected field continueButton Landroid/view/View;
-	protected field searchView Landroidx/appcompat/widget/SearchView;
-	protected field selectedContactIds Ljava/util/List;
+public final class com/ae/apps/lib/multicontact/PickContactsRequest {
 	public fun <init> ()V
-	public abstract fun getLayoutResourceId ()I
-	public fun onContactSelected (Ljava/lang/String;)V
-	public fun onContactUnselected (Ljava/lang/String;)V
-	protected fun onCreate (Landroid/os/Bundle;)V
-}
-
-public abstract interface class com/ae/apps/lib/multicontact/MultiContactPickerConstants {
-	public static final field CONTACT_ID_SEPARATOR Ljava/lang/String;
-	public static final field PRESELECTED_CONTACT_IDS Ljava/lang/String;
-	public static final field RESULT_CONTACT_IDS Ljava/lang/String;
+	public fun <init> (Ljava/util/List;)V
+	public fun <init> (Ljava/util/List;Z)V
+	public fun <init> (Ljava/util/List;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;ZLjava/lang/String;)Lcom/ae/apps/lib/multicontact/PickContactsRequest;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/multicontact/PickContactsRequest;Ljava/util/List;ZLjava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/multicontact/PickContactsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPreselectedContactIds ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getWithPhoneNumbersOnly ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 

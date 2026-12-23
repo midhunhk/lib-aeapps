@@ -24,4 +24,5 @@
     <string name="str_multi_contact_search_hint">Search for contact by name</string>
     <string name="str_multi_contact_contact_placeholder">Contact Name</string>
     <string name="str_multi_contact_continue">Continue</string>
+    <string name="str_multi_contact_back">Back</string>
 </resources>

@@ -1,13 +1,3 @@
-public abstract class com/ae/apps/lib/activities/ToolBarBaseActivity : androidx/appcompat/app/AppCompatActivity {
-	public fun <init> ()V
-	protected fun displayHomeAsUp ()V
-	protected abstract fun getLayoutResourceId ()I
-	protected fun getToolBar ()Landroidx/appcompat/widget/Toolbar;
-	protected abstract fun getToolbarResourceId ()I
-	protected fun onCreate (Landroid/os/Bundle;)V
-	protected fun setToolbarTitle (Ljava/lang/String;)V
-}
-
 public class com/ae/apps/lib/custom/views/EmptyRecyclerView : androidx/recyclerview/widget/RecyclerView {
 	public fun <init> (Landroid/content/Context;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
@@ -23,5 +13,13 @@ public class com/ae/apps/lib/custom/views/RoundedImageView : androidx/appcompat/
 	protected fun getCroppedBitmap (Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
 	protected fun getImageRadiusSize ()I
 	protected fun onDraw (Landroid/graphics/Canvas;)V
+}
+
+public final class com/ae/apps/lib/ui/Insets {
+	public static final fun applySystemBarInsets (Landroid/view/View;)V
+	public static final fun applySystemBarInsets (Landroid/view/View;Z)V
+	public static final fun applySystemBarInsets (Landroid/view/View;ZZ)V
+	public static final fun applySystemBarInsets (Landroid/view/View;ZZZ)V
+	public static synthetic fun applySystemBarInsets$default (Landroid/view/View;ZZZILjava/lang/Object;)V
 }
 

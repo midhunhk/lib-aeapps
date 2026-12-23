@@ -15,4 +15,13 @@
   ~
   -->
 
-<manifest/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Started through PickContacts only -->
+        <activity
+            android:name="com.ae.apps.lib.multicontact.ContactPickerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AeApps.ContactPicker" />
+    </application>
+</manifest>
