@@ -1,3 +1,29 @@
+public final class com/ae/apps/lib/testing/FakeBillingClient : com/ae/apps/lib/billingclient/AeBillingClient {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun completePendingPurchases (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun deliver (Lcom/ae/apps/lib/billingclient/PurchaseResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun endConnection ()V
+	public final fun getConnectionEnded ()Z
+	public final fun getError ()Lcom/ae/apps/lib/billingclient/BillingError;
+	public final fun getLaunchedProductIds ()Ljava/util/List;
+	public final fun getPendingCompletions ()Ljava/util/List;
+	public final fun getProducts ()Ljava/util/List;
+	public final fun getPurchaseOutcome ()Lkotlin/jvm/functions/Function1;
+	public fun getPurchaseResults ()Lkotlinx/coroutines/flow/Flow;
+	public fun launchPurchase (Landroid/app/Activity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun queryProducts (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setError (Lcom/ae/apps/lib/billingclient/BillingError;)V
+	public final fun setProducts (Ljava/util/List;)V
+	public final fun setPurchaseOutcome (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/ae/apps/lib/testing/FakeBillingClientKt {
+	public static final fun testProduct (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)Lcom/ae/apps/lib/billingclient/Product;
+	public static synthetic fun testProduct$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/Product;
+}
+
 public final class com/ae/apps/lib/testing/FakeContactsRepository : com/ae/apps/lib/api/contacts/ContactsRepository {
 	public fun <init> ()V
 	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V

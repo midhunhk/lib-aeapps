@@ -1,38 +1,138 @@
-public class com/ae/apps/lib/billingclient/AeBillingClient : androidx/lifecycle/DefaultLifecycleObserver, com/android/billingclient/api/PurchasesUpdatedListener {
-	public fun <init> ()V
-	public final fun acknowledgePurchase (Lcom/android/billingclient/api/Purchase;)V
-	public final fun consumePurchase (Lcom/android/billingclient/api/Purchase;)V
-	public final fun initialize (Landroidx/appcompat/app/AppCompatActivity;Lcom/ae/apps/lib/billingclient/AeBillingClient$BillingClientHandler;)V
-	public final fun launchBillingFlow (Landroid/app/Activity;Lcom/android/billingclient/api/ProductDetails;)I
-	public final fun launchBillingFlowForProductId (Landroid/app/Activity;Ljava/lang/String;)I
-	public fun onCreate (Landroidx/lifecycle/LifecycleOwner;)V
-	public fun onDestroy (Landroidx/lifecycle/LifecycleOwner;)V
-	public fun onPause (Landroidx/lifecycle/LifecycleOwner;)V
-	public fun onPurchasesUpdated (Lcom/android/billingclient/api/BillingResult;Ljava/util/List;)V
-	public fun onResume (Landroidx/lifecycle/LifecycleOwner;)V
-	public fun onStart (Landroidx/lifecycle/LifecycleOwner;)V
-	public fun onStop (Landroidx/lifecycle/LifecycleOwner;)V
-	public final fun queryPurchasesAsync ()V
+public abstract interface class com/ae/apps/lib/billingclient/AeBillingClient {
+	public abstract fun completePendingPurchases (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun endConnection ()V
+	public abstract fun getPurchaseResults ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun launchPurchase (Landroid/app/Activity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun queryProducts (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface class com/ae/apps/lib/billingclient/AeBillingClient$BillingClientHandler {
-	public abstract fun getProductIds ()Ljava/util/List;
-	public abstract fun handleItemAlreadyOwned (Ljava/util/List;)V
-	public abstract fun handlePurchase (Lcom/android/billingclient/api/Purchase;)V
-	public abstract fun handlePurchaseError (Ljava/util/List;ILjava/lang/String;)V
-	public static synthetic fun handlePurchaseError$default (Lcom/ae/apps/lib/billingclient/AeBillingClient$BillingClientHandler;Ljava/util/List;ILjava/lang/String;ILjava/lang/Object;)V
-	public abstract fun handleUserCancelled (Ljava/util/List;)V
-	public abstract fun onAcknowledgePurchaseError (Ljava/lang/String;I)V
-	public abstract fun onBillingClientSetup ()V
-	public abstract fun onConsumePurchaseError (Ljava/lang/String;I)V
-	public abstract fun onPurchaseAcknowledged (Ljava/lang/String;)V
-	public abstract fun onPurchaseConsumed (Ljava/lang/String;)V
-	public abstract fun onQueryPurchasesError (Ljava/lang/String;I)V
-	public abstract fun onQueryPurchasesResponse (Ljava/lang/String;Ljava/util/List;)V
-	public abstract fun productDetailsResponse (Ljava/util/List;)V
+public final class com/ae/apps/lib/billingclient/AeBillingClientKt {
+	public static final fun AeBillingClient (Landroid/content/Context;)Lcom/ae/apps/lib/billingclient/AeBillingClient;
 }
 
-public final class com/ae/apps/lib/billingclient/AeBillingClient$BillingClientHandler$DefaultImpls {
-	public static synthetic fun handlePurchaseError$default (Lcom/ae/apps/lib/billingclient/AeBillingClient$BillingClientHandler;Ljava/util/List;ILjava/lang/String;ILjava/lang/Object;)V
+public final class com/ae/apps/lib/billingclient/BillingError : java/lang/Enum {
+	public static final field BILLING_UNAVAILABLE Lcom/ae/apps/lib/billingclient/BillingError;
+	public static final field DEVELOPER_ERROR Lcom/ae/apps/lib/billingclient/BillingError;
+	public static final field ERROR Lcom/ae/apps/lib/billingclient/BillingError;
+	public static final field ITEM_UNAVAILABLE Lcom/ae/apps/lib/billingclient/BillingError;
+	public static final field NETWORK_ERROR Lcom/ae/apps/lib/billingclient/BillingError;
+	public static final field SERVICE_UNAVAILABLE Lcom/ae/apps/lib/billingclient/BillingError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ae/apps/lib/billingclient/BillingError;
+	public static fun values ()[Lcom/ae/apps/lib/billingclient/BillingError;
+}
+
+public final class com/ae/apps/lib/billingclient/Product {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)Lcom/ae/apps/lib/billingclient/Product;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/Product;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/Product;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getFormattedPrice ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPriceAmountMicros ()J
+	public final fun getPriceCurrencyCode ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ae/apps/lib/billingclient/ProductsResult {
+}
+
+public final class com/ae/apps/lib/billingclient/ProductsResult$Failed : com/ae/apps/lib/billingclient/ProductsResult {
+	public fun <init> (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;)V
+	public synthetic fun <init> (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/ae/apps/lib/billingclient/BillingError;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;)Lcom/ae/apps/lib/billingclient/ProductsResult$Failed;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/ProductsResult$Failed;Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/ProductsResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDebugMessage ()Ljava/lang/String;
+	public final fun getError ()Lcom/ae/apps/lib/billingclient/BillingError;
+	public final fun getResponseCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/billingclient/ProductsResult$Success : com/ae/apps/lib/billingclient/ProductsResult {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcom/ae/apps/lib/billingclient/ProductsResult$Success;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/ProductsResult$Success;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/ProductsResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProducts ()Ljava/util/List;
+	public final fun getUnavailableProductIds ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ae/apps/lib/billingclient/PurchaseResult {
+}
+
+public final class com/ae/apps/lib/billingclient/PurchaseResult$Cancelled : com/ae/apps/lib/billingclient/PurchaseResult {
+	public static final field INSTANCE Lcom/ae/apps/lib/billingclient/PurchaseResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/billingclient/PurchaseResult$Completed : com/ae/apps/lib/billingclient/PurchaseResult {
+	public fun <init> (Ljava/util/List;ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;ILjava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Completed;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/PurchaseResult$Completed;Ljava/util/List;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Completed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOrderId ()Ljava/lang/String;
+	public final fun getProductIds ()Ljava/util/List;
+	public final fun getPurchaseToken ()Ljava/lang/String;
+	public final fun getQuantity ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/billingclient/PurchaseResult$Failed : com/ae/apps/lib/billingclient/PurchaseResult {
+	public fun <init> (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/ae/apps/lib/billingclient/BillingError;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;Ljava/util/List;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Failed;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/PurchaseResult$Failed;Lcom/ae/apps/lib/billingclient/BillingError;ILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDebugMessage ()Ljava/lang/String;
+	public final fun getError ()Lcom/ae/apps/lib/billingclient/BillingError;
+	public final fun getProductIds ()Ljava/util/List;
+	public final fun getResponseCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/billingclient/PurchaseResult$Pending : com/ae/apps/lib/billingclient/PurchaseResult {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Pending;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/billingclient/PurchaseResult$Pending;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/billingclient/PurchaseResult$Pending;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProductIds ()Ljava/util/List;
+	public final fun getPurchaseToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 

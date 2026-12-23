@@ -12,6 +12,8 @@ android {
 dependencies {
     api(project(":models"))
     api(project(":contacts"))
+    api(project(":billing"))
 
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockito.kotlin)
 }

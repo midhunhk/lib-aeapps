@@ -73,6 +73,7 @@ that need code changes in apps:
 - `permissions`: base classes and `RuntimePermissionChecker` → `PermissionRequester` (#63, section 7)
 - `contacts-picker`: `MultiContactBaseActivity` → the `PickContacts` contract; `ui`:
   `ToolBarBaseActivity` removed (#64, section 8)
+- `billing`: `BillingClientHandler` → `AeBillingClient` with `purchaseResults` (#71, section 9)
 
 ## 4. Models and utilities in Kotlin (#61)
 
@@ -293,3 +294,55 @@ setContentView(R.layout.activity_main)
 toolbar.applySystemBarInsets(top = true)
 bottomBar.applySystemBarInsets(bottom = true)
 ```
+
+
+## 9. Billing (#71)
+
+`AeBillingClient` is now an interface for consumable products, such as tips, created with
+`AeBillingClient(context)`. The 13-method `BillingClientHandler` is gone: each purchase ends in
+one `PurchaseResult` on the `purchaseResults` flow, and the calls are `suspend` functions.
+Subscriptions, non-consumable products and purchase verification come in 6.1 (#81); apps that
+need them stay on 5.x or use Play Billing directly until then.
+
+| 5.x | 6.0 |
+|---|---|
+| `AeBillingClient().initialize(activity, handler)` | `AeBillingClient(context)`, for example in a `ViewModel`; `endConnection()` in `onCleared` |
+| `getProductIds()` and `productDetailsResponse(...)` | `queryProducts(ids)`, which returns `ProductsResult.Success` with `Product`s (localized `formattedPrice`) or `ProductsResult.Failed` |
+| `launchBillingFlowForProductId(activity, id)`, returning a response code | `launchPurchase(activity, id)`; every outcome, including a failure to open the purchase screen, arrives on `purchaseResults` |
+| `handlePurchase(purchase)` then `consumePurchase(purchase)` and `onPurchaseConsumed(...)` | `PurchaseResult.Completed`, sent after the client has consumed the purchase |
+| Pending purchases passed to `handlePurchase` | `PurchaseResult.Pending`, once; it completes later with `Completed` |
+| `handleUserCancelled(...)` | `PurchaseResult.Cancelled` |
+| `handlePurchaseError(...)`, `onConsumePurchaseError(...)` | `PurchaseResult.Failed` with a `BillingError` (`SERVICE_UNAVAILABLE`, `BILLING_UNAVAILABLE`, `NETWORK_ERROR`, `ITEM_UNAVAILABLE`, `DEVELOPER_ERROR`, `ERROR`) |
+| `queryPurchasesAsync()` and `onQueryPurchasesResponse(...)` | `completePendingPurchases()` when the screen starts |
+| `handleItemAlreadyOwned(...)` | Handled: the client consumes the earlier purchase and reports it as `Completed` |
+| `acknowledgePurchase(...)` | Not needed for consumables; non-consumables come in 6.1 (#81) |
+| Reconnect by hand after `onBillingServiceDisconnected` | Automatic |
+
+```kotlin
+class TipJarViewModel(app: Application) : AndroidViewModel(app) {
+    val billing = AeBillingClient(app)
+    override fun onCleared() = billing.endConnection()
+}
+
+// In the screen
+lifecycleScope.launch {
+    repeatOnLifecycle(Lifecycle.State.STARTED) {
+        billing.completePendingPurchases()
+        billing.purchaseResults.collect { result ->
+            when (result) {
+                is PurchaseResult.Completed -> showThanks()
+                is PurchaseResult.Pending -> showPendingNote()
+                PurchaseResult.Cancelled -> Unit
+                is PurchaseResult.Failed -> showError(result.error)
+            }
+        }
+    }
+}
+```
+
+Results are kept until collected and each is delivered once, so collect `purchaseResults` in one
+place. `billing` no longer brings in AppCompat, and Play Billing is no longer part of its API.
+
+In tests, use `FakeBillingClient` from `testing`, with `testProduct(...)` for products: set
+`purchaseOutcome` to choose how purchases end, `error` to make calls fail, and
+`pendingCompletions` for purchases that settle on `completePendingPurchases()`.

@@ -7,9 +7,11 @@ android {
 }
 
 dependencies {
-    // Exposed in the public API of this module
-    api(libs.androidx.appcompat)
-    api(libs.play.billing)
+    // purchaseResults is a Flow and the calls are suspend functions
+    api(libs.kotlinx.coroutines.core)
+    // Dispatchers.Main, for launching the purchase screen
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.play.billing)
 
-    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
