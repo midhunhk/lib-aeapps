@@ -1,5 +1,5 @@
 /**
- * GatewayApi that provides an abstraction over the Android Contacts API
+ * Reads the device address book through {@link com.ae.apps.lib.api.contacts.ContactsRepository}
  *
  * @since 4.0
  * @author midhunhk

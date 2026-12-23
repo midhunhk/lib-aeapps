@@ -69,6 +69,7 @@ that need code changes in apps:
 - `models`: immutable data classes (#61, section 4)
 - `review`: `AppReviewImpl(threshold)` instead of subclassing (#67)
 - `mocks` → `testing` builders (#59)
+- `contacts`: `ContactsApiGateway` → `ContactsRepository` (#62, section 6)
 
 ## 4. Models and utilities in Kotlin (#61)
 
@@ -134,3 +135,47 @@ if (photo != null) imageView.setImageURI(photo) else imageView.setImageResource(
 `setImageURI` decodes on the main thread. That is fine for one photo; in a list, use
 `photoThumbnailUri` with an image loader such as Coil or Glide. Reading the links needs the
 `READ_CONTACTS` permission, which your app already holds to read contacts.
+
+## 6. Contacts repository (#62)
+
+`ContactsApiGateway` is replaced by `ContactsRepository`. There is no `initialize` step: every
+call queries the address book, so results are always current and the "not initialized" crash
+cannot happen. Functions are `suspend` and run on the IO dispatcher, so call them from a
+coroutine (`lifecycleScope`, `viewModelScope`). Without `READ_CONTACTS` they throw
+`SecurityException` instead of returning nothing. `contacts` now depends on
+`kotlinx-coroutines-core`.
+
+| 5.x | 6.0 |
+|---|---|
+| `ContactsApiGatewayImpl.Builder(context).build()` | `ContactsRepository(context)`; one instance can be shared |
+| `initialize(options)`, `initializeAsync(options, consumer)`, `ContactsDataConsumer` | Removed; call the functions below directly |
+| `ContactInfoFilterOptions.of(true)` | `withPhoneNumbersOnly = true` |
+| `getAllContacts()` | `getContacts()` |
+| `getReadContactsCount()` | `getContacts().size` |
+| Re-reading after the user edits contacts | `observeContacts()`, a `Flow` that emits again when the address book changes |
+| `getRandomContact()` | `getRandomContact()`; picks from contacts with a phone number by default and takes a `Random` |
+| `getContactInfo(id)`, `getContactInfo(id, options)` | `getContact(id)`, always with phone numbers; `null` if the contact was deleted |
+| `ContactInfoOptions.filterDuplicatePhoneNumbers(true)` | Always on: numbers with the same digits are returned once |
+| `getContactIdFromAddress(number)` | `findContactIdByPhoneNumber(number)` |
+| `getContactIdFromRawContact(id)` (returned `"0"` when not found) | `findContactIdByRawContactId(id)` (returns `null`) |
+| `ContactsApiGatewayFactory`, `ContactsApiConstants`, `ContactsApiUtils` | Removed (the constants are internal) |
+
+```kotlin
+private val contacts = ContactsRepository(context)
+
+lifecycleScope.launch {
+    repeatOnLifecycle(Lifecycle.State.STARTED) {
+        contacts.observeContacts(withPhoneNumbersOnly = true).collect { adapter.submitList(it) }
+    }
+}
+
+lifecycleScope.launch {
+    contacts.getRandomContact()?.let(::show)
+}
+```
+
+Lists carry no phone numbers (`phoneNumbers` is `null`), which keeps large address books fast;
+`getContact`, `getRandomContact` and `getPhoneNumbers` load them.
+
+In tests, use `FakeContactsRepository` from `testing`: set `contacts` to change the address book
+and `error` to act out a missing permission.

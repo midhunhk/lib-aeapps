@@ -28,7 +28,11 @@ androidx-fragment = "1.9.1"
 androidx-recyclerview = "1.4.0"
 androidx-preference = "1.2.1"
 androidx-constraintlayout = "2.2.2"
+androidx-lifecycle = "2.11.1"
 material = "1.14.0"
+
+# Kotlin libraries
+kotlinx-coroutines = "1.11.0"
 
 # Google Play
 play-billing = "9.1.0"
@@ -49,7 +53,12 @@ androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "andr
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "androidx-recyclerview" }
 androidx-preference = { module = "androidx.preference:preference", version.ref = "androidx-preference" }
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidx-constraintlayout" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidx-lifecycle" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
 play-billing = { module = "com.android.billingclient:billing", version.ref = "play-billing" }
 play-review = { module = "com.google.android.play:review", version.ref = "play-review" }

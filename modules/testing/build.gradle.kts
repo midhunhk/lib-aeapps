@@ -11,4 +11,7 @@ android {
 // It is not part of the aeapps umbrella.
 dependencies {
     api(project(":models"))
+    api(project(":contacts"))
+
+    testImplementation(libs.kotlinx.coroutines.test)
 }

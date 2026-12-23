@@ -6,19 +6,17 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.ae.apps.lib.api.contacts.types.ContactsDataConsumer;
 import com.ae.apps.lib.multicontact.MultiContactPickerConstants;
 import com.ae.apps.lib.permissions.PermissionsAwareComponent;
 import com.ae.apps.lib.permissions.RuntimePermissionChecker;
 import com.ae.apps.lib.sample.R;
 
 public class MultiContactSampleActivity extends AppCompatActivity
-        implements PermissionsAwareComponent, ContactsDataConsumer {
+        implements PermissionsAwareComponent {
 
     private static final int PERMISSION_CODE = 2000;
     private static final int MULTI_CONTACT_PICKER_RESULT = 2001;
@@ -100,10 +98,5 @@ public class MultiContactSampleActivity extends AppCompatActivity
     @Override
     public void onPermissionsDenied() {
         showPermissionsRequiredView();
-    }
-
-    @Override
-    public void onContactsRead() {
-        Toast.makeText(this, "onContactsRead", Toast.LENGTH_SHORT).show();
     }
 }
