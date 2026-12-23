@@ -5,6 +5,7 @@ public final class com/ae/apps/lib/testing/FakeContactsRepository : com/ae/apps/
 	public fun findContactIdByPhoneNumber (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findContactIdByRawContactId (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getContact (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getContactByLookupKey (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getContacts ()Ljava/util/List;
 	public fun getContacts (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getContactsInLabel (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -28,7 +29,8 @@ public final class com/ae/apps/lib/testing/TestModels {
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/ae/apps/lib/common/models/ContactInfo;
-	public static synthetic fun testContact$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static final fun testContact (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;
+	public static synthetic fun testContact$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testLabel ()Lcom/ae/apps/lib/common/models/ContactLabel;
 	public static final fun testLabel (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactLabel;
 	public static final fun testLabel (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactLabel;

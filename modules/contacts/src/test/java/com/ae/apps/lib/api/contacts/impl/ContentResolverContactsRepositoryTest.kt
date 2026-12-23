@@ -20,6 +20,7 @@ import android.content.ContentResolver
 import android.database.ContentObserver
 import android.database.Cursor
 import android.net.Uri
+import android.provider.ContactsContract.Contacts
 import kotlin.random.Random
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -497,5 +498,83 @@ class ContentResolverContactsRepositoryTest {
         job.cancel()
 
         assertEquals(listOf(listOf("Friends"), listOf("Friends", "Work")), emissions)
+    }
+
+    @Test
+    fun `getContactByLookupKey finds the contact through the lookup uri`() = test {
+        val lookupUri = mock<Uri>()
+        mockStatic(Uri::class.java).use { uris ->
+            uris.`when`<Uri> {
+                Uri.withAppendedPath(anyOrNull(), eq("0r1-ABC"))
+            }.thenReturn(lookupUri)
+            val cursor = contactsCursor(contactRow("7", "Ann", "0", lookupKey = "0r1-ABC"))
+            whenever(
+                resolver.query(
+                    same(lookupUri),
+                    same(ContactsQueries.CONTACT_COLUMNS),
+                    isNull(),
+                    isNull(),
+                    isNull()
+                )
+            )
+                .doReturn(cursor)
+
+            val contact = repository.getContactByLookupKey("0r1-ABC")!!
+
+            assertEquals("7", contact.id)
+            assertEquals("0r1-ABC", contact.lookupKey)
+            assertEquals(emptyList<Any>(), contact.phoneNumbers)
+            verify(cursor).close()
+        }
+    }
+
+    @Test
+    fun `a re-aggregated contact is found under its new id`() = test {
+        val lookupUri = mock<Uri>()
+        mockStatic(Contacts::class.java).use { contacts ->
+            contacts.`when`<Uri> { Contacts.getLookupUri(5L, "0r1-ABC") }.thenReturn(lookupUri)
+            // The contact was merged: id 5 is gone and the provider resolves the key to id 9
+            val cursor = contactsCursor(contactRow("9", "Ann", "0", lookupKey = "0r1-ABC.0r2-DEF"))
+            whenever(
+                resolver.query(same(lookupUri), any(), anyOrNull(), anyOrNull(), anyOrNull())
+            ).doReturn(cursor)
+
+            val contact = repository.getContactByLookupKey("0r1-ABC", contactIdHint = "5")!!
+
+            assertEquals("9", contact.id)
+            assertEquals("0r1-ABC.0r2-DEF", contact.lookupKey)
+        }
+    }
+
+    @Test
+    fun `a deleted contact is not found`() = test {
+        val lookupUri = mock<Uri>()
+        mockStatic(Contacts::class.java).use { contacts ->
+            contacts.`when`<Uri> { Contacts.getLookupUri(5L, "gone") }.thenReturn(lookupUri)
+            val cursor = contactsCursor()
+            whenever(
+                resolver.query(same(lookupUri), any(), anyOrNull(), anyOrNull(), anyOrNull())
+            ).doReturn(cursor)
+
+            assertNull(repository.getContactByLookupKey("gone", contactIdHint = "5"))
+        }
+    }
+
+    @Test
+    fun `a blank lookup key or a non-numeric hint`() = test {
+        assertNull(repository.getContactByLookupKey(" "))
+        verify(
+            resolver,
+            never()
+        ).query(anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull())
+
+        mockStatic(Uri::class.java).use { uris ->
+            val lookupUri = mock<Uri>()
+            uris.`when`<Uri> { Uri.withAppendedPath(anyOrNull(), eq("key")) }.thenReturn(lookupUri)
+
+            // The hint is ignored, so the key alone is looked up
+            assertNull(repository.getContactByLookupKey("key", contactIdHint = "abc"))
+            verify(resolver).query(same(lookupUri), any(), anyOrNull(), anyOrNull(), anyOrNull())
+        }
     }
 }

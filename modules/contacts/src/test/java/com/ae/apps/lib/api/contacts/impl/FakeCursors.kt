@@ -48,8 +48,9 @@ internal fun contactRow(
     name: String?,
     hasPhoneNumber: String?,
     photo: String? = null,
-    thumbnail: String? = null
-): Array<String?> = arrayOf(id, name, hasPhoneNumber, photo, thumbnail)
+    thumbnail: String? = null,
+    lookupKey: String? = null
+): Array<String?> = arrayOf(id, name, hasPhoneNumber, photo, thumbnail, lookupKey)
 
 internal fun contactsCursor(vararg rows: Array<String?>): Cursor =
     fakeCursor(ContactsQueries.CONTACT_COLUMNS, *rows)

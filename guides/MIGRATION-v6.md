@@ -194,3 +194,18 @@ val pick = contacts.getRandomContact(labelId = labels.first().id)
 System groups ("My Contacts", "Starred in Android") and deleted labels are left out. A label with
 the same title in two accounts is two labels; show `accountName` to tell them apart.
 `ContactInfo.labelIds` is filled by `getContact` and `getRandomContact`, and is `null` in lists.
+
+### Storing contacts for later (#83)
+
+A contact's `id` changes when the provider merges or splits contacts, for example after a sync,
+so a saved id can point at the wrong person or no one. Save `ContactInfo.lookupKey` with the id
+and find the contact again with `getContactByLookupKey`:
+
+```kotlin
+val contact = contacts.getContactByLookupKey(saved.lookupKey, contactIdHint = saved.id)
+if (contact == null) {
+    // Deleted: drop it from your list
+} else if (contact.id != saved.id) {
+    // Merged or split: save the new id (and lookup key)
+}
+```

@@ -129,4 +129,14 @@ class FakeContactsRepositoryTest {
 
         assertEquals(listOf(0, 1), counts)
     }
+
+    @Test
+    fun findsContactsByLookupKey() = runTest {
+        val repository =
+            FakeContactsRepository(listOf(testContact(id = "9", lookupKey = "0r1-ABC")))
+
+        assertEquals("9", repository.getContactByLookupKey("0r1-ABC", contactIdHint = "5")!!.id)
+        assertNull(repository.getContactByLookupKey("gone"))
+        assertNull(repository.getContactByLookupKey(""))
+    }
 }

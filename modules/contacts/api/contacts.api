@@ -2,6 +2,8 @@ public abstract interface class com/ae/apps/lib/api/contacts/ContactsRepository 
 	public abstract fun findContactIdByPhoneNumber (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun findContactIdByRawContactId (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getContact (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getContactByLookupKey (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getContactByLookupKey$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getContacts (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getContactsInLabel (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -16,6 +18,7 @@ public abstract interface class com/ae/apps/lib/api/contacts/ContactsRepository 
 }
 
 public final class com/ae/apps/lib/api/contacts/ContactsRepository$DefaultImpls {
+	public static synthetic fun getContactByLookupKey$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun getContacts$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun getContactsInLabel$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun getRandomContact$default (Lcom/ae/apps/lib/api/contacts/ContactsRepository;ZLkotlin/random/Random;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;

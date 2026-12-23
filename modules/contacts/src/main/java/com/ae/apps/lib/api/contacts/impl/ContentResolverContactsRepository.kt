@@ -94,6 +94,33 @@ internal class ContentResolverContactsRepository(
         contact?.withDetails()
     }
 
+    override suspend fun getContactByLookupKey(
+        lookupKey: String,
+        contactIdHint: String?
+    ): ContactInfo? {
+        if (lookupKey.isBlank()) {
+            return null
+        }
+        return withContext(ioDispatcher) {
+            val hint = contactIdHint?.toLongOrNull()
+            // The provider resolves the lookup URI to the contact's current row, after any merge or split
+            val uri = if (hint == null) {
+                Uri.withAppendedPath(Contacts.CONTENT_LOOKUP_URI, lookupKey)
+            } else {
+                Contacts.getLookupUri(hint, lookupKey)
+            }
+            val contact = contentResolver.query(
+                uri,
+                ContactsQueries.CONTACT_COLUMNS,
+                null,
+                null,
+                null
+            )
+                ?.use { cursor -> if (cursor.moveToFirst()) cursor.toContactInfo() else null }
+            contact?.withDetails()
+        }
+    }
+
     override suspend fun getRandomContact(
         withPhoneNumbersOnly: Boolean,
         random: Random,
