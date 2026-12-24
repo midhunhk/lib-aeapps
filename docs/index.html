@@ -78,8 +78,8 @@
                 <pre><code id="deps-snippet">val libAeAppsVersion = "v5.1.0"
 
 // Pick individual modules…
-implementation("com.github.midhunhk.lib-aeapps:core:$libAeAppsVersion")
-implementation("com.github.midhunhk.lib-aeapps:contacts-api:$libAeAppsVersion")
+implementation("com.github.midhunhk.lib-aeapps:contacts:$libAeAppsVersion")
+implementation("com.github.midhunhk.lib-aeapps:permissions:$libAeAppsVersion")
 
 // …or everything at once
 implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code></pre>
@@ -104,12 +104,12 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                 <article class="card">
                     <span class="artifact">models</span>
                     <h3>Models</h3>
-                    <p>Immutable data classes for contacts and their phone numbers, with no UI or Google Play dependencies.</p>
+                    <p>Immutable data classes for contacts, their phone numbers and labels, with no UI or Google Play dependencies.</p>
                 </article>
                 <article class="card">
                     <span class="artifact">ui</span>
                     <h3>UI</h3>
-                    <p>An empty-state RecyclerView, a rounded image view, a toolbar base activity and shared resources.</p>
+                    <p>An empty-state RecyclerView, a rounded image view, edge-to-edge inset padding and shared resources.</p>
                 </article>
                 <article class="card">
                     <span class="artifact">utilities</span>
@@ -119,24 +119,47 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                 <article class="card">
                     <span class="artifact">contacts</span>
                     <h3>Contacts</h3>
-                    <p>Read and cache device contacts, look up phone numbers and photo links, pick a random contact.</p>
+                    <p>A coroutine-based repository for device contacts: lists that follow changes, random contacts, Google Contacts labels and lookup keys.</p>
                     <p class="depends">Uses <code>models</code></p>
                 </article>
                 <article class="card">
                     <span class="artifact">contacts-picker</span>
                     <h3>Contacts picker</h3>
-                    <p>A searchable screen for selecting several contacts, plus a single-contact picker fragment.</p>
-                    <p class="depends">Uses <code>models</code>, <code>ui</code></p>
+                    <p>A searchable screen for selecting several contacts, launched with an Activity Result contract.</p>
+                    <p class="depends">Uses <code>contacts</code>, <code>models</code>, <code>ui</code></p>
                 </article>
                 <article class="card">
                     <span class="artifact">permissions</span>
                     <h3>Permissions</h3>
-                    <p>Base activities, a fragment and a checker that handle requesting and reacting to permissions.</p>
+                    <p>Request runtime permissions from any activity or fragment with the Activity Result API, with rationale and settings support.</p>
+                </article>
+                <article class="card">
+                    <span class="artifact">preferences</span>
+                    <h3>Preferences</h3>
+                    <p>Typed preferences on Jetpack DataStore with Flow reads, suspend writes and import from SharedPreferences.</p>
                 </article>
                 <article class="card">
                     <span class="artifact">billing</span>
                     <h3>Billing</h3>
-                    <p>A lifecycle-aware wrapper around Google Play Billing Library 8 for one-time products.</p>
+                    <p>Consumable in-app products, such as tips, on Google Play Billing 9, with every purchase reported as one result.</p>
+                </article>
+                <article class="card">
+                    <span class="artifact">tipjar</span>
+                    <h3>Tip jar</h3>
+                    <p>A ready-made tip jar view and state holder for apps on Google Play.</p>
+                    <p class="depends">Uses <code>billing</code></p>
+                </article>
+                <article class="card">
+                    <span class="artifact">support</span>
+                    <h3>Donation link</h3>
+                    <p>A donation card for builds distributed outside Google Play, with no Play dependency.</p>
+                    <p class="depends">Uses <code>utilities</code></p>
+                </article>
+                <article class="card">
+                    <span class="artifact">app-update</span>
+                    <h3>App updates</h3>
+                    <p>Google Play in-app updates, flexible or immediate, that follow the activity lifecycle and remember postponed updates.</p>
+                    <p class="depends">Uses <code>preferences</code></p>
                 </article>
                 <article class="card">
                     <span class="artifact">review</span>
@@ -146,44 +169,50 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                 <article class="card">
                     <span class="artifact">testing</span>
                     <h3>Testing</h3>
-                    <p>Test data builders for contacts and phone numbers. Add it with <code>testImplementation</code> only; it is not part of <code>aeapps</code>.</p>
-                    <p class="depends">Uses <code>models</code></p>
+                    <p>Test data builders and fakes for the repositories, billing, preferences and updates. Add it with <code>testImplementation</code> only; it is not part of <code>aeapps</code>.</p>
                 </article>
             </div>
 
             <figure class="diagram">
-                <svg viewBox="0 0 760 250" role="img" aria-labelledby="diagram-title">
-                    <title id="diagram-title">Module dependencies: contacts, contacts-picker and testing depend on models; contacts-picker also depends on ui; utilities, permissions, billing and review have no module dependencies.</title>
+                <svg viewBox="0 0 760 240" role="img" aria-labelledby="diagram-title">
+                    <title id="diagram-title">Module dependencies: contacts-picker depends on contacts and ui, and contacts on models; tipjar depends on billing, app-update on preferences and support on utilities; permissions and review have no module dependencies.</title>
                     <defs>
                         <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
                         </marker>
                     </defs>
 
-                    <!-- edges: from each feature module to the module it depends on -->
+                    <!-- edges: from each module to the modules it depends on -->
                     <g class="edges">
-                        <line class="edge" x1="80" y1="64" x2="194" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="216" y1="64" x2="214" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="236" y1="64" x2="410" y2="168" marker-end="url(#arrowhead)"/>
-                        <line class="edge" x1="352" y1="64" x2="244" y2="168" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="85" y1="56" x2="85" y2="98" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="130" y1="56" x2="215" y2="98" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="85" y1="136" x2="85" y2="178" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="305" y1="56" x2="305" y2="178" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="435" y1="56" x2="435" y2="178" marker-end="url(#arrowhead)"/>
+                        <line class="edge" x1="565" y1="56" x2="565" y2="178" marker-end="url(#arrowhead)"/>
                     </g>
 
-                    <g class="node"><rect x="20" y="24" width="120" height="40" rx="8"/><text x="80" y="44">contacts</text></g>
-                    <g class="node"><rect x="156" y="24" width="120" height="40" rx="8"/><text x="216" y="44">contacts-picker</text></g>
-                    <g class="node"><rect x="292" y="24" width="120" height="40" rx="8"/><text x="352" y="44">testing</text></g>
+                    <g class="node"><rect x="20" y="20" width="130" height="36" rx="8"/><text x="85" y="38">contacts-picker</text></g>
+                    <g class="node"><rect x="250" y="20" width="110" height="36" rx="8"/><text x="305" y="38">tipjar</text></g>
+                    <g class="node"><rect x="380" y="20" width="110" height="36" rx="8"/><text x="435" y="38">app-update</text></g>
+                    <g class="node"><rect x="510" y="20" width="110" height="36" rx="8"/><text x="565" y="38">support</text></g>
 
-                    <g class="node base"><rect x="164" y="170" width="120" height="40" rx="8"/><text x="224" y="190">models</text></g>
-                    <g class="node base"><rect x="380" y="170" width="120" height="40" rx="8"/><text x="440" y="190">ui</text></g>
+                    <g class="node"><rect x="20" y="100" width="130" height="36" rx="8"/><text x="85" y="118">contacts</text></g>
+                    <g class="node base"><rect x="165" y="100" width="110" height="36" rx="8"/><text x="220" y="118">ui</text></g>
+
+                    <g class="node base"><rect x="20" y="180" width="130" height="36" rx="8"/><text x="85" y="198">models</text></g>
+                    <g class="node base"><rect x="250" y="180" width="110" height="36" rx="8"/><text x="305" y="198">billing</text></g>
+                    <g class="node base"><rect x="380" y="180" width="110" height="36" rx="8"/><text x="435" y="198">preferences</text></g>
+                    <g class="node base"><rect x="510" y="180" width="110" height="36" rx="8"/><text x="565" y="198">utilities</text></g>
 
                     <!-- modules with no module dependencies -->
-                    <g class="node base"><rect x="590" y="24" width="150" height="36" rx="8"/><text x="665" y="42">utilities</text></g>
-                    <g class="node"><rect x="590" y="72" width="150" height="36" rx="8"/><text x="665" y="90">permissions</text></g>
-                    <g class="node"><rect x="590" y="120" width="150" height="36" rx="8"/><text x="665" y="138">billing</text></g>
-                    <g class="node"><rect x="590" y="168" width="150" height="36" rx="8"/><text x="665" y="186">review</text></g>
-                    <text class="caption-text" x="665" y="230" text-anchor="middle">no module dependencies</text>
+                    <g class="node"><rect x="640" y="60" width="105" height="36" rx="8"/><text x="692" y="78">permissions</text></g>
+                    <g class="node"><rect x="640" y="110" width="105" height="36" rx="8"/><text x="692" y="128">review</text></g>
+                    <text class="caption-text" x="692" y="170" text-anchor="middle">no module</text>
+                    <text class="caption-text" x="692" y="186" text-anchor="middle">dependencies</text>
                 </svg>
                 <figcaption>
-                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all of them except <code>testing</code>.
+                    Arrows point from a module to the modules it depends on. The <code>aeapps</code> artifact bundles all of them except <code>testing</code>, which is for tests only.
                 </figcaption>
             </figure>
         </div>
@@ -197,6 +226,10 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:$libAeAppsVersion")</code>
                 <a class="card" href="api/index.html">
                     <h3>API reference</h3>
                     <p>Generated documentation for every public class in the library, Java and Kotlin alike.</p>
+                </a>
+                <a class="card" href="https://github.com/midhunhk/lib-aeapps/blob/nannyberry/guides/MIGRATION-v6.md">
+                    <h3>Migrating to 6.0</h3>
+                    <p>Kotlin and coroutine APIs, renamed artifacts, the contacts repository, permissions, picker and billing rewrites.</p>
                 </a>
                 <a class="card" href="https://github.com/midhunhk/lib-aeapps/blob/main/guides/MIGRATION-v5.md">
                     <h3>Migrating to 5.0</h3>
