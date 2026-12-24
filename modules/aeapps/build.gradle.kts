@@ -16,5 +16,7 @@ dependencies {
     api(project(":contacts-picker"))
     api(project(":permissions"))
     api(project(":billing"))
+    api(project(":support"))
+    api(project(":tipjar"))
     api(project(":review"))
 }

@@ -34,6 +34,8 @@ lib-aeapps/
 │   ├── contacts-picker/
 │   ├── permissions/
 │   ├── billing/
+│   ├── support/
+│   ├── tipjar/
 │   ├── review/
 │   ├── testing/               Test-only helpers, not in the umbrella
 │   └── aeapps/                Umbrella artifact, no code of its own
@@ -85,9 +87,11 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 | `:contacts-picker` | `contacts-picker` | `com.ae.apps.lib.contacts_picker` | Kotlin | `PickContacts` Activity Result contract and the multi-select picker screen |
 | `:permissions` | `permissions` | `com.ae.apps.lib.permissions` | Kotlin | `PermissionRequester` on the Activity Result API, for any `ComponentActivity` or `Fragment`; `openAppSettings` |
 | `:billing` | `billing` | `com.ae.apps.lib.billing` | Kotlin | `AeBillingClient` over Play Billing 9: consumable products such as tips, with results as a `Flow` |
-| `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, the only modules with a Google Play dependency) |
+| `:support` | `support` | `com.ae.apps.lib.support` | Kotlin | `DonationLinkView`, a donation-link card for builds outside Google Play; no Play dependency |
+| `:tipjar` | `tipjar` | `com.ae.apps.lib.tipjar` | Kotlin | `TipJar` and `TipJarView`, a tip jar of consumable products on `billing`, for Play builds |
+| `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing` and `tipjar`, the only modules with a Google Play dependency) |
 | `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`, `FakeBillingClient`, `testProduct`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |
-| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eight production modules above (all except `testing`) |
+| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the ten production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java, Kotlin | Demo app |
 
 Two naming details worth knowing:
@@ -112,10 +116,12 @@ models ◄── contacts ◄── contacts-picker ──► ui
 utilities    (no module dependencies)
 permissions  (no module dependencies)
 billing      (no module dependencies)
+tipjar ──► billing
+support ──► utilities
 review       (no module dependencies)
 
 aeapps ──► all except testing (api)
-sample ──► models, ui, contacts, contacts-picker, permissions, utilities
+sample ──► models, ui, contacts, contacts-picker, permissions, utilities, support, tipjar
 ```
 
 In 6.0, `core` was split into `models` and `ui` (#58), and the in-app review classes moved to
@@ -183,7 +189,7 @@ it (for example `mockito-kotlin` for Kotlin tests, or `project(":testing")`). Se
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `models`, `contacts`, `permissions`, `utilities`, `billing`, `review`, `testing` | `ui`, `contacts-picker`, `aeapps`, `sample` |
+| `models`, `contacts`, `permissions`, `utilities`, `billing`, `support`, `tipjar`, `review`, `testing` | `ui`, `contacts-picker`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.
@@ -467,7 +473,7 @@ component, set up by the convention plugin:
 ```
 groupId    = aeapps.group (com.github.midhunhk.lib-aeapps)
 artifactId = the project name: models | ui | utilities | contacts | contacts-picker |
-             permissions | billing | review | testing | aeapps
+             permissions | billing | support | tipjar | review | testing | aeapps
 version    = aeapps.version
 ```
 

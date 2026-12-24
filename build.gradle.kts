@@ -29,6 +29,8 @@ dependencies {
         ":contacts-picker",
         ":permissions",
         ":billing",
+        ":support",
+        ":tipjar",
         ":review",
         ":testing",
     ).forEach { module ->

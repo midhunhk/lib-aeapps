@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tipjar_title">Support development</string>
+    <string name="tipjar_description">This app is free and has no ads. If you find it useful, you can leave a tip. Tips unlock nothing; they help keep the app going.</string>
+    <!-- A tip button: the tip's name from Google Play, then its price, for example "Small tip · €0.99" -->
+    <string name="tipjar_tip_button">%1$s · %2$s</string>
+    <string name="tipjar_thanks">Thank you for your support!</string>
+    <string name="tipjar_pending">Your tip is waiting for payment. You\'ll be thanked when it goes through.</string>
+    <string name="tipjar_unavailable">Tips are not available right now.</string>
+    <string name="tipjar_network_error">No connection. Please try again.</string>
+    <string name="tipjar_failed">The tip didn\'t go through. Please try again.</string>
+</resources>

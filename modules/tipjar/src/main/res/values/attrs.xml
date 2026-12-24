@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="TipJarView">
+        <attr name="tipJarTitle" format="string" />
+        <attr name="tipJarDescription" format="string" />
+    </declare-styleable>
+</resources>
