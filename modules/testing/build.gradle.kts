@@ -14,6 +14,7 @@ dependencies {
     api(project(":contacts"))
     api(project(":billing"))
     api(project(":preferences"))
+    api(project(":app-update"))
 
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockito.kotlin)

@@ -37,6 +37,7 @@ lib-aeapps/
 │   ├── support/
 │   ├── tipjar/
 │   ├── preferences/
+│   ├── app-update/
 │   ├── review/
 │   ├── testing/               Test-only helpers, not in the umbrella
 │   └── aeapps/                Umbrella artifact, no code of its own
@@ -91,9 +92,10 @@ The Gradle project names are flat (`:models`, `:contacts`, …) even though the 
 | `:support` | `support` | `com.ae.apps.lib.support` | Kotlin | `DonationLinkView`, a donation-link card for builds outside Google Play; no Play dependency |
 | `:tipjar` | `tipjar` | `com.ae.apps.lib.tipjar` | Kotlin | `TipJar` and `TipJarView`, a tip jar of consumable products on `billing`, for Play builds |
 | `:preferences` | `preferences` | `com.ae.apps.lib.preferences` | Kotlin | `PreferenceStore`, typed preferences on Jetpack DataStore with `Flow` reads and `suspend` writes, and `LegacyPreferences` to import values from `SharedPreferences` |
-| `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing` and `tipjar`, the only modules with a Google Play dependency) |
-| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`, `FakeBillingClient`, `testProduct`, `FakePreferenceStore`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |
-| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the eleven production modules above (all except `testing`) |
+| `:app-update` | `app-update` | `com.ae.apps.lib.appupdate` | Kotlin | `AppUpdater`, Google Play in-app updates (flexible and immediate) that follow the activity's lifecycle, with an `UpdatePolicy` that picks the type and waits after the user postpones |
+| `:review` | `review` | `com.ae.apps.lib.review` | Kotlin | `AppReview`, `AppReviewImpl` over Play In-App Review (with `billing`, `tipjar` and `app-update`, the only modules with a Google Play dependency) |
+| `:testing` | `testing` | `com.ae.apps.lib.testing` | Kotlin | Test data builders (`testContact`, `testPhoneNumber`) and fakes (`FakeContactsRepository`, `FakeBillingClient`, `testProduct`, `FakePreferenceStore`, `FakeAppUpdater`); more fakes as repositories are added. For `testImplementation` only; not in `aeapps` |
+| `:aeapps` | `aeapps` | `com.ae.apps.lib.aeapps` | — | `api` dependency on the twelve production modules above (all except `testing`) |
 | `:sample` | not published | `com.ae.apps.lib.sample` | Java, Kotlin | Demo app |
 
 Two naming details worth knowing:
@@ -113,7 +115,7 @@ Two naming details worth knowing:
 ```
 models ◄── contacts ◄── contacts-picker ──► ui
    ▲          ▲
-   └──────────┴──── testing ──► billing, preferences   (test-only)
+   └──────────┴──── testing ──► billing, preferences, app-update   (test-only)
 
 utilities    (no module dependencies)
 permissions  (no module dependencies)
@@ -121,11 +123,12 @@ billing      (no module dependencies)
 tipjar ──► billing
 support ──► utilities
 preferences  (no module dependencies)
+app-update ──► preferences
 review       (no module dependencies)
 
 aeapps ──► all except testing (api)
 sample ──► models, ui, contacts, contacts-picker, permissions, utilities, support, tipjar,
-          preferences
+          preferences, app-update
 ```
 
 In 6.0, `core` was split into `models` and `ui` (#58), and the in-app review classes moved to
@@ -193,7 +196,7 @@ it (for example `mockito-kotlin` for Kotlin tests, or `project(":testing")`). Se
 
 | Has unit tests | No unit tests yet |
 |---|---|
-| `models`, `contacts`, `permissions`, `utilities`, `billing`, `support`, `tipjar`, `preferences`, `review`, `testing` | `ui`, `contacts-picker`, `aeapps`, `sample` |
+| `models`, `contacts`, `permissions`, `utilities`, `billing`, `support`, `tipjar`, `preferences`, `app-update`, `review`, `testing` | `ui`, `contacts-picker`, `aeapps`, `sample` |
 
 There are no instrumented tests (`src/androidTest`) yet; a smoke test for the picker and
 permission flows is planned with the 6.0 API rewrite.
@@ -477,8 +480,8 @@ component, set up by the convention plugin:
 ```
 groupId    = aeapps.group (com.github.midhunhk.lib-aeapps)
 artifactId = the project name: models | ui | utilities | contacts | contacts-picker |
-             permissions | billing | support | tipjar | preferences | review | testing |
-             aeapps
+             permissions | billing | support | tipjar | preferences | app-update |
+             review | testing | aeapps
 version    = aeapps.version
 ```
 
@@ -570,7 +573,7 @@ Steps 1–6 happen on the codename branch.
    ./gradlew publishReleasePublicationToMavenLocal
    ```
 
-   Check `~/.m2/repository/com/github/midhunhk/lib-aeapps/` for thirteen artifact directories, each
+   Check `~/.m2/repository/com/github/midhunhk/lib-aeapps/` for fourteen artifact directories, each
    containing the new version with an `.aar`, a `.pom` and a `.module` file. Open one POM and
    confirm the dependencies look right. This is the closest local equivalent to what JitPack
    will build.
@@ -597,7 +600,7 @@ Steps 1–6 happen on the codename branch.
    ```
 
 8. **Trigger and check the JitPack build.** Open the repository's page on jitpack.io, find the
-   new tag, press "Get it", and read the build log to the end. Confirm all thirteen artifacts are
+   new tag, press "Get it", and read the build log to the end. Confirm all fourteen artifacts are
    listed. A red log here means nobody can resolve the release.
    Also check that the "Docs site" workflow run for the tag succeeded; it publishes the API
    reference and release notes for the new version.

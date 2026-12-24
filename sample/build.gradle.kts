@@ -96,6 +96,7 @@ dependencies {
     implementation(project(":tipjar"))
     implementation(project(":support"))
     implementation(project(":preferences"))
+    implementation(project(":app-update"))
 
     // Otherwise use the published artifacts, for example
     // implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")

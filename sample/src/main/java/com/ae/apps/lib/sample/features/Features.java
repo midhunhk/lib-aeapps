@@ -21,6 +21,7 @@ import com.ae.apps.lib.sample.features.contacts.ContactsSampleActivity;
 import com.ae.apps.lib.sample.features.contacts.MultiContactSampleActivity;
 import com.ae.apps.lib.sample.features.preferences.PreferencesSampleActivity;
 import com.ae.apps.lib.sample.features.support.SupportSampleActivity;
+import com.ae.apps.lib.sample.features.updates.UpdatesSampleActivity;
 import com.ae.apps.lib.sample.models.FeatureInfo;
 import com.ae.apps.lib.sample.utils.DeviceUtils;
 
@@ -49,6 +50,7 @@ public class Features {
         features.add(FeatureInfo.of(3, "Multi Contact Picker", "Select multiple contacts", MultiContactSampleActivity.class));
         features.add(FeatureInfo.of(6, "Support", "Tip jar and donation link", SupportSampleActivity.class));
         features.add(FeatureInfo.of(7, "Preferences", "Typed preferences on DataStore", PreferencesSampleActivity.class));
+        features.add(FeatureInfo.of(8, "App updates", "Google Play in-app updates", UpdatesSampleActivity.class));
 
         // Feature flag: on for debug builds only (see sample/build.gradle.kts), and only on an emulator
         if (BuildConfig.FEATURE_CONTACT_GENERATOR && DeviceUtils.isEmulator()) {
