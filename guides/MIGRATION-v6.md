@@ -1,11 +1,61 @@
 # Migrating from lib-aeapps 5.x to 6.0
 
-> **In progress.** 6.0 (Nannyberry) is still being built on the `nannyberry` branch. This guide
-> grows with each change; the full version, with API before/after for every module, is tracked in
-> [#72](https://github.com/midhunhk/lib-aeapps/issues/72). See
-> [RELEASE-PLAN-v6.md](RELEASE-PLAN-v6.md) for the whole plan.
+This guide is for apps that use **5.x (Lingonberry, Mulberry)** and are moving to **6.0
+(Nannyberry)**. If you are on a 6.0 pre-release, see [section 16](#16-from-a-60-pre-release).
 
-## 1. Artifacts
+6.0 is the first release written for Kotlin and coroutines. The data and Play modules have new
+APIs built on `suspend` functions and `Flow`, the picker and permissions use the Activity Result
+API instead of base classes, and four artifacts are renamed. Almost every app needs code changes:
+
+| Area | Impact | Section |
+|---|---|---|
+| Build requirements (minSdk 26, compileSdk 37, Kotlin) | Every app | [1](#1-build-requirements) |
+| Artifact names, the `core` split | Every app | [2](#2-artifacts) |
+| Resource `R` classes | Apps that use library resources from code | [3](#3-resource-r-classes) |
+| `models`, `utilities` in Kotlin; web pages, contact actions | Call-site changes | [4](#4-models-and-utilities-in-kotlin-61) |
+| Contact photos | Apps that show contact photos | [5](#5-contact-photos-as-links-68) |
+| `contacts`: `ContactsRepository` | Rewrite of contact reading | [6](#6-contacts-repository-62) |
+| `permissions`: `PermissionRequester` | Rewrite of permission handling | [7](#7-permissions-63) |
+| `contacts-picker`: `PickContacts`; `ToolBarBaseActivity` removed | Rewrite of the picker screen | [8](#8-contact-picker-64) |
+| `billing`: `AeBillingClient` and `PurchaseResult` | Rewrite of your billing handler | [9](#9-billing-71) |
+| `preferences`, `app-update` | New, optional | [10](#10-preferences-69), [11](#11-app-updates-70) |
+| `review` | Small changes if you subclassed `AppReviewImpl` | [12](#12-in-app-review-67) |
+| `mocks` → `testing` | Test code | [13](#13-tests-59) |
+| `tipjar`, `support` | New, optional | [14](#14-tips-and-donations-84) |
+| Removed without replacement | Only if you used them | [15](#15-removed) |
+
+Every change, with its issue, is listed in [VersionHistory.md](../VersionHistory.md). The 5.x
+line gets critical and security fixes only; see [section 17](#17-5x-maintenance).
+
+---
+
+## 1. Build requirements
+
+| | 5.x | 6.0 |
+|---|---|---|
+| Minimum Android version (`minSdk`) | 21 | **26** (Android 8.0) |
+| Library compiled against | 37 | 37 |
+| Java bytecode | Java 17 | Java 17 |
+| Built with | AGP 9.4 | AGP 9.5, Kotlin 2.4 |
+| Written in | Java, some Kotlin | Kotlin, with coroutines in the API |
+
+What this means for your app:
+
+- **`minSdk` must be 26 or higher.** Code paths for Android 5 and earlier permission handling
+  are gone.
+- **`compileSdk` 37 and AGP 9.1 or newer** when you use `utilities`, `support` or the `aeapps`
+  umbrella, because they bring in AndroidX Core 1.19. The other modules need at most `compileSdk` 36 and
+  AGP 8.9. If yours is too low, the `check…AarMetadata` task fails the build and names the
+  library that needs more.
+- **Kotlin 2.3 or newer** to read the library's Kotlin 2.4 metadata.
+- **Coroutines.** `contacts`, `billing`, `preferences` and `app-update` have `suspend` functions
+  and `Flow`s in their API and bring in `kotlinx-coroutines-core`. Call them from
+  `lifecycleScope` or `viewModelScope`. Apps written in Java can use the other modules, but these
+  four are meant for Kotlin callers; Java apps such as Trip O Meter stay on 5.x for now
+  (decision D12).
+- Use the release tag, including the leading `v`, as the version, as before.
+
+## 2. Artifacts
 
 6.0 renames four artifacts and splits `core` in two. The group stays
 `com.github.midhunhk.lib-aeapps`; only the artifact ID changes.
@@ -13,21 +63,33 @@
 | 5.x artifact | 6.0 artifact | What changed |
 |---|---|---|
 | `core` | `models` | `ContactInfo`, `PhoneNumber` (was `PhoneNumberInfo`), now immutable Kotlin data classes; `MessageInfo` is removed. No AndroidX UI or Google Play dependencies |
-| `core` | `ui` | `EmptyRecyclerView`, `RoundedImageView`, `ToolBarBaseActivity`, and the shared drawables, colours, dimensions and animators |
-| `core` (in-app review) | `review` | `AppReview`, `AppReviewImpl` |
-| `utilities` | `utilities` | Same artifact; some helpers replaced (see the changelog) |
-| `contacts-api` | `contacts` | Renamed |
-| `multi-contact` | `contacts-picker` | Renamed |
-| `runtime-permissions` | `permissions` | Renamed |
-| `billing-client` | `billing` | Renamed |
+| `core` | `ui` | `EmptyRecyclerView`, `RoundedImageView`, `applySystemBarInsets`, and the shared drawables, colours, dimensions and animators. `ToolBarBaseActivity` is removed (section 8) |
+| `core` (in-app review) | `review` | `AppReview`, `AppReviewImpl` (section 12) |
+| `utilities` | `utilities` | Same artifact; helpers rewritten as Kotlin functions (section 4) |
+| `contacts-api` | `contacts` | Renamed; `ContactsRepository` (section 6) |
+| `multi-contact` | `contacts-picker` | Renamed; `PickContacts` contract (section 8) |
+| `runtime-permissions` | `permissions` | Renamed; `PermissionRequester` (section 7) |
+| `billing-client` | `billing` | Renamed; `AeBillingClient` with `PurchaseResult` (section 9) |
 | `sms-api` | — | Removed (decision D10): no app uses it, and Google Play restricts `READ_SMS`. v5.1.0 stays on JitPack; copy what you need into your app if you read SMS |
-| `mocks` | `testing` | Replaced; add `testing` with `testImplementation` only |
+| `mocks` | `testing` | Replaced; add `testing` with `testImplementation` only (section 13) |
 | `database-helpers` | — | Removed; use Room |
-| `aeapps` | `aeapps` | Same umbrella; now brings in the 6.0 artifacts above, except `testing` |
+| `aeapps` | `aeapps` | Same umbrella; now brings in every 6.0 artifact except `testing` |
+
+New in 6.0:
+
+| Artifact | What it is | Google Play dependency |
+|---|---|---|
+| `preferences` | Typed preferences on Jetpack DataStore (section 10) | No |
+| `app-update` | Google Play in-app updates (section 11) | Yes |
+| `tipjar` | A ready-made tip jar on `billing` (section 14) | Yes |
+| `support` | A donation link card for builds outside Google Play (section 14) | No |
+
+Only `billing`, `tipjar`, `app-update` and `review` depend on Google Play libraries, so apps
+distributed elsewhere, for example on F-Droid, can use the rest without excluding anything.
 
 Modules bring in what they depend on: `contacts` adds `models`, and `contacts-picker` adds
-`models` and `ui`. If your app used `core` for the models only, depend on `models`; if it used the
-views or resources, add `ui`.
+`contacts`, `models` and `ui`. If your app used `core` for the models only, depend on `models`;
+if it used the views or resources, add `ui`.
 
 ```kotlin
 // 5.x
@@ -35,12 +97,12 @@ implementation("com.github.midhunhk.lib-aeapps:core:v5.1.0")
 implementation("com.github.midhunhk.lib-aeapps:contacts-api:v5.1.0")
 
 // 6.0
-implementation("com.github.midhunhk.lib-aeapps:models:<6.0 version>")
-implementation("com.github.midhunhk.lib-aeapps:ui:<6.0 version>")      // only if you use the views or resources
-implementation("com.github.midhunhk.lib-aeapps:contacts:<6.0 version>")
+implementation("com.github.midhunhk.lib-aeapps:models:v6.0.0")
+implementation("com.github.midhunhk.lib-aeapps:ui:v6.0.0")      // only if you use the views or resources
+implementation("com.github.midhunhk.lib-aeapps:contacts:v6.0.0")
 ```
 
-## 2. Resource `R` classes
+## 3. Resource `R` classes
 
 The namespaces follow the new artifact names, so code that refers to a library's `R` class
 directly needs a new import. Java and Kotlin packages of the classes themselves are unchanged.
@@ -56,24 +118,6 @@ directly needs a new import. Java and Kotlin packages of the classes themselves 
 For example, Random Contact's `com.ae.apps.lib.core.R.drawable.profile_icon_3` becomes
 `com.ae.apps.lib.ui.R.drawable.profile_icon_3`. Resources referenced from XML
 (`@drawable/profile_icon_3`) need no change.
-
-## 3. API changes so far
-
-Listed in [VersionHistory.md](../VersionHistory.md) under 6.0.0, with the issue for each. The ones
-that need code changes in apps:
-
-- `utilities`: `CommonUtils.launchWebPage` and `IntentUtils.getUriIntent` → `openWebPage` (#65);
-  `MobileNetworkUtils` and `ContactUtils.showContactInAddressBook` / `openWhatsAppContact` →
-  `dialNumber`, `callNumber`, `textNumber`, `showContact(Long)`, `openContactData(Long)` (#66);
-  the rest of the helpers → Kotlin functions (#61, section 4)
-- `models`: immutable data classes (#61, section 4)
-- `review`: `AppReviewImpl(threshold)` instead of subclassing (#67)
-- `mocks` → `testing` builders (#59)
-- `contacts`: `ContactsApiGateway` → `ContactsRepository` (#62, section 6)
-- `permissions`: base classes and `RuntimePermissionChecker` → `PermissionRequester` (#63, section 7)
-- `contacts-picker`: `MultiContactBaseActivity` → the `PickContacts` contract; `ui`:
-  `ToolBarBaseActivity` removed (#64, section 8)
-- `billing`: `BillingClientHandler` → `AeBillingClient` with `purchaseResults` (#71, section 9)
 
 ## 4. Models and utilities in Kotlin (#61)
 
@@ -116,6 +160,34 @@ them as extension functions, for example `context.showInfoDialog(title, message)
 | `new EmailIntentBuilder().to(…).subject(…).body(…).get()` | `Intents.emailIntent(to, subject, body)` |
 | `IntentUtils.getShareIntent(context, textRes, titleRes, subjectRes)` | `Intents.shareTextIntent(text, subject, title)`; pass strings |
 | `ValueComparator` | Unchanged; in Kotlin, `map.keys.sortedByDescending { map[it] }` |
+
+### Web pages, contact actions and email (#65, #66)
+
+The helpers that opened links and contact screens built their intents from joined strings and
+could open any link, including `intent:` and `file:` ones. Their replacements accept only what
+they are for and return a result instead of throwing or failing silently.
+
+| 5.x | 6.0 |
+|---|---|
+| `CommonUtils.launchWebPage(context, url)`, `MobileNetworkUtils.launchWebPage(…)` | `context.openWebPage(url, useCustomTabs = false)` (`WebPages.openWebPage` from Java); returns `OPENED`, `NOT_A_WEB_ADDRESS` or `NO_BROWSER` |
+| `IntentUtils.getUriIntent(uri)` | Removed; use `openWebPage` for web pages, or build the intent yourself |
+| `MobileNetworkUtils` dial, call and message helpers | `context.dialNumber(number)` (no permission needed), `callNumber(number)` (needs `CALL_PHONE`), `textNumber(number)` |
+| `ContactUtils.showContactInAddressBook(context, id)` | `context.showContact(id: Long)` |
+| `ContactUtils.openWhatsAppContact(…)` | `context.openContactData(dataId: Long)`, with the numeric id of the contact's data row (for example a WhatsApp row) |
+| Email intents with a type and one recipient | `Intents.emailIntent(to, subject, body)`: `ACTION_SENDTO` with `mailto:`, several recipients allowed |
+
+The contact actions are in `ContactActions` from Java and return a `ContactActionResult`:
+`STARTED`, `INVALID`, `NO_APP` or `NOT_PERMITTED`.
+
+```kotlin
+when (context.openWebPage(url)) {
+    OpenWebPageResult.OPENED -> Unit
+    OpenWebPageResult.NO_BROWSER -> showMessage(R.string.no_browser)
+    OpenWebPageResult.NOT_A_WEB_ADDRESS -> Log.w(TAG, "Not a web address: $url")
+}
+```
+
+`utilities` now depends on `androidx.browser`, for the optional Custom Tab.
 
 ## 5. Contact photos as links (#68)
 
@@ -429,3 +501,79 @@ Updates are offered only to apps installed from Google Play, such as builds from
 test track. Elsewhere the check ends in `UpdateState.Failed`, usually with
 `UpdateError.NOT_FROM_PLAY`; some devices and emulators report `NOT_ALLOWED` instead. In tests, use
 `FakeAppUpdater` from `testing`.
+
+## 12. In-app review (#67)
+
+`review` is its own artifact (it was part of `core`), so `core` users who call `AppReviewImpl`
+add `review`; `aeapps` users need nothing. The package `com.ae.apps.lib.review` is unchanged.
+
+| 5.x | 6.0 |
+|---|---|
+| Subclass `AppReviewImpl` and override `getReviewRequestThreshold()` | `AppReviewImpl(threshold)`; the class is final |
+| `AppReviewImpl.getInstance()` | Unchanged; uses a threshold of 5 |
+| Protected `preferences` and `conditionsMetForShowingReview()` | Removed |
+| Counters in the app's default `SharedPreferences` | Counters in the library's own file, `com.ae.apps.lib.review.xml`; counters saved by 5.x move there once |
+| A review could be asked for before the first interaction | It is not |
+
+If your app backs up its preferences with Auto Backup rules, add the new file to them, or leave it
+out to start counting again after a restore. `review` no longer depends on
+`androidx.preference`.
+
+## 13. Tests (#59)
+
+`mocks` is replaced by `testing`, which is meant for `testImplementation` only, so test data no
+longer ships in release builds. It is not part of `aeapps`.
+
+```kotlin
+testImplementation("com.github.midhunhk.lib-aeapps:testing:v6.0.0")
+```
+
+| 5.x (`mocks`) | 6.0 (`testing`) |
+|---|---|
+| `MockContactDataUtils.getMockContact(context)`, with random names from resources | `testContact(id, name, phoneNumbers, …)` and `testPhoneNumber(number, type)`, which need no `Context` and give the same result every time |
+| `MockSmsApiUtils` | Removed with `sms-api` |
+| — | `FakeContactsRepository`, `FakeBillingClient` with `testProduct`, `FakePreferenceStore`, `FakeAppUpdater` |
+
+## 14. Tips and donations (#84)
+
+New in 6.0, for apps that ask for support instead of showing ads:
+
+- **`tipjar`**, for Play builds: `TipJar` reads consumable tip products through `AeBillingClient`
+  and holds the tips with their prices and a thank-you, pending or failure message; `TipJarView`
+  shows it with one button per tip. Create the `TipJar` in a `ViewModel` and call
+  `tipJarView.bind(tipJar, lifecycleOwner)`.
+- **`support`**, for builds outside Google Play: `DonationLinkView`, a card whose button opens
+  your donation page, set with `app:donationUrl` (only `https` addresses). It has no Google Play
+  dependency.
+
+Use one or the other, depending on where the build is distributed.
+
+## 15. Removed
+
+| Removed | Replacement |
+|---|---|
+| `sms-api` (`SmsApiGateway`, `MessageInfo`, `MockSmsApiUtils`) | None (decision D10); 5.1.0 stays on JitPack |
+| `database-helpers` (`DataBaseHelper`, `CopiedDataBaseHelper`) | Room |
+| `SimpleGraphView`, `ColorThemes` (`core`) | None; no app used them |
+| The LG hardware menu-key workaround in `ToolBarBaseActivity` | None; `ToolBarBaseActivity` itself is removed (section 8) |
+| `CommonUtils.checkIfPackageIsInstalled`, `isPackageInstalled2` | `context.isPackageInstalled(name)` (section 4) |
+| `MultiContactBaseActivity`, `MultiContactPickerConstants`, `ContactPickerFragment` | `PickContacts`, or `ActivityResultContracts.PickContact` (section 8) |
+| `AbstractPermissionsAwareActivity`, `PermissionCheckingActivity`, `PermissionCheckingFragment`, `RuntimePermissionChecker` and their interfaces | `PermissionRequester` (section 7) |
+| `ContactsApiGateway` and its options, factory, constants and utilities | `ContactsRepository` (section 6) |
+| `BillingClientHandler` | `AeBillingClient.purchaseResults` (section 9) |
+| `PictureCache`, `DefaultPictureCache` | `ContactInfo.photoUri` (section 5) |
+
+## 16. From a 6.0 pre-release
+
+- **From 6.0.0-alpha.01:** the contacts repository, labels and lookup keys (sections 6), the
+  permission requester (7), the picker contract and the removal of `ToolBarBaseActivity` (8), the
+  billing client (9), and the new `tipjar`, `support`, `preferences` and `app-update` modules came
+  later. Sections 1 to 5 and 12 to 13 already apply to you.
+- **From 6.0.0-beta.01:** only `preferences` (section 10) and `app-update` (section 11) are new,
+  and neither changes an existing API.
+
+## 17. 5.x maintenance
+
+5.x is maintained with **critical and security fixes only** (decision D14), released as `5.1.x`
+patch versions from the `mulberry` branch, for as long as Trip O Meter depends on it. It gets no
+new features. Report a problem in 5.x as an issue that names the version.

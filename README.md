@@ -28,6 +28,7 @@ To see the history of changes, see [Changelog](https://github.com/midhunhk/lib-a
 ## Using the library
 * For version 4, the library has been split into multiple modules, each of which could be included separately in an android app.
 * For Version 5, we migrated to maven-publish plugin and upgraded to AGP
+* For Version 6, the library is written in Kotlin with coroutine APIs, and several modules are renamed; see the 6.0 migration guide below
 * Instructions for using this library are mentioned at [Distribution](https://github.com/midhunhk/lib-aeapps/wiki/Distribution)
 
 ## Migration Guide
@@ -36,6 +37,7 @@ To see the history of changes, see [Changelog](https://github.com/midhunhk/lib-a
 |-----------	|------------	|-------	|
 | Before v4 	| v4.1       	| [Migration Guide](guides/MIGRATION-v4.md)    	|
 | v4.1      	| v5.0       	| [Migration Guide](guides/MIGRATION-v5.md)    	|
+| v5.x      	| v6.0       	| [Migration Guide](guides/MIGRATION-v6.md)    	|
 
 ## License
 Licensed under the Apache License, Version 2.0 (the "License");
