@@ -18,5 +18,6 @@ dependencies {
     api(project(":billing"))
     api(project(":support"))
     api(project(":tipjar"))
+    api(project(":preferences"))
     api(project(":review"))
 }

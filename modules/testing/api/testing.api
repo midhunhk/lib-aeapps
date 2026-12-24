@@ -49,6 +49,19 @@ public final class com/ae/apps/lib/testing/FakeContactsRepository : com/ae/apps/
 	public final fun setRawContactIds (Ljava/util/Map;)V
 }
 
+public final class com/ae/apps/lib/testing/FakePreferenceStore : com/ae/apps/lib/preferences/PreferenceStore {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun edit (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Lcom/ae/apps/lib/preferences/PreferenceKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getValues ()Ljava/util/Map;
+	public fun observe (Lcom/ae/apps/lib/preferences/PreferenceKey;)Lkotlinx/coroutines/flow/Flow;
+	public fun remove (Lcom/ae/apps/lib/preferences/PreferenceKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun set (Lcom/ae/apps/lib/preferences/PreferenceKey;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class com/ae/apps/lib/testing/TestModels {
 	public static final fun testContact ()Lcom/ae/apps/lib/common/models/ContactInfo;
 	public static final fun testContact (Ljava/lang/String;)Lcom/ae/apps/lib/common/models/ContactInfo;

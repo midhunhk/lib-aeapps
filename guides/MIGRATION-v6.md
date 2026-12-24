@@ -346,3 +346,47 @@ place. `billing` no longer brings in AppCompat, and Play Billing is no longer pa
 In tests, use `FakeBillingClient` from `testing`, with `testProduct(...)` for products: set
 `purchaseOutcome` to choose how purchases end, `error` to make calls fail, and
 `pendingCompletions` for purchases that settle on `completePendingPurchases()`.
+
+## 10. Preferences (#69)
+
+The new `preferences` module replaces the preferences wrappers apps write themselves around
+`SharedPreferences` or `PreferenceManager`. Values are declared once as typed `PreferenceKey`s and
+kept with Jetpack DataStore in a file of the app's own: reads are `Flow`s that follow every change,
+and writes are `suspend` functions, so nothing touches the disk on the main thread.
+
+| Before | 6.0 |
+|---|---|
+| `PreferenceManager.getDefaultSharedPreferences(context)` in a singleton | `PreferenceStore(context, "settings")`, one instance per name; keep it in the `Application` or DI graph |
+| String constants for keys, with the type and default repeated at each read | `PreferenceKey.stringKey("name", default)`, `booleanKey`, `intKey`, `longKey`, `floatKey`, `stringSetKey` |
+| `getString(key, default)` | `store.get(key)` once, or `store.observe(key)` to follow changes |
+| `edit { putString(key, value) }` | `store.set(key, value)`; several changes at once with `store.edit { this[a] = 1; this[b] = "x" }` |
+| `OnSharedPreferenceChangeListener` | `store.observe(key)` |
+
+Existing values move into the store the first time it is read. List the keys to move, so values
+that a settings screen or another library keeps in the same file stay where they are:
+
+```kotlin
+object AppKeys {
+    val selectedGroup = PreferenceKey.stringKey("pref_key_selected_contact_group", DEFAULT_CONTACT_GROUP)
+    val redesignMessageShown = PreferenceKey.booleanKey("pref_key_version_4_redesign_msg_shown")
+}
+
+val store = PreferenceStore(
+    context,
+    "settings",
+    importFrom = listOf(
+        LegacyPreferences.defaultPreferences(AppKeys.selectedGroup, AppKeys.redesignMessageShown),
+    ),
+)
+
+// Was: appPreferences.selectedContactGroup()
+val groupId = store.get(AppKeys.selectedGroup)
+// Was: appPreferences.setSelectedContactGroup(groupId)
+store.set(AppKeys.selectedGroup, groupId)
+```
+
+The values keep their names and types. Moved values are removed from `SharedPreferences`, and the
+file is deleted once it is empty, so the import runs once. For another file, use
+`LegacyPreferences.file("name", keys...)`; with no keys it moves the whole file.
+
+In tests, use `FakePreferenceStore` from `testing`, started with values by key name.

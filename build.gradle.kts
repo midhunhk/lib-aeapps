@@ -31,6 +31,7 @@ dependencies {
         ":billing",
         ":support",
         ":tipjar",
+        ":preferences",
         ":review",
         ":testing",
     ).forEach { module ->

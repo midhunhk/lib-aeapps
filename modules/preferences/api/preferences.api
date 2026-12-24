@@ -1,0 +1,81 @@
+public final class com/ae/apps/lib/preferences/LegacyPreferences {
+	public static final field Companion Lcom/ae/apps/lib/preferences/LegacyPreferences$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Set;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun defaultPreferences ([Lcom/ae/apps/lib/preferences/PreferenceKey;)Lcom/ae/apps/lib/preferences/LegacyPreferences;
+	public fun equals (Ljava/lang/Object;)Z
+	public static final fun file (Ljava/lang/String;[Lcom/ae/apps/lib/preferences/PreferenceKey;)Lcom/ae/apps/lib/preferences/LegacyPreferences;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getKeyNames ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/preferences/LegacyPreferences$Companion {
+	public final fun defaultPreferences ([Lcom/ae/apps/lib/preferences/PreferenceKey;)Lcom/ae/apps/lib/preferences/LegacyPreferences;
+	public final fun file (Ljava/lang/String;[Lcom/ae/apps/lib/preferences/PreferenceKey;)Lcom/ae/apps/lib/preferences/LegacyPreferences;
+}
+
+public abstract interface class com/ae/apps/lib/preferences/PreferenceEditor {
+	public abstract fun get (Lcom/ae/apps/lib/preferences/PreferenceKey;)Ljava/lang/Object;
+	public abstract fun remove (Lcom/ae/apps/lib/preferences/PreferenceKey;)V
+	public abstract fun set (Lcom/ae/apps/lib/preferences/PreferenceKey;Ljava/lang/Object;)V
+}
+
+public final class com/ae/apps/lib/preferences/PreferenceKey {
+	public static final field Companion Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Object;Lcom/ae/apps/lib/preferences/PreferenceType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun booleanKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun booleanKey (Ljava/lang/String;Z)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public static final fun floatKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun floatKey (Ljava/lang/String;F)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun getDefaultValue ()Ljava/lang/Object;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static final fun intKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun intKey (Ljava/lang/String;I)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun longKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun longKey (Ljava/lang/String;J)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun stringKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun stringKey (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun stringSetKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static final fun stringSetKey (Ljava/lang/String;Ljava/util/Set;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/preferences/PreferenceKey$Companion {
+	public final fun booleanKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun booleanKey (Ljava/lang/String;Z)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun booleanKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;ZILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun floatKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun floatKey (Ljava/lang/String;F)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun floatKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;FILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun intKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun intKey (Ljava/lang/String;I)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun intKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;IILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun longKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun longKey (Ljava/lang/String;J)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun longKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;JILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun stringKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun stringKey (Ljava/lang/String;Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun stringKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun stringSetKey (Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public final fun stringSetKey (Ljava/lang/String;Ljava/util/Set;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+	public static synthetic fun stringSetKey$default (Lcom/ae/apps/lib/preferences/PreferenceKey$Companion;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceKey;
+}
+
+public abstract interface class com/ae/apps/lib/preferences/PreferenceStore {
+	public abstract fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun edit (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get (Lcom/ae/apps/lib/preferences/PreferenceKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun observe (Lcom/ae/apps/lib/preferences/PreferenceKey;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun remove (Lcom/ae/apps/lib/preferences/PreferenceKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun set (Lcom/ae/apps/lib/preferences/PreferenceKey;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/ae/apps/lib/preferences/PreferenceStoreKt {
+	public static final fun PreferenceStore (Landroid/content/Context;Ljava/lang/String;)Lcom/ae/apps/lib/preferences/PreferenceStore;
+	public static final fun PreferenceStore (Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)Lcom/ae/apps/lib/preferences/PreferenceStore;
+	public static synthetic fun PreferenceStore$default (Landroid/content/Context;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/preferences/PreferenceStore;
+}
+
