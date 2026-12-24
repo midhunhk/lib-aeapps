@@ -55,6 +55,10 @@
             android:label="@string/title_activity_preferences_sample"
             android:theme="@style/AppTheme"/>
         <activity
+            android:name=".features.updates.UpdatesSampleActivity"
+            android:label="@string/title_activity_updates_sample"
+            android:theme="@style/AppTheme"/>
+        <activity
             android:name=".features.contacts.MultiContactSampleActivity"
             android:label="@string/title_activity_multi_contact_picker_sample"
             android:theme="@style/AppTheme"/>

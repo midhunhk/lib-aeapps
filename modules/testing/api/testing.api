@@ -1,3 +1,22 @@
+public final class com/ae/apps/lib/testing/FakeAppUpdater : com/ae/apps/lib/appupdate/AppUpdater {
+	public fun <init> ()V
+	public final fun available ()Lcom/ae/apps/lib/appupdate/UpdateState$Available;
+	public final fun available (I)Lcom/ae/apps/lib/appupdate/UpdateState$Available;
+	public final fun available (ILcom/ae/apps/lib/appupdate/UpdateType;)Lcom/ae/apps/lib/appupdate/UpdateState$Available;
+	public final fun available (ILcom/ae/apps/lib/appupdate/UpdateType;I)Lcom/ae/apps/lib/appupdate/UpdateState$Available;
+	public static synthetic fun available$default (Lcom/ae/apps/lib/testing/FakeAppUpdater;ILcom/ae/apps/lib/appupdate/UpdateType;IILjava/lang/Object;)Lcom/ae/apps/lib/appupdate/UpdateState$Available;
+	public fun checkAndStartUpdate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun checkForUpdate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun completeUpdate ()V
+	public final fun deliver (Lcom/ae/apps/lib/appupdate/UpdateState;)V
+	public final fun getCheckResult ()Lcom/ae/apps/lib/appupdate/UpdateState;
+	public final fun getCompleted ()Z
+	public final fun getStartedTypes ()Ljava/util/List;
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun setCheckResult (Lcom/ae/apps/lib/appupdate/UpdateState;)V
+	public fun startUpdate (Lcom/ae/apps/lib/appupdate/UpdateType;)Z
+}
+
 public final class com/ae/apps/lib/testing/FakeBillingClient : com/ae/apps/lib/billingclient/AeBillingClient {
 	public fun <init> ()V
 	public fun <init> (Ljava/util/List;)V

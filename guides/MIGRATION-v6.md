@@ -390,3 +390,42 @@ file is deleted once it is empty, so the import runs once. For another file, use
 `LegacyPreferences.file("name", keys...)`; with no keys it moves the whole file.
 
 In tests, use `FakePreferenceStore` from `testing`, started with values by key name.
+
+## 11. App updates (#70)
+
+The new `app-update` module wraps Google Play in-app updates. 5.x had no update support (its
+build declared Play's library without using it), so there is nothing to replace; apps that call
+`AppUpdateManager` themselves can move to it.
+
+```kotlin
+class MainActivity : AppCompatActivity() {
+    // Before onCreate: it registers for an activity result
+    private val updater = appUpdater(UpdatePolicy(immediatePriority = 4, remindAfterDays = 3))
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                updater.state.collect { state ->
+                    if (state is UpdateState.Downloaded) showRestartSnackbar { updater.completeUpdate() }
+                }
+            }
+        }
+        if (savedInstanceState == null) lifecycleScope.launch { updater.checkAndStartUpdate() }
+    }
+}
+```
+
+| Play API | `app-update` |
+|---|---|
+| `appUpdateInfo` and `updateAvailability()` | `checkForUpdate()`, which returns `UpdateState.Available` with the version, staleness, priority and allowed types |
+| `startUpdateFlowForResult(...)` with a launcher | `startUpdate(UpdateType.FLEXIBLE)` or `IMMEDIATE`; the launcher is registered for you |
+| Choosing the type by priority or staleness | `UpdatePolicy`, whose choice is `Available.recommended`; `checkAndStartUpdate()` starts it |
+| `InstallStateUpdatedListener` | `state`: `Downloading` with progress, then `Downloaded`; registered while the activity is started |
+| Checking `DOWNLOADED` and `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS` in `onResume` | Done for you once the app has checked |
+| Remembering that the user declined | A declined flexible update waits `remindAfterDays` (by default 3) for the same version |
+
+Updates are offered only to apps installed from Google Play, such as builds from an internal
+test track. Elsewhere the check ends in `UpdateState.Failed`, usually with
+`UpdateError.NOT_FROM_PLAY`; some devices and emulators report `NOT_ALLOWED` instead. In tests, use
+`FakeAppUpdater` from `testing`.

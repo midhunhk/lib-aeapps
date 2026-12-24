@@ -32,6 +32,7 @@ dependencies {
         ":support",
         ":tipjar",
         ":preferences",
+        ":app-update",
         ":review",
         ":testing",
     ).forEach { module ->

@@ -19,5 +19,6 @@ dependencies {
     api(project(":support"))
     api(project(":tipjar"))
     api(project(":preferences"))
+    api(project(":app-update"))
     api(project(":review"))
 }
