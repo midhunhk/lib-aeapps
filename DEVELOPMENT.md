@@ -565,7 +565,7 @@ Steps 1–6 happen on the codename branch.
    ./gradlew publishReleasePublicationToMavenLocal
    ```
 
-   Check `~/.m2/repository/com/github/midhunhk/lib-aeapps/` for ten artifact directories, each
+   Check `~/.m2/repository/com/github/midhunhk/lib-aeapps/` for twelve artifact directories, each
    containing the new version with an `.aar`, a `.pom` and a `.module` file. Open one POM and
    confirm the dependencies look right. This is the closest local equivalent to what JitPack
    will build.
@@ -592,7 +592,7 @@ Steps 1–6 happen on the codename branch.
    ```
 
 8. **Trigger and check the JitPack build.** Open the repository's page on jitpack.io, find the
-   new tag, press "Get it", and read the build log to the end. Confirm all ten artifacts are
+   new tag, press "Get it", and read the build log to the end. Confirm all twelve artifacts are
    listed. A red log here means nobody can resolve the release.
    Also check that the "Docs site" workflow run for the tag succeeded; it publishes the API
    reference and release notes for the new version.

@@ -1,7 +1,8 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
-#### Version 6.0.0 [Unreleased]
+#### Version 6.0.0-beta.01 [Dec 2026]
+- lib: first 6.0 beta. The modern APIs (Phase 2) are in: `ContactsRepository` with labels and lookup keys, `PermissionRequester`, the `PickContacts` contract, the `PurchaseResult` billing client, and the new `tipjar` and `support` modules. The preferences and app-update modules (#69, #70) follow before the release candidate; see issue #78
 - tipjar: new module with a ready-made tip jar for Play builds. `TipJar` (create it in a `ViewModel`) reads consumable tip products from Google Play through `AeBillingClient` and holds a `StateFlow<TipJarState>`: the tips with their Play prices, whether they could be loaded, and a thank-you, pending or failure message. `TipJarView` shows it with one button per tip and completes pending tips when the screen starts. Product ids come from the app. A one-time Supporter purchase waits for non-consumables in 6.1 (#81) (#84)
 - support: new module with `DonationLinkView`, a card that opens a donation page (only `https` addresses) for builds distributed outside Google Play. It has no Google Play dependency (#84)
 - sample: a Support screen showing both (#84)
