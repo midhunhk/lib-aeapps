@@ -40,6 +40,14 @@
     <string name="title_activity_support_sample">Support</string>
     <string name="support_sample_play_heading">In a Google Play build: tip jar</string>
     <string name="support_sample_outside_play_heading">Outside Google Play: donation link</string>
+    <string name="title_activity_preferences_sample">Preferences</string>
+    <plurals name="preferences_sample_times_opened">
+        <item quantity="one">Opened %d time</item>
+        <item quantity="other">Opened %d times</item>
+    </plurals>
+    <string name="preferences_sample_compact_list">Compact list</string>
+    <string name="preferences_sample_explanation">Both values are saved with DataStore and survive restarts.</string>
+    <string name="preferences_sample_reset">Reset</string>
     <string name="str_multi_contact_title">Multi Contact Picker</string>
     <string name="str_multi_contact_pick">Pick Multi Contacts</string>
     <string name="str_multi_contact_selection_info">Selected Contact Ids:</string>

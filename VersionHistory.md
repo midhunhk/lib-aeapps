@@ -1,6 +1,11 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
+#### Version 6.0.0 [Unreleased]
+- preferences: new module with typed preferences on Jetpack DataStore. Declare values once as `PreferenceKey`s (`booleanKey`, `intKey`, `longKey`, `floatKey`, `stringKey`, `stringSetKey`, each with a default) and keep them in a `PreferenceStore(context, name)`: `observe` is a `Flow` that follows every change, `get`, `set`, `remove`, `edit` (several changes at once) and `clear` are `suspend` functions. `LegacyPreferences` moves existing values from `SharedPreferences` into the store the first time it is read, keeping their names and types, and removes them from the old file. DataStore is not part of the API; see `guides/MIGRATION-v6.md` section 10 (#69)
+- testing: `FakePreferenceStore`, an in-memory `PreferenceStore` for tests (#69)
+- sample: a Preferences screen (#69)
+
 #### Version 6.0.0-beta.01 [Dec 2026]
 - lib: first 6.0 beta. The modern APIs (Phase 2) are in: `ContactsRepository` with labels and lookup keys, `PermissionRequester`, the `PickContacts` contract, the `PurchaseResult` billing client, and the new `tipjar` and `support` modules. The preferences and app-update modules (#69, #70) follow before the release candidate; see issue #78
 - tipjar: new module with a ready-made tip jar for Play builds. `TipJar` (create it in a `ViewModel`) reads consumable tip products from Google Play through `AeBillingClient` and holds a `StateFlow<TipJarState>`: the tips with their Play prices, whether they could be loaded, and a thank-you, pending or failure message. `TipJarView` shows it with one button per tip and completes pending tips when the screen starts. Product ids come from the app. A one-time Supporter purchase waits for non-consumables in 6.1 (#81) (#84)

@@ -13,6 +13,7 @@ dependencies {
     api(project(":models"))
     api(project(":contacts"))
     api(project(":billing"))
+    api(project(":preferences"))
 
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockito.kotlin)
