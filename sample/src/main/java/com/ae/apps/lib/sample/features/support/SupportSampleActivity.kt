@@ -18,16 +18,15 @@ package com.ae.apps.lib.sample.features.support
 
 import android.app.Application
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ae.apps.lib.billingclient.AeBillingClient
 import com.ae.apps.lib.sample.R
+import com.ae.apps.lib.sample.common.setUpDemoScreen
 import com.ae.apps.lib.tipjar.TipJar
 import com.ae.apps.lib.tipjar.TipJarView
-import com.ae.apps.lib.ui.applySystemBarInsets
 
 /**
  * Shows the tip jar (`tipjar`, for Play builds) and the donation link card (`support`, for builds
@@ -39,10 +38,8 @@ import com.ae.apps.lib.ui.applySystemBarInsets
 class SupportSampleActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_support_sample)
-        findViewById<android.view.View>(R.id.supportSampleRoot).applySystemBarInsets(top = true, bottom = true)
+        setUpDemoScreen(R.layout.activity_support_sample)
 
         val viewModel = ViewModelProvider(this)[SupportViewModel::class.java]
         findViewById<TipJarView>(R.id.tipJar).bind(viewModel.tipJar, this)

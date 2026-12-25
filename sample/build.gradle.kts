@@ -31,10 +31,9 @@ android {
         applicationId = "com.ae.apps.lib.sample"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 14
-        versionName = "1.5.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 15
+        versionName = "2.0.0"
+        resValue("string", "app_version", "Version $versionName")
 
         // Feature flag for the developer-only "Generate Contacts" screen. It is off by default and
         // only switched on for debug builds below, so builds published to the Play Store never show
@@ -51,6 +50,15 @@ android {
 
     buildFeatures {
         buildConfig = true
+        resValues = true
+    }
+
+    // The smoke test starts every demo screen under Robolectric, with the app's resources
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { it.useJUnitPlatform() }
+        }
     }
 
     // Same lint rules as the library modules (build-logic/.../LintConvention.kt)
@@ -79,27 +87,34 @@ android {
     }
 }
 dependencies {
-
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Use these to test library features while in development
+    // The library modules, built from this repository. An app uses the published artifacts instead,
+    // for example implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
     implementation(project(":models"))
     implementation(project(":ui"))
-    implementation(project(":contacts"))
-    implementation(project(":permissions"))
     implementation(project(":utilities"))
+    implementation(project(":contacts"))
     implementation(project(":contacts-picker"))
+    implementation(project(":permissions"))
+    implementation(project(":preferences"))
+    implementation(project(":billing"))
     implementation(project(":tipjar"))
     implementation(project(":support"))
-    implementation(project(":preferences"))
     implementation(project(":app-update"))
+    implementation(project(":review"))
 
-    // Otherwise use the published artifacts, for example
-    // implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.junit.bom))
+    testRuntimeOnly(libs.junit.vintage.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 kotlin {

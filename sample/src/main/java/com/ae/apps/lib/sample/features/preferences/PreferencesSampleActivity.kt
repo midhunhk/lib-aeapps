@@ -19,7 +19,6 @@ package com.ae.apps.lib.sample.features.preferences
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.lifecycle.Lifecycle
@@ -28,7 +27,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.ae.apps.lib.preferences.PreferenceKey
 import com.ae.apps.lib.preferences.PreferenceStore
 import com.ae.apps.lib.sample.R
-import com.ae.apps.lib.ui.applySystemBarInsets
+import com.ae.apps.lib.sample.common.setUpDemoScreen
 import kotlinx.coroutines.launch
 
 /** The sample's preference keys, declared once. */
@@ -44,10 +43,8 @@ object SampleKeys {
  */
 class PreferencesSampleActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_preferences_sample)
-        findViewById<View>(R.id.preferencesSampleRoot).applySystemBarInsets(top = true, bottom = true)
+        setUpDemoScreen(R.layout.activity_preferences_sample)
 
         // One store per name and process; an app would keep it in its Application or DI graph
         val store = PreferenceStore(this, "sample_settings")

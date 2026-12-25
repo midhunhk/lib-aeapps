@@ -1,66 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  ~ Copyright (c) 2026 Midhun Harikumar
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/updatesSampleRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clipToPadding="false"
+    android:orientation="vertical"
     tools:context=".features.updates.UpdatesSampleActivity">
 
-    <LinearLayout
+    <include layout="@layout/app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/unit_l">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <TextView
-            android:id="@+id/updateStatus"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            tools:text="@string/updates_sample_not_checked" />
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-        <ProgressBar
-            android:id="@+id/updateProgress"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_m"
-            android:max="100"
-            android:visibility="gone" />
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
 
-        <Button
-            android:id="@+id/checkForUpdate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_l"
-            android:text="@string/updates_sample_check" />
+                <LinearLayout style="@style/DemoCardBody">
 
-        <Button
-            android:id="@+id/startFlexible"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="@string/updates_sample_flexible" />
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/updates_status_title" />
 
-        <Button
-            android:id="@+id/startImmediate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="@string/updates_sample_immediate" />
+                    <TextView
+                        android:id="@+id/updateStatus"
+                        style="@style/DemoCardValue"
+                        tools:text="Not checked yet" />
 
-        <Button
-            android:id="@+id/installUpdate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/updates_sample_install"
-            android:visibility="gone" />
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/updateProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:max="100"
+                        android:visibility="gone" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_l"
-            android:text="@string/updates_sample_explanation" />
-    </LinearLayout>
-</ScrollView>
+                    <!-- The install button is the main action once an update is downloaded -->
+                    <LinearLayout
+                        style="@style/DemoCardButtons"
+                        tools:ignore="ButtonStyle">
+
+                        <Button
+                            android:id="@+id/installUpdate"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/updates_install" />
+                        <Button
+                            android:id="@+id/checkForUpdate"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/updates_check" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/updates_start_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/updates_explanation" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/startImmediate"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/updates_immediate" />
+                        <Button
+                            android:id="@+id/startFlexible"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/updates_flexible" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/updates_play_only" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

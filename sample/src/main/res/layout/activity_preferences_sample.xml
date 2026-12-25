@@ -1,43 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  ~ Copyright (c) 2026 Midhun Harikumar
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/preferencesSampleRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clipToPadding="false"
+    android:orientation="vertical"
     tools:context=".features.preferences.PreferencesSampleActivity">
 
-    <LinearLayout
+    <include layout="@layout/app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/unit_l">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <TextView
-            android:id="@+id/timesOpened"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            tools:text="Opened 3 times" />
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/compactList"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_l"
-            android:text="@string/preferences_sample_compact_list" />
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_m"
-            android:text="@string/preferences_sample_explanation" />
+                <LinearLayout style="@style/DemoCardBody">
 
-        <Button
-            android:id="@+id/resetPreferences"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/unit_l"
-            android:text="@string/preferences_sample_reset" />
-    </LinearLayout>
-</ScrollView>
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/preferences_counter_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/preferences_counter_text" />
+
+                    <TextView
+                        android:id="@+id/timesOpened"
+                        style="@style/DemoCardValue"
+                        tools:text="Opened 3 times" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/preferences_switch_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/preferences_explanation" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/compactList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/preferences_compact_list" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/resetPreferences"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/preferences_reset" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
