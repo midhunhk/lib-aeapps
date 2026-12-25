@@ -21,7 +21,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -32,7 +31,7 @@ import com.ae.apps.lib.appupdate.UpdateState
 import com.ae.apps.lib.appupdate.UpdateType
 import com.ae.apps.lib.appupdate.appUpdater
 import com.ae.apps.lib.sample.R
-import com.ae.apps.lib.ui.applySystemBarInsets
+import com.ae.apps.lib.sample.common.setUpDemoScreen
 import kotlinx.coroutines.launch
 
 /**
@@ -48,10 +47,8 @@ class UpdatesSampleActivity : AppCompatActivity() {
     private val updater = appUpdater(UpdatePolicy(immediatePriority = 4, remindAfterDays = 3))
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_updates_sample)
-        findViewById<View>(R.id.updatesSampleRoot).applySystemBarInsets(top = true, bottom = true)
+        setUpDemoScreen(R.layout.activity_updates_sample)
 
         val status = findViewById<TextView>(R.id.updateStatus)
         val progress = findViewById<ProgressBar>(R.id.updateProgress)
@@ -86,26 +83,26 @@ class UpdatesSampleActivity : AppCompatActivity() {
 
     private fun describe(state: UpdateState): String =
         when (state) {
-            UpdateState.NotChecked -> getString(R.string.updates_sample_not_checked)
-            UpdateState.Checking -> getString(R.string.updates_sample_checking)
-            UpdateState.UpToDate -> getString(R.string.updates_sample_up_to_date)
+            UpdateState.NotChecked -> getString(R.string.updates_not_checked)
+            UpdateState.Checking -> getString(R.string.updates_checking)
+            UpdateState.UpToDate -> getString(R.string.updates_up_to_date)
             is UpdateState.Available ->
                 getString(
-                    R.string.updates_sample_available,
+                    R.string.updates_available,
                     state.versionCode,
-                    state.recommended?.name?.lowercase() ?: getString(R.string.updates_sample_none),
+                    state.recommended?.name?.lowercase() ?: getString(R.string.updates_none),
                 )
-            is UpdateState.Downloading -> getString(R.string.updates_sample_downloading)
-            UpdateState.Downloaded -> getString(R.string.updates_sample_downloaded)
-            UpdateState.Installing -> getString(R.string.updates_sample_installing)
+            is UpdateState.Downloading -> getString(R.string.updates_downloading)
+            UpdateState.Downloaded -> getString(R.string.updates_downloaded)
+            UpdateState.Installing -> getString(R.string.updates_installing)
             is UpdateState.Failed ->
                 getString(
                     when (state.error) {
-                        UpdateError.NOT_FROM_PLAY -> R.string.updates_sample_not_from_play
-                        UpdateError.PLAY_UNAVAILABLE -> R.string.updates_sample_play_unavailable
+                        UpdateError.NOT_FROM_PLAY -> R.string.updates_not_from_play
+                        UpdateError.PLAY_UNAVAILABLE -> R.string.updates_play_unavailable
                         // Play also says this for apps it did not install, as on emulators
-                        UpdateError.NOT_ALLOWED -> R.string.updates_sample_not_allowed
-                        UpdateError.ERROR -> R.string.updates_sample_failed
+                        UpdateError.NOT_ALLOWED -> R.string.updates_not_allowed
+                        UpdateError.ERROR -> R.string.updates_failed
                     },
                 )
         }

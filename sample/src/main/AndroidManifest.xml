@@ -21,11 +21,18 @@
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
-    <uses-permission
-        android:name="android.permission.READ_CONTACTS"
-        android:required="true"/>
+
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Asked for on the Permissions screen; the sample sends no notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- isPackageInstalled on the Utilities screen checks for the Play Store -->
+    <queries>
+        <package android:name="com.android.vending" />
+    </queries>
 
     <application
+        android:name=".SampleApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -35,33 +42,42 @@
         android:fullBackupContent="false"
         tools:ignore="GoogleAppIndexingWarning">
 
-        <activity android:name=".MainActivity"
-            android:exported="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.Starting">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
             android:name=".features.contacts.ContactsSampleActivity"
-            android:label="@string/title_activity_contacts_sample"
-            android:theme="@style/AppTheme"/>
+            android:label="@string/title_contacts" />
         <activity
-            android:name=".features.support.SupportSampleActivity"
-            android:label="@string/title_activity_support_sample"
-            android:theme="@style/AppTheme"/>
+            android:name=".features.contacts.LabelsSampleActivity"
+            android:label="@string/title_labels" />
+        <activity
+            android:name=".features.contacts.ContactPickerSampleActivity"
+            android:label="@string/title_contact_picker" />
+        <activity
+            android:name=".features.permissions.PermissionsSampleActivity"
+            android:label="@string/title_permissions" />
         <activity
             android:name=".features.preferences.PreferencesSampleActivity"
-            android:label="@string/title_activity_preferences_sample"
-            android:theme="@style/AppTheme"/>
+            android:label="@string/title_preferences" />
+        <activity
+            android:name=".features.utilities.UtilitiesSampleActivity"
+            android:label="@string/title_utilities" />
+        <activity
+            android:name=".features.support.SupportSampleActivity"
+            android:label="@string/title_support" />
         <activity
             android:name=".features.updates.UpdatesSampleActivity"
-            android:label="@string/title_activity_updates_sample"
-            android:theme="@style/AppTheme"/>
+            android:label="@string/title_updates" />
         <activity
-            android:name=".features.contacts.MultiContactSampleActivity"
-            android:label="@string/title_activity_multi_contact_picker_sample"
-            android:theme="@style/AppTheme"/>
+            android:name=".features.review.ReviewSampleActivity"
+            android:label="@string/title_review" />
     </application>
 
 </manifest>

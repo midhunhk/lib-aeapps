@@ -1,104 +1,67 @@
+/*
+ * Copyright (c) 2026 Midhun Harikumar
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
 package com.ae.apps.lib.sample.features.contacts
 
-import android.Manifest
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.ae.apps.lib.api.contacts.ContactsRepository
 import com.ae.apps.lib.common.models.ContactInfo
-import com.ae.apps.lib.permissions.PermissionResult
-import com.ae.apps.lib.permissions.openAppSettings
-import com.ae.apps.lib.permissions.permissionRequester
+import com.ae.apps.lib.common.utils.ContactActionResult
+import com.ae.apps.lib.common.utils.showContact
 import com.ae.apps.lib.sample.R
+import com.ae.apps.lib.sample.common.ContactsAccess
+import com.ae.apps.lib.sample.common.setUpDemoScreen
+import com.ae.apps.lib.sample.common.showMessage
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Shows a random contact and the number of contacts, using [ContactsRepository]. The count
- * follows the address book: add or delete a contact in the Contacts app and come back.
+ * `ContactsRepository` from the `contacts` module: a random contact with its photo and number, a
+ * count that follows the address book, and finding a contact again by its lookup key.
+ *
+ * The photo is shown in `RoundedImageView` from the `ui` module.
  */
 class ContactsSampleActivity : AppCompatActivity() {
 
-    private lateinit var requestLayout: View
-    private lateinit var contactsLayout: View
-    private lateinit var requestButton: Button
-
-    private val contactsRepository by lazy { ContactsRepository(this) }
+    // One repository can be shared; an app would keep it in its Application or DI graph
+    private val contacts by lazy { ContactsRepository(this) }
+    private val access = ContactsAccess(this, ::onGranted)
     private var observeJob: Job? = null
 
-    /** Set when the user denied the permission for good; the button then opens the app's settings. */
-    private var openSettingsInstead = false
-
-    // Created before onCreate, as Activity Result launchers must be
-    private val contactsPermission = permissionRequester(Manifest.permission.READ_CONTACTS) { result ->
-        when (result) {
-            PermissionResult.Granted -> onPermissionGranted()
-            is PermissionResult.Denied -> showPermissionRequired(openSettings = !result.canAskAgain)
-        }
-    }
+    /** The contact on screen, kept to find it again by lookup key. */
+    private var shown: ContactInfo? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_contacts_sample)
+        setUpDemoScreen(R.layout.activity_contacts_sample)
+        access.bind(findViewById(R.id.contacts_demo))
 
-        requestLayout = findViewById(R.id.layout_need_permissions)
-        contactsLayout = findViewById(R.id.text_permissions_granted)
-        requestButton = findViewById(R.id.btn_request_permissions)
-
-        requestButton.setOnClickListener {
-            if (openSettingsInstead) {
-                openAppSettings()
-            } else {
-                contactsPermission.request(onRationale = { proceed -> showRationale(proceed) })
-            }
-        }
-        findViewById<View>(R.id.btn_refresh).setOnClickListener { showRandomContact() }
+        findViewById<TextView>(R.id.show_another).setOnClickListener { showRandomContact() }
+        findViewById<TextView>(R.id.open_contact).setOnClickListener { openShownContact() }
+        findViewById<TextView>(R.id.find_again).setOnClickListener { findAgain() }
     }
 
     override fun onStart() {
         super.onStart()
-        // Also picks up a permission granted in the system settings while the app was away
-        if (contactsPermission.isGranted()) onPermissionGranted() else showPermissionRequired(openSettingsInstead)
-    }
-
-    private fun showRationale(proceed: Runnable) {
-        AlertDialog.Builder(this)
-            .setMessage(R.string.contacts_permission_rationale)
-            .setPositiveButton(android.R.string.ok) { _, _ -> proceed.run() }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
-
-    private fun showPermissionRequired(openSettings: Boolean) {
-        openSettingsInstead = openSettings
-        requestButton.setText(if (openSettings) R.string.open_app_settings else R.string.str_btn_request_permissions)
-        contactsLayout.visibility = View.GONE
-        requestLayout.visibility = View.VISIBLE
-    }
-
-    private fun onPermissionGranted() {
-        openSettingsInstead = false
-        contactsLayout.visibility = View.VISIBLE
-        requestLayout.visibility = View.GONE
-
-        observeContactCount()
-        showRandomContact()
-    }
-
-    /** Follows the address book while the screen is started; stopped in [onStop]. */
-    private fun observeContactCount() {
-        if (observeJob != null) return
-        val totalContacts = findViewById<TextView>(R.id.text_total_contacts)
-        observeJob = lifecycleScope.launch {
-            contactsRepository.observeContacts().collect { contacts ->
-                totalContacts.text = resources.getQuantityString(R.plurals.contacts_found, contacts.size, contacts.size)
-            }
-        }
+        access.refresh()
     }
 
     override fun onStop() {
@@ -107,27 +70,70 @@ class ContactsSampleActivity : AppCompatActivity() {
         super.onStop()
     }
 
+    private fun onGranted() {
+        // The count follows the address book while the screen is started: add or delete a contact
+        // in the Contacts app and come back
+        if (observeJob == null) {
+            val count = findViewById<TextView>(R.id.contact_count)
+            observeJob =
+                lifecycleScope.launch {
+                    contacts.observeContacts().collect {
+                        count.text = resources.getQuantityString(R.plurals.contacts_found, it.size, it.size)
+                    }
+                }
+        }
+        if (shown == null) showRandomContact()
+    }
+
     private fun showRandomContact() {
         lifecycleScope.launch {
-            // Picks from contacts with a phone number and loads the numbers
-            contactsRepository.getRandomContact()?.let(::displayContact)
+            // Picks from contacts with a phone number, and loads the numbers and labels
+            val contact = contacts.getRandomContact()
+            if (contact == null) {
+                showMessage(R.string.contacts_none)
+            } else {
+                display(contact)
+            }
         }
     }
 
-    private fun displayContact(contact: ContactInfo) {
-        findViewById<TextView>(R.id.text_contact_name).text = contact.name
-
-        val profile = findViewById<ImageView>(R.id.img_contact_profile)
-        // The contact holds a link to its photo; show a placeholder when it has none
+    private fun display(contact: ContactInfo) {
+        shown = contact
+        findViewById<TextView>(R.id.contact_name).text = contact.name
+        findViewById<TextView>(R.id.contact_number).text = contact.phoneNumbers?.firstOrNull()?.number
+        val photo = findViewById<ImageView>(R.id.contact_photo)
+        // The contact has a link to its photo; show a placeholder when it has none
         val photoUri = contact.photoUri
         if (photoUri != null) {
-            profile.setImageURI(photoUri)
+            photo.setImageURI(photoUri)
         } else {
-            profile.setImageResource(com.ae.apps.lib.ui.R.drawable.profile_icon_3)
+            photo.setImageResource(com.ae.apps.lib.ui.R.drawable.profile_icon_3)
         }
+        findViewById<TextView>(R.id.lookup_result).text = getString(R.string.contacts_lookup_saved, contact.name)
+    }
 
-        contact.phoneNumbers?.firstOrNull()?.let {
-            findViewById<TextView>(R.id.text_phone_num1).text = it.number
+    /** `showContact` from `utilities` opens the contact in the address book app. */
+    private fun openShownContact() {
+        val id = shown?.id?.toLongOrNull() ?: return
+        if (showContact(id) == ContactActionResult.NO_APP) showMessage(R.string.utilities_no_app)
+    }
+
+    /**
+     * A saved contact id can point at someone else after the provider merges or splits contacts;
+     * the lookup key finds the same person, and reports the new id if it changed.
+     */
+    private fun findAgain() {
+        val saved = shown ?: return
+        val lookupKey = saved.lookupKey ?: return
+        lifecycleScope.launch {
+            val found = contacts.getContactByLookupKey(lookupKey, contactIdHint = saved.id)
+            val result = findViewById<TextView>(R.id.lookup_result)
+            result.text =
+                when {
+                    found == null -> getString(R.string.contacts_lookup_deleted)
+                    found.id != saved.id -> getString(R.string.contacts_lookup_moved, found.name, found.id)
+                    else -> getString(R.string.contacts_lookup_same, found.name)
+                }
         }
     }
 }

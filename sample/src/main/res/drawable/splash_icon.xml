@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Midhun Harikumar
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
+<!--
+  The flask from the launcher icon, without its square, for the splash screen. Android draws the
+  icon at 288dp and shows the part inside a 192dp circle; the flask fits inside it. The splash
+  screen needs that size, so the 200dp limit for vector icons (VectorRaster) does not apply.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="432"
+    android:viewportHeight="432"
+    tools:ignore="VectorRaster">
+
+    <!-- Liquid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M181,220 L252,208 L297,292 Q303,311 286,311 L146,311 Q129,311 135,292 Z" />
+
+    <!-- Glass: lip, neck and body -->
+    <path
+        android:pathData="M196,190 L196,146 L189,146 Q186,146 186,143 L186,121 L247,121 L247,143 Q247,146 244,146 L236,146 L236,190 L297,292 Q303,311 286,311 L146,311 Q129,311 135,292 Z"
+        android:strokeWidth="7"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

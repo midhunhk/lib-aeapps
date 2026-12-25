@@ -17,73 +17,185 @@
 
 <resources>
     <string name="app_name">libAeApps</string>
-    <string name="app_version">Version 1.5.0</string>
-    <string name="app_description">
-        LibAeApps is an Open Source Android library for app developers.
-        This app shows some of the reusable features provide by this app.
-    </string>
+    <string name="app_description">lib-aeapps is an open source Android library. This app shows each of its modules at work.</string>
+    <string name="url_github_source" translatable="false">https://github.com/midhunhk/lib-aeapps</string>
 
-    <string name="url_github_source">https://github.com/midhunhk/lib-aeapps</string>
-
+    <!-- Home -->
+    <string name="home_subtitle">Sample for lib-aeapps 6 · %1$s</string>
     <string name="menu_about">About</string>
-    <string name="menu_source_code">Source Code</string>
-    <string name="menu_build_status">Build Status</string>
+    <string name="menu_source_code">Source code</string>
+    <string name="section_contacts">Contacts</string>
+    <string name="section_app">App building blocks</string>
+    <string name="section_play">Google Play</string>
+    <string name="section_developer">Developer tools</string>
+    <string name="title_contacts">Contacts</string>
+    <string name="description_contacts">A random contact with its photo, a count that follows the address book, and lookup keys</string>
+    <string name="title_labels">Labels</string>
+    <string name="description_labels">Google Contacts labels, and a random contact from one of them</string>
+    <string name="title_contact_picker">Contact picker</string>
+    <string name="description_contact_picker">Choose several contacts with the PickContacts contract</string>
+    <string name="title_permissions">Permissions</string>
+    <string name="description_permissions">Ask for runtime permissions with a rationale, and send the user to settings when needed</string>
+    <string name="title_preferences">Preferences</string>
+    <string name="description_preferences">Typed preferences on DataStore that survive restarts</string>
+    <string name="title_utilities">Utilities</string>
+    <string name="description_utilities">Safe web pages, dialling, sharing, email, dialogs and text helpers</string>
+    <string name="title_support">Tips and donations</string>
+    <string name="description_support">A tip jar for Google Play builds and a donation link for builds elsewhere</string>
+    <string name="title_updates">App updates</string>
+    <string name="description_updates">Flexible and immediate updates from Google Play</string>
+    <string name="title_review">In-app review</string>
+    <string name="description_review">Ask for a Google Play rating after enough interactions</string>
+    <string name="title_contact_generator">Generate contacts</string>
+    <string name="description_contact_generator">Add 100 test contacts to this emulator, or remove them</string>
 
-    <string name="title_activity_contacts_sample">Contacts API</string>
-    <string name="str_need_contact_permissions">
-        This activity needs Contact Permissions!
-        And some other hoo-haa story to display some long text.
-        Really need the permission granted here.
-        Why don\'t you press the button below.
-    </string>
-    <string name="title_activity_multi_contact_picker_sample">Multi Contact Picker</string>
-    <string name="title_activity_support_sample">Support</string>
-    <string name="support_sample_play_heading">In a Google Play build: tip jar</string>
-    <string name="support_sample_outside_play_heading">Outside Google Play: donation link</string>
-    <string name="title_activity_preferences_sample">Preferences</string>
+    <!-- Contacts permission, shared by the contacts demos -->
+    <string name="contacts_permission_title">Contacts access</string>
+    <string name="contacts_permission_text">This demo reads the contacts on this device. Nothing leaves the device.</string>
+    <string name="contacts_permission_rationale">The sample reads your contacts to show how the library works with them. Nothing leaves your device.</string>
+    <string name="permission_allow">Allow</string>
+    <string name="permission_continue">Continue</string>
+    <string name="permission_open_settings">Open settings</string>
+
+    <!-- Contacts -->
+    <string name="contacts_random_title">Random contact</string>
+    <string name="contacts_photo">Contact photo</string>
+    <string name="contacts_show_another">Show another</string>
+    <string name="contacts_open">Open in Contacts</string>
+    <string name="contacts_none">No contacts with a phone number yet</string>
+    <string name="contacts_count_title">Address book</string>
+    <string name="contacts_count_text">The count follows the address book. Add or delete a contact in the Contacts app and come back.</string>
+    <plurals name="contacts_found">
+        <item quantity="one">%1$d contact</item>
+        <item quantity="other">%1$d contacts</item>
+    </plurals>
+    <string name="contacts_lookup_title">Lookup keys</string>
+    <string name="contacts_lookup_text">A saved contact id can point at someone else after contacts are merged or split. The lookup key finds the same person again.</string>
+    <string name="contacts_lookup_find">Find again</string>
+    <string name="contacts_lookup_saved">Saved the lookup key of %1$s</string>
+    <string name="contacts_lookup_same">Found %1$s; the id has not changed</string>
+    <string name="contacts_lookup_moved">Found %1$s with a new id, %2$s; save the new id</string>
+    <string name="contacts_lookup_deleted">The contact was deleted</string>
+
+    <!-- Labels -->
+    <string name="labels_text">Labels from Google Contacts, with how many contacts each has. Tap one for a random contact from it.</string>
+    <string name="labels_empty">No labels yet. Create one in Google Contacts and it shows up here.</string>
+    <string name="labels_details">%1$s · %2$s</string>
+    <string name="labels_random_contact">From %1$s: %2$s</string>
+    <string name="labels_no_contact">%1$s has no contacts with a phone number</string>
+
+    <!-- Contact picker -->
+    <string name="picker_title">Pick contacts</string>
+    <string name="picker_text">The library ships the picker screen. Launch it with the PickContacts contract; it returns the ids of the chosen contacts.</string>
+    <string name="picker_phone_numbers_only">Only contacts with a phone number</string>
+    <string name="picker_pick">Pick contacts</string>
+    <string name="picker_selected_title">Selected</string>
+    <string name="picker_none_selected">Nothing selected yet</string>
+    <plurals name="picker_selected">
+        <item quantity="one">%1$d contact selected</item>
+        <item quantity="other">%1$d contacts selected</item>
+    </plurals>
+
+    <!-- Permissions -->
+    <string name="permissions_intro">Each permission has its own PermissionRequester. After the user says no, the app explains why it asks; after they say no for good, only the system settings can grant it.</string>
+    <string name="permissions_contacts_title">Contacts</string>
+    <string name="permissions_contacts_text">READ_CONTACTS, used by the contacts demos.</string>
+    <string name="permissions_contacts_rationale">The contacts demos need to read your contacts. Nothing leaves your device.</string>
+    <string name="permissions_notifications_title">Notifications</string>
+    <string name="permissions_notifications_text">POST_NOTIFICATIONS, asked for from Android 13.</string>
+    <string name="permissions_notifications_rationale">Apps ask before showing notifications. The sample does not send any; this only shows the request.</string>
+    <string name="permissions_notifications_not_needed">Not needed before Android 13: apps may show notifications without asking</string>
+    <string name="permissions_status_granted">Granted</string>
+    <string name="permissions_status_not_granted">Not granted yet</string>
+    <string name="permissions_status_not_now">Not now: the app keeps working without it</string>
+    <string name="permissions_status_denied">Denied; the app can ask again, with a reason</string>
+    <string name="permissions_status_denied_for_good">Denied for good; only the system settings can grant it now</string>
+
+    <!-- Preferences -->
+    <string name="preferences_counter_title">Counter</string>
+    <string name="preferences_counter_text">Saved each time this screen opens.</string>
     <plurals name="preferences_sample_times_opened">
         <item quantity="one">Opened %d time</item>
         <item quantity="other">Opened %d times</item>
     </plurals>
-    <string name="preferences_sample_compact_list">Compact list</string>
-    <string name="preferences_sample_explanation">Both values are saved with DataStore and survive restarts.</string>
-    <string name="preferences_sample_reset">Reset</string>
-    <string name="title_activity_updates_sample">App updates</string>
-    <string name="updates_sample_not_checked">Not checked yet</string>
-    <string name="updates_sample_checking">Asking Google Play…</string>
-    <string name="updates_sample_up_to_date">This is the newest version</string>
-    <string name="updates_sample_available">Version %1$d is available; suggested update: %2$s</string>
-    <string name="updates_sample_none">none for now</string>
-    <string name="updates_sample_downloading">Downloading the update…</string>
-    <string name="updates_sample_downloaded">The update is downloaded</string>
-    <string name="updates_sample_installing">Installing the update…</string>
-    <string name="updates_sample_not_from_play">Updates need the app to be installed from Google Play, for example from an internal test track</string>
-    <string name="updates_sample_failed">The update check failed</string>
-    <string name="updates_sample_play_unavailable">Google Play is not available on this device</string>
-    <string name="updates_sample_not_allowed">Google Play does not allow updates here. It also says this for apps it did not install, such as debug builds on an emulator</string>
-    <string name="updates_sample_check">Check for update</string>
-    <string name="updates_sample_flexible">Flexible update</string>
-    <string name="updates_sample_immediate">Immediate update</string>
-    <string name="updates_sample_install">Restart to install</string>
-    <string name="updates_sample_explanation">A flexible update downloads while you keep using the app; an immediate update takes over the screen until it is installed. Turning down a flexible update postpones it for 3 days.</string>
-    <string name="str_multi_contact_title">Multi Contact Picker</string>
-    <string name="str_multi_contact_pick">Pick Multi Contacts</string>
-    <string name="str_multi_contact_selection_info">Selected Contact Ids:</string>
-    <string name="str_multi_contact_selection_placeholder">Placeholder</string>
-    
-    <string name="str_btn_request_permissions">Grant Permissions</string>
-    <string name="str_permissions_granted">Permissions Granted!</string>
+    <string name="preferences_switch_title">Setting</string>
+    <string name="preferences_compact_list">Compact list</string>
+    <string name="preferences_explanation">Both values are saved with DataStore and survive restarts. Reset clears the store.</string>
+    <string name="preferences_reset">Reset</string>
 
-    <string name="str_loading_contacts">Reading Contacts</string>
-    <string name="str_btn_refresh">Show Random</string>
+    <!-- Utilities -->
+    <string name="utilities_web_title">Web pages</string>
+    <string name="utilities_web_text">openWebPage opens only http and https addresses. Try javascript: or file: to see it refuse.</string>
+    <string name="utilities_web_hint">Address</string>
+    <string name="utilities_web_custom_tab">Open in a Custom Tab</string>
+    <string name="utilities_web_open">Open</string>
+    <string name="utilities_web_not_web_address">Not a web address, so it was not opened</string>
+    <string name="utilities_web_no_browser">No browser is installed</string>
+    <string name="utilities_phone_title">Phone numbers</string>
+    <string name="utilities_phone_text">Dialling needs no permission: the dialler opens with the number and the user presses call.</string>
+    <string name="utilities_phone_hint">Phone number</string>
+    <string name="utilities_phone_default" translatable="false">+1 (555) 010-0123</string>
+    <string name="utilities_phone_normalized">Digits: %1$s</string>
+    <string name="utilities_phone_dial">Dial</string>
+    <string name="utilities_phone_text_button">Text</string>
+    <string name="utilities_phone_invalid">Enter a phone number first</string>
+    <string name="utilities_no_app">No app on this device can do that</string>
+    <string name="utilities_not_permitted">The app does not have the permission for that</string>
+    <string name="utilities_share_title">Share and email</string>
+    <string name="utilities_share_text">Intents for sharing text and for writing an email; email uses mailto:, so only email apps offer to handle it.</string>
+    <string name="utilities_share_button">Share</string>
+    <string name="utilities_share_message">lib-aeapps: reusable building blocks for Android apps. %1$s</string>
+    <string name="utilities_share_email">Email</string>
+    <string name="utilities_email_address" translatable="false">someone@example.com</string>
+    <string name="utilities_email_subject">Hello from the lib-aeapps sample</string>
+    <string name="utilities_email_body">This email was started by Intents.emailIntent.</string>
+    <string name="utilities_info_title">Packages and text</string>
+    <string name="utilities_first_install">First install, never updated: %1$s</string>
+    <string name="utilities_play_store_installed">Google Play Store installed: %1$s</string>
+    <string name="utilities_now">Now: %1$s</string>
+    <string name="utilities_truncated">Truncated: %1$s</string>
+    <string name="utilities_yes">yes</string>
+    <string name="utilities_no">no</string>
+    <string name="utilities_dialog_title">Dialogs</string>
+    <string name="utilities_dialog_text">showInfoDialog shows a title, a message and an OK button.</string>
+    <string name="utilities_dialog_button">Show dialog</string>
+    <string name="utilities_dialog_message">Shown with Dialogs.showInfoDialog from the utilities module.</string>
 
+    <!-- Support -->
+    <string name="support_play_heading">In a Google Play build: tip jar</string>
+    <string name="support_play_text">The tips are consumable products set up in Play Console, so they work only in builds installed from Google Play. Elsewhere the tip jar says tips are not available.</string>
+    <string name="support_outside_play_heading">Outside Google Play: donation link</string>
+    <string name="support_outside_play_text">For builds from other stores or GitHub, which cannot use Play billing. It opens only https addresses.</string>
 
-    <string name="str_contacts_title">Contacts API</string>
+    <!-- App updates -->
+    <string name="updates_status_title">Update status</string>
+    <string name="updates_start_title">Start an update</string>
+    <string name="updates_not_checked">Not checked yet</string>
+    <string name="updates_checking">Asking Google Play…</string>
+    <string name="updates_up_to_date">This is the newest version</string>
+    <string name="updates_available">Version %1$d is available; suggested update: %2$s</string>
+    <string name="updates_none">none for now</string>
+    <string name="updates_downloading">Downloading the update…</string>
+    <string name="updates_downloaded">The update is downloaded</string>
+    <string name="updates_installing">Installing the update…</string>
+    <string name="updates_not_from_play">Updates need the app to be installed from Google Play, for example from an internal test track</string>
+    <string name="updates_failed">The update check failed</string>
+    <string name="updates_play_unavailable">Google Play is not available on this device</string>
+    <string name="updates_not_allowed">Google Play does not allow updates here. It also says this for apps it did not install, such as debug builds on an emulator</string>
+    <string name="updates_check">Check</string>
+    <string name="updates_flexible">Flexible</string>
+    <string name="updates_immediate">Immediate</string>
+    <string name="updates_install">Restart to install</string>
+    <string name="updates_explanation">A flexible update downloads while you keep using the app; an immediate update takes over the screen until it is installed. Turning down a flexible update postpones it for 3 days.</string>
+    <string name="updates_play_only">Google Play offers updates only to apps it installed. To try this, upload the sample to an internal test track, install it from there, then release a build with a higher version code.</string>
 
-    <plurals name="contacts_found">
-        <item quantity="one">%1$d contact found</item>
-        <item quantity="other">%1$d contacts found</item>
-    </plurals>
-    <string name="contacts_permission_rationale">The sample reads your contacts to show a random contact and how many contacts you have. Nothing leaves your device.</string>
-    <string name="open_app_settings">Open app settings</string>
+    <!-- In-app review -->
+    <string name="review_how_title">How it works</string>
+    <string name="review_how_text">The app records interactions that show the user gets value from it, and asks for a review at a natural pause. Here the request goes to Google Play on every third interaction. Google Play decides whether the dialog appears, and shows it only to apps it installed.</string>
+    <string name="review_try_title">Try it</string>
+    <string name="review_try_text">Record a few interactions, then ask.</string>
+    <string name="review_interactions">Interactions this visit: %1$d</string>
+    <string name="review_record">Record interaction</string>
+    <string name="review_ask">Ask for a review</string>
+    <string name="review_asked">Asked; Google Play decides whether to show the dialog</string>
 </resources>
