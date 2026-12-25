@@ -227,7 +227,7 @@ Considered and left out of 6.0:
 | **D13** | Is a coroutines dependency acceptable in data modules? | **Yes** (confirmed 2026-12-23). Random Contact already uses coroutines, and `suspend`/`Flow` replace the callback APIs. |
 | **D14** | How long is 5.x maintained? | **Critical and security fixes only**, as `5.1.x` patch releases from the `mulberry` branch, for as long as Trip O Meter depends on it. No new features. |
 | **D15** | When does the billing rework happen? | **Decided 2026-12-08: split it.** Random Contact will offer tips (section 11), so 6.0 gets sealed results and consumable products (#71, Phase 2). Subscriptions, purchase verification and non-consumables move to 6.1 (#81). |
-| **D4** | Maven Central in 6.0? | **Optional: stay on JitPack unless the library gains users outside your own apps.** See 6.1. |
+| **D4** | Maven Central in 6.0? | **No: 6.0 stays on JitPack.** Revisit if the library gains users outside your own apps (#76, not scheduled). See 6.1. |
 
 ### 6.1 JitPack and Maven Central compared
 
@@ -293,7 +293,7 @@ codename branch; each phase ends with a green build and a pre-release tag.
 | Safe `openWebPage` (http/https only, Custom Tabs, no crash) — done (#65) | S1 | S |
 | `ContentUris` for contact data URIs; `ACTION_DIAL` default; `EmailIntentBuilder` fix — done (#66) | S4, S5, S9 | S |
 | Review counters in private storage — done (#67), in the library's own `SharedPreferences` file; can move to the `preferences` module once it exists | S6 | S |
-| Photo `Uri` instead of `Bitmap` in models — done (#68); Random Contact switches in #74 | S10 | S |
+| Photo `Uri` instead of `Bitmap` in models — done (#68); Random Contact switches in random-contact#60 | S10 | S |
 
 ### Phase 4 — New modules (6.0.0-beta / rc)
 
@@ -308,9 +308,8 @@ codename branch; each phase ends with a green build and a pre-release tag.
 |---|---|---|
 | `guides/MIGRATION-v6.md`: artifact map (started in #58), API before/after, the 5.x maintenance policy; update the docs site's getting-started snippet to the 6.0 artifacts | D14 | L |
 | Sample app rewritten against 6.0, including a tip-jar billing demo and permissions demos | — | L |
-| Migrate Random Contact against each pre-release | — | L |
+| Validate 6.0 in Random Contact (#74): it runs on the rc with no 5.x dependency, and every library problem it finds is fixed or moved to 6.1. Gates 6.0.0, not the rc; the app migration itself is random-contact#60 | — | S |
 | Release automation workflow | Q6 | M |
-| Optional: Maven Central publishing with signing and POM metadata | Q3, D4 | M |
 
 ---
 
@@ -370,7 +369,7 @@ so the milestone moved from 31 Dec 2026 to **28 Feb 2027**.
 | Target | Library | Random Contact | Play Console (for tips) |
 |---|---|---|---|
 | Week of 8 Dec | — | — | Payments profile, bank and tax details; choose three tip prices; check the payments policy for developer tips (**verify**) |
-| ~19 Dec | **6.0.0-alpha.01**: rest of #58, #59, #61; security fixes #65–#68 | Start #74 against the alpha | — |
+| ~19 Dec | **6.0.0-alpha.01**: rest of #58, #59, #61; security fixes #65–#68 | Start the migration (random-contact#60) against the alpha | — |
 | Mid-Jan | **6.0.0-beta.01**: Phase 2 (#62, #40, #63, #64) and the billing slice (#71) | Labels (random-contact#38) and the tip jar (random-contact#59) | Upload a build with the billing library to internal testing; create the products (**verify** this is still required); add license testers |
 | Late Jan | **6.0.0-rc**: #69, #70, #72, #73, #75 | Comet beta on a testing track; test purchases; Data safety form | Products active |
 | By 28 Feb | **6.0.0** | **Comet (Random Contact 6.0)** in production with labels and tips | — |
