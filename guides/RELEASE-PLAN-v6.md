@@ -1,6 +1,6 @@
 # lib-aeapps 6.0 — Analysis and Release Plan
 
-Status: **in progress on `nannyberry`** · Written 2026-11-19 · Timeline and donations added 2026-12-08 · Baseline: `mulberry` at `2c58cc1` (5.1.0)
+Status: **in progress on `nannyberry`** · Written 2026-11-19 · Timeline and donations added 2026-12-08 · Dates brought forward 2026-12-27 · Baseline: `mulberry` at `2c58cc1` (5.1.0)
 
 Tracking issue: [#78](https://github.com/midhunhk/lib-aeapps/issues/78), with one issue per task
 (#52–#77, plus #40 for contact labels) on the
@@ -362,21 +362,26 @@ After those five, tag `6.0.0-alpha.01` and migrate Random Contact against it.
 
 ## 10. Timeline
 
-Set on 2026-12-08. On that date 8 of the 27 issues were done on `nannyberry` (#52–#57, #60, #77)
-and the `review` part of #58 was merged (#80). The rest is about six L, nine M and four S tasks,
-so the milestone moved from 31 Dec 2026 to **28 Feb 2027**.
+Set on 2026-12-08 with 6.0.0 due by 28 Feb 2027, and brought forward on 2026-12-27: the release
+candidate, planned for late January, shipped that day. What gates 6.0.0 is validating it in Random
+Contact (#74); the migration to the rc is done (random-contact#63).
 
 | Target | Library | Random Contact | Play Console (for tips) |
 |---|---|---|---|
-| Week of 8 Dec | — | — | Payments profile, bank and tax details; choose three tip prices; check the payments policy for developer tips (**verify**) |
-| ~19 Dec | **6.0.0-alpha.01**: rest of #58, #59, #61; security fixes #65–#68 | Start the migration (random-contact#60) against the alpha | — |
-| Mid-Jan | **6.0.0-beta.01**: Phase 2 (#62, #40, #63, #64) and the billing slice (#71) | Labels (random-contact#38) and the tip jar (random-contact#59) | Upload a build with the billing library to internal testing; create the products (**verify** this is still required); add license testers |
-| Late Jan | **6.0.0-rc**: #69, #70, #72, #73, #75 | Comet beta on a testing track; test purchases; Data safety form | Products active |
-| By 28 Feb | **6.0.0** | **Comet (Random Contact 6.0)** in production with labels and tips | — |
+| Done, 15 Dec | **6.0.0-alpha.01** | — | — |
+| Done, 24 Dec | **6.0.0-beta.01** | — | — |
+| Done, 27 Dec | **6.0.0-rc.01** | Migration to the rc (random-contact#60) | — |
+| ~3 Jan | Fixes for what the validation finds; an rc.02 if they need one | Checked on a real phone, including WhatsApp chats | Payments profile, bank and tax details; choose three tip prices; check the payments policy for developer tips (**verify**) |
+| ~10 Jan | **6.0.0** | Labels (random-contact#38) and the tip jar (random-contact#59) under way | Upload a build with the billing library to internal testing; create the products (**verify** this is still required); add license testers |
+| ~17 Jan | — | **Comet beta** on a testing track, on 6.0.0; test purchases; Data safety form | Products active |
+| ~31 Jan | — | **Comet (Random Contact 6.0)** in production with labels and tips | — |
 | 6.1 | #81: subscriptions, purchase verification, non-consumables | — | — |
 
-If the library slips, Comet ships labels first and adds the tip jar in a point release; the Play
-Console steps have lead time, so they start now either way.
+Keep in Touch starts once 6.0.0 is out (~11 Jan), with 1.0 aimed at the end of February; see
+[KEEP-IN-TOUCH-PLAN.md](KEEP-IN-TOUCH-PLAN.md).
+
+The Play Console steps have lead time and are now the likeliest to run late, so they start now. If
+they do, Comet ships labels first and adds the tip jar in a point release.
 
 ---
 
