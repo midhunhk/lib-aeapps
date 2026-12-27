@@ -1,6 +1,9 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
+#### Version 6.0.0 [Unreleased]
+- billing, contacts, contacts-picker, permissions, utilities: no longer ship an `app_name` string. It was left over from when the modules were created, and an app that did not define its own `app_name` could show a module's name, such as "multicontact", instead of failing to build
+
 #### Version 6.0.0-rc.01 [Dec 2026]
 - lib: first 6.0 release candidate. All the work planned for 6.0 is in, with the new `preferences` and `app-update` modules since beta.01. Until 6.0.0, only fixes for problems found in the release candidate go in; 6.0.0 follows once Random Contact runs on it (#74). See issue #78
 - preferences: new module with typed preferences on Jetpack DataStore. Declare values once as `PreferenceKey`s (`booleanKey`, `intKey`, `longKey`, `floatKey`, `stringKey`, `stringSetKey`, each with a default) and keep them in a `PreferenceStore(context, name)`: `observe` is a `Flow` that follows every change, `get`, `set`, `remove`, `edit` (several changes at once) and `clear` are `suspend` functions. `LegacyPreferences` moves existing values from `SharedPreferences` into the store the first time it is read, keeping their names and types, and removes them from the old file. DataStore is not part of the API; see `guides/MIGRATION-v6.md` section 10 (#69)
