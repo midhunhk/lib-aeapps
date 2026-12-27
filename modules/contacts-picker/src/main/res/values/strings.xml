@@ -16,8 +16,6 @@
   -->
 
 <resources>
-    <string name="app_name">multicontact</string>
-
     <string name="str_multi_contact_title">Select Contacts</string>
     <string name="str_multi_contact_validation">Please select at least one contact</string>
     <string name="str_multi_contact_no_contacts">No Contacts to display</string>
