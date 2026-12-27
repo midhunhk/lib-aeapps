@@ -8,6 +8,7 @@
 - testing: `FakeAppUpdater` for tests of update code (#70)
 - sample: a Preferences screen (#69) and an App updates screen (#70)
 - sample: rewritten in Kotlin with Material 3, edge-to-edge, dynamic colour and a splash screen (core-splashscreen), with a demo screen for every module: contacts (with lookup keys), labels, the contact picker, permissions, preferences, utilities, tips and donations, app updates and in-app review. A Robolectric smoke test starts every screen in CI and fails if a library module has no demo (#73)
+- ci: a Release workflow runs when a version tag is pushed. It fails if the tag is not `v` + `aeapps.version` or `VersionHistory.md` has no dated entry for it, builds the tag on JitPack and checks every module was built, then creates the GitHub release from the changelog entry and the merged pull requests, marked pre-release for alpha, beta and rc. The docs site is no longer published for a mismatched tag (#75)
 
 #### Version 6.0.0-beta.01 [Dec 2026]
 - lib: first 6.0 beta. The modern APIs (Phase 2) are in: `ContactsRepository` with labels and lookup keys, `PermissionRequester`, the `PickContacts` contract, the `PurchaseResult` billing client, and the new `tipjar` and `support` modules. The preferences and app-update modules (#69, #70) follow before the release candidate; see issue #78
