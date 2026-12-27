@@ -52,11 +52,13 @@ lib-aeapps/
 │   └── resources/v4/          Screenshots and icons
 │
 ├── scripts/
+│   ├── release.py             Release checks and JitPack build (run by release.yml)
 │   └── release_notes.py       Builds docs/release_notes.html (run by updateSite)
 │
 ├── .github/
 │   ├── workflows/ci.yml       Unit tests, lint, release build, local publish
 │   ├── workflows/pages.yml    Builds and deploys the docs site on release tags
+│   ├── workflows/release.yml  Checks a release tag, builds it on JitPack, creates the release
 │   ├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, ISSUE_TEMPLATE/
 │
 ├── README.md
@@ -295,7 +297,7 @@ publish to Maven Local, and uploads test and lint reports if anything fails. It 
 coverage report on every run, shows the overall line coverage in the run's summary and uploads
 the HTML and XML report as the `coverage` artifact. It also builds the
 API reference to catch broken Dokka configuration, but does not commit it. It does not publish
-anywhere and does not create tags or releases.
+anywhere and does not create tags or releases; that is the Release workflow (section 5.3).
 
 **Pinned actions.** Every action in the workflows is pinned to a full commit SHA, with its
 version as a comment (`actions/checkout@fbc6f39… # v5.1.0`). A tag such as `@v5` can be moved
@@ -586,9 +588,16 @@ Steps 1–6 happen on the codename branch.
    (add `mavenLocal()` to its repositories) and build it. Project dependencies hide packaging
    mistakes that only show up through the published POM.
 
-5. **Update the changelog** in `VersionHistory.md`. For a stable release also update the README
-   codename/badges, and the sample's version if the sample is being re-released. The docs site
-   needs nothing here: it is rebuilt from the tag in step 7 (section 3.5).
+5. **Update the changelog** in `VersionHistory.md`: rename the `[Unreleased]` entry to the
+   version and month, as in `#### Version 6.0.0-rc.01 [Jan 2027]`. Its lines become the GitHub
+   release notes. For a stable release also update the README codename/badges, and the sample's
+   version if the sample is being re-released. The docs site needs nothing here: it is rebuilt
+   from the tag in step 7 (section 3.5). Then check what the Release workflow will check, and
+   read the notes it will use:
+
+   ```bash
+   python scripts/release.py check v<version> --notes notes.md
+   ```
 
 6. **Commit** the version bump and changelog together, and push the branch. Wait for CI.
 
@@ -602,14 +611,26 @@ Steps 1–6 happen on the codename branch.
    git push origin v<version>
    ```
 
-8. **Trigger and check the JitPack build.** Open the repository's page on jitpack.io, find the
-   new tag, press "Get it", and read the build log to the end. Confirm all fourteen artifacts are
-   listed. A red log here means nobody can resolve the release.
-   Also check that the "Docs site" workflow run for the tag succeeded; it publishes the API
-   reference and release notes for the new version.
+8. **Watch the Release workflow** ([release.yml](.github/workflows/release.yml)) that the tag
+   starts. It does what used to be done by hand:
+   - fails if the tag is not `v` + `aeapps.version`, if the counter is not two digits, or if
+     `VersionHistory.md` has no dated entry for the version;
+   - asks JitPack to build the tag, waits up to 30 minutes, and fails if the build fails or a
+     module under `modules/` is missing from it;
+   - creates the GitHub release, titled from the codename (`Nannyberry 6.0.0 RC 01`), with the
+     changelog entry followed by GitHub's list of merged pull requests. Alphas, betas and RCs
+     are marked pre-release; a stable release becomes "Latest" unless a newer stable release
+     exists, so a 5.1.x patch keeps 6.x as Latest.
 
-9. **Create the GitHub release** from the tag with the changelog entry as notes. Mark alphas,
-   betas and RCs as pre-release.
+   If the version check fails, delete the tag (`git push origin :refs/tags/v<version>`), fix the
+   version or changelog, and tag again. If JitPack fails, read the log the run links to; a fixed
+   build needs a new counter, because JitPack keeps the result for a tag. If the release
+   already exists, the workflow leaves it unchanged.
+   Also check that the "Docs site" workflow run for the tag succeeded; it publishes the API
+   reference and release notes for the new version, and stops early on a tag that fails the
+   version check.
+
+9. **Read the GitHub release** the workflow created, and edit its notes if needed.
 
 Additional steps for a **stable** release (`x.y.0` with no suffix):
 

@@ -45,6 +45,12 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # On a tag, publish nothing unless the tag matches aeapps.version and has a changelog
+      # entry (the same check as the Release workflow)
+      - name: Check the release tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: python3 scripts/release.py check "$GITHUB_REF_NAME"
+
       - name: Generate API reference, release notes and site version
         run: ./gradlew updateSite
 
