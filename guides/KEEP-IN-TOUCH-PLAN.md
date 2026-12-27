@@ -1,6 +1,7 @@
 # Keep in Touch — App Plan
 
-Status: **Planned; starts after lib-aeapps 6.0.0 is released** · Written 2026-12-08
+Status: **Planned; starts after lib-aeapps 6.0.0 is released (~11 Jan 2027), 1.0 aimed at the end of
+February 2027** · Written 2026-12-08 · Dates added 2026-12-27
 
 A new Android app that reminds you to stay in touch with the people who matter to you. It is the
 second app built on lib-aeapps 6.0, after Random Contact, and the first designed for it from the
@@ -148,6 +149,10 @@ free: people should never feel their own data is held hostage. No ads, no subscr
 | 2.0 | Birthdays and anniversaries from contact events | `contacts` events |
 
 Phases 1–4 are roughly the size of one lib-aeapps phase each.
+
+**Dates** (set 2026-12-27): phase 1 starts about 11 Jan 2027, once 6.0.0 is out, and 1.0 is aimed at
+the end of February. To make that date, label import and the manual backup file can move to an
+update after 1.0; adding people, frequencies, the daily reminder, mark done and snooze cannot.
 
 ## 9. Open questions
 
