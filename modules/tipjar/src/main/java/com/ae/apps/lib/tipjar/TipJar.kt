@@ -35,7 +35,9 @@ import kotlinx.coroutines.launch
  *
  * @property loading true while the tips are read from Google Play
  * @property tips the tips that can be given, in the order of the product ids, with Play prices
- * @property unavailable why no tips could be read; `null` when they were read
+ * @property unavailable why there are no tips; `null` when there are. It is
+ *   [BillingError.ITEM_UNAVAILABLE] when Google Play has none of the products, for example because
+ *   they are not active yet or not sold in the user's country
  * @property message the outcome of the latest tip, or `null` when there is nothing to say
  */
 public data class TipJarState(
@@ -94,7 +96,11 @@ public class TipJar(
         mutableState.update { it.copy(loading = true) }
         when (val result = billing.queryProducts(tipProductIds)) {
             is ProductsResult.Success -> mutableState.update {
-                it.copy(loading = false, tips = result.products, unavailable = null)
+                it.copy(
+                    loading = false,
+                    tips = result.products,
+                    unavailable = BillingError.ITEM_UNAVAILABLE.takeIf { result.products.isEmpty() }
+                )
             }
 
             is ProductsResult.Failed -> mutableState.update {

@@ -3,6 +3,7 @@
 ## Version 6.0 (Nannyberry)
 #### Version 6.0.0 [Unreleased]
 - billing, contacts, contacts-picker, permissions, utilities: no longer ship an `app_name` string. It was left over from when the modules were created, and an app that did not define its own `app_name` could show a module's name, such as "multicontact", instead of failing to build
+- tipjar: the tip jar says that tips are not available when Google Play has none of the products, for example because they are not active yet or not sold in the user's country. Before, it showed its title and text without any buttons. `TipJarState.unavailable` is `ITEM_UNAVAILABLE` in that case
 
 #### Version 6.0.0-rc.01 [Dec 2026]
 - lib: first 6.0 release candidate. All the work planned for 6.0 is in, with the new `preferences` and `app-update` modules since beta.01. Until 6.0.0, only fixes for problems found in the release candidate go in; 6.0.0 follows once Random Contact runs on it (#74). See issue #78
