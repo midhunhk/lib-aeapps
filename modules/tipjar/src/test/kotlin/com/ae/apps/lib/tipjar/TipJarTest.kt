@@ -66,6 +66,20 @@ class TipJarTest {
     }
 
     @Test
+    fun `reports when Google Play has none of the tips and loads them on retry`() = runTest {
+        billing.products = emptyList()
+        val tipJar = tipJar()
+        assertEquals(false, tipJar.state.value.loading)
+        assertEquals(BillingError.ITEM_UNAVAILABLE, tipJar.state.value.unavailable)
+
+        billing.products = listOf(small)
+        tipJar.loadTips()
+        runCurrent()
+        assertEquals(listOf(small), tipJar.state.value.tips)
+        assertNull(tipJar.state.value.unavailable)
+    }
+
+    @Test
     fun `a completed tip thanks the user`() = runTest {
         val tipJar = tipJar()
         tipJar.tip(activity, "tip_small")
