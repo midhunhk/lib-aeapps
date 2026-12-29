@@ -1,7 +1,8 @@
 # Version History
 
 ## Version 6.0 (Nannyberry)
-#### Version 6.0.0 [Unreleased]
+#### Version 6.0.0 [Dec 2026]
+- lib: first stable 6.0 release. The library is written for Kotlin and coroutines, has new APIs for contacts, permissions, the contact picker and billing, and new modules for preferences, app updates, tips, donation links and tests. Artifacts are renamed; see `guides/MIGRATION-v6.md` to upgrade from 5.x. Everything that changed since 5.1 is listed under the pre-releases below. Since rc.01 there are only the two fixes that follow, both found while moving Random Contact to it (#74)
 - billing, contacts, contacts-picker, permissions, utilities: no longer ship an `app_name` string. It was left over from when the modules were created, and an app that did not define its own `app_name` could show a module's name, such as "multicontact", instead of failing to build
 - tipjar: the tip jar says that tips are not available when Google Play has none of the products, for example because they are not active yet or not sold in the user's country. Before, it showed its title and text without any buttons. `TipJarState.unavailable` is `ITEM_UNAVAILABLE` in that case
 

@@ -115,6 +115,9 @@ directly needs a new import. Java and Kotlin packages of the classes themselves 
 | `com.ae.apps.lib.runtime_permissions.R` | `com.ae.apps.lib.permissions.R` |
 | `com.ae.apps.lib.billing_client.R` | `com.ae.apps.lib.billing.R` |
 
+The library modules no longer have an `app_name` string. If your app relied on one, define its own.
+It was the only resource of `contacts`, `permissions`, `billing` and `utilities`.
+
 For example, Random Contact's `com.ae.apps.lib.core.R.drawable.profile_icon_3` becomes
 `com.ae.apps.lib.ui.R.drawable.profile_icon_3`. Resources referenced from XML
 (`@drawable/profile_icon_3`) need no change.
@@ -571,6 +574,8 @@ Use one or the other, depending on where the build is distributed.
   later. Sections 1 to 5 and 12 to 13 already apply to you.
 - **From 6.0.0-beta.01:** only `preferences` (section 10) and `app-update` (section 11) are new,
   and neither changes an existing API.
+- **From 6.0.0-rc.01:** nothing to change, unless your app relied on a library's `app_name` string
+  ([section 3](#3-resource-r-classes)).
 
 ## 17. 5.x maintenance
 

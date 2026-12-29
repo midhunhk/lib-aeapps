@@ -67,7 +67,7 @@ lib-aeapps/
 │   ├── RELEASE-PLAN-v5.md     5.0 analysis and plan
 │   ├── MIGRATION-v4.md        Client migration guide, 3.x → 4.1
 │   ├── MIGRATION-v5.md        Client migration guide, 4.1 → 5.0
-│   └── MIGRATION-v6.md        Client migration guide, 5.x → 6.0 (in progress)
+│   └── MIGRATION-v6.md        Client migration guide, 5.x → 6.0
 └── LICENSE                    Apache 2.0
 ```
 
