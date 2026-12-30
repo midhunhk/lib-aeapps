@@ -40,7 +40,7 @@ material = "1.14.0"
 kotlinx-coroutines = "1.11.0"
 
 # Google Play
-play-billing = "9.1.0"
+play-billing = "9.2.1"
 play-review = "2.0.2"
 play-app-update = "2.1.0"
 
