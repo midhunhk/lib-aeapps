@@ -12,8 +12,8 @@ jvmTarget = "17"
 
 # Plugins
 agp = "9.5.3"
-kotlin = "2.4.21"
-dokka = "2.3.0"
+kotlin = "2.5.0"
+dokka = "2.3.1"
 kover = "0.9.11"
 binary-compatibility-validator = "0.18.2"
 ktlint-gradle = "14.2.0"
