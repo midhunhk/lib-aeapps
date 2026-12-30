@@ -1,0 +1,47 @@
+public abstract interface class com/ae/apps/lib/permissions/PermissionCallback {
+	public abstract fun onResult (Lcom/ae/apps/lib/permissions/PermissionResult;)V
+}
+
+public final class com/ae/apps/lib/permissions/PermissionRequester {
+	public final fun getPermissions ()Ljava/util/List;
+	public final fun isGranted ()Z
+	public final fun request ()V
+	public final fun request (Lcom/ae/apps/lib/permissions/RationaleCallback;)V
+	public static synthetic fun request$default (Lcom/ae/apps/lib/permissions/PermissionRequester;Lcom/ae/apps/lib/permissions/RationaleCallback;ILjava/lang/Object;)V
+	public final fun shouldShowRationale ()Z
+}
+
+public final class com/ae/apps/lib/permissions/PermissionRequesters {
+	public static final fun openAppSettings (Landroid/content/Context;)Z
+	public static final fun permissionRequester (Landroidx/activity/ComponentActivity;[Ljava/lang/String;Lcom/ae/apps/lib/permissions/PermissionCallback;)Lcom/ae/apps/lib/permissions/PermissionRequester;
+	public static final fun permissionRequester (Landroidx/fragment/app/Fragment;[Ljava/lang/String;Lcom/ae/apps/lib/permissions/PermissionCallback;)Lcom/ae/apps/lib/permissions/PermissionRequester;
+}
+
+public abstract interface class com/ae/apps/lib/permissions/PermissionResult {
+}
+
+public final class com/ae/apps/lib/permissions/PermissionResult$Denied : com/ae/apps/lib/permissions/PermissionResult {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcom/ae/apps/lib/permissions/PermissionResult$Denied;
+	public static synthetic fun copy$default (Lcom/ae/apps/lib/permissions/PermissionResult$Denied;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ae/apps/lib/permissions/PermissionResult$Denied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanAskAgain ()Z
+	public final fun getDenied ()Ljava/util/List;
+	public final fun getPermanentlyDenied ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ae/apps/lib/permissions/PermissionResult$Granted : com/ae/apps/lib/permissions/PermissionResult {
+	public static final field INSTANCE Lcom/ae/apps/lib/permissions/PermissionResult$Granted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ae/apps/lib/permissions/RationaleCallback {
+	public abstract fun onRationale (Ljava/lang/Runnable;)V
+}
+

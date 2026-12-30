@@ -1,0 +1,56 @@
+name: Release
+
+# Runs when a version tag (v6.0.0-rc.01, v6.0.0, ...) is pushed. It:
+#   1. fails unless the tag is "v" + aeapps.version and VersionHistory.md has a dated entry
+#      for that version;
+#   2. asks JitPack to build the tag and waits until every module under modules/ is built;
+#   3. creates the GitHub release: the VersionHistory.md entry, then GitHub's list of merged
+#      pull requests. Alpha, beta and rc releases are marked pre-release.
+# A failed step stops the run, so a release is only created for a tag that JitPack can serve.
+# The steps are in scripts/release.py; see "Release checklist" in DEVELOPMENT.md.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      # All tags, so the script can tell whether a stable release is the newest
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag, version and changelog
+        id: check
+        run: python3 scripts/release.py check "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.md"
+
+      - name: Build on JitPack
+        run: python3 scripts/release.py jitpack "$GITHUB_REF_NAME" --timeout 30
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.check.outputs.title }}
+          PRERELEASE: ${{ steps.check.outputs.prerelease }}
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "::notice::A release for $GITHUB_REF_NAME already exists; it was left unchanged"
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$TITLE" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes \
+            --prerelease="$PRERELEASE" --latest="$LATEST"
+          echo "Released [$TITLE]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME)" >> "$GITHUB_STEP_SUMMARY"

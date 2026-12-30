@@ -12,7 +12,7 @@
             android:name=".features.dev.ContactGeneratorActivity"
             android:exported="false"
             android:label="@string/title_activity_contact_generator"
-            android:theme="@style/AppTheme" />
+            />
     </application>
 
 </manifest>

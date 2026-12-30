@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Midhun Harikumar
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".features.utilities.UtilitiesSampleActivity">
+
+    <include layout="@layout/app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/utilities_web_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/utilities_web_text" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/utilities_web_hint">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/web_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="textUri"
+                            android:text="@string/url_github_source" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/custom_tab"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/utilities_web_custom_tab" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/open_web_page"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/utilities_web_open" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/utilities_phone_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/utilities_phone_text" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/utilities_phone_hint">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/phone_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="phone"
+                            android:text="@string/utilities_phone_default" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:id="@+id/normalized_number"
+                        style="@style/DemoCardValue"
+                        tools:text="Digits: +15550100123" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/text_number"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/utilities_phone_text_button" />
+                        <Button
+                            android:id="@+id/dial_number"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/utilities_phone_dial" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/utilities_share_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/utilities_share_text" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/send_email"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/utilities_share_email" />
+                        <Button
+                            android:id="@+id/share_text"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/utilities_share_button" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/utilities_info_title" />
+
+                    <TextView
+                        android:id="@+id/first_install"
+                        style="@style/DemoCardValue"
+                        tools:text="First install: yes" />
+
+                    <TextView
+                        android:id="@+id/play_store_installed"
+                        style="@style/DemoCardValue"
+                        tools:text="Google Play Store installed: yes" />
+
+                    <TextView
+                        android:id="@+id/formatted_time"
+                        style="@style/DemoCardValue"
+                        tools:text="Now: 25 Dec 2026, 10:30" />
+
+                    <TextView
+                        android:id="@+id/truncated_text"
+                        style="@style/DemoCardValue"
+                        tools:text="Truncated: lib-aeapps packages the…" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                <LinearLayout style="@style/DemoCardBody">
+
+                    <TextView
+                        style="@style/DemoCardTitle"
+                        android:text="@string/utilities_dialog_title" />
+
+                    <TextView
+                        style="@style/DemoCardText"
+                        android:text="@string/utilities_dialog_text" />
+
+                    <LinearLayout style="@style/DemoCardButtons">
+
+                        <Button
+                            android:id="@+id/show_dialog"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/utilities_dialog_button" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

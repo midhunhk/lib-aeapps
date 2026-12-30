@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_donation_title">Support development</string>
+    <string name="support_donation_description">This app is free and has no ads. If you find it useful, you can support its development with a donation.</string>
+    <string name="support_donation_button">Donate</string>
+    <string name="support_no_browser">No browser found to open the donation page</string>
+</resources>

@@ -1,4 +1,3 @@
-import com.ae.apps.lib.Libs
 
 /*
  * Copyright (c) 2019 Midhun Harikumar
@@ -18,22 +17,23 @@ import com.ae.apps.lib.Libs
  */
 
 plugins {
-    id ("com.android.application")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
     namespace = "com.ae.apps.lib.sample"
 
-    compileSdk = 37
+    compileSdk = libs.versions.compileSdk.get().toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
         applicationId = "com.ae.apps.lib.sample"
-        minSdk = 21
-        targetSdk = 37
-        versionCode = 14
-        versionName = "1.5.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
+        versionCode = 15
+        versionName = "2.0.0"
+        resValue("string", "app_version", "Version $versionName")
 
         // Feature flag for the developer-only "Generate Contacts" screen. It is off by default and
         // only switched on for debug builds below, so builds published to the Play Store never show
@@ -42,8 +42,36 @@ android {
         buildConfigField("boolean", "FEATURE_CONTACT_GENERATOR", "false")
     }
 
+    compileOptions {
+        val javaLevel = JavaVersion.toVersion(libs.versions.jvmTarget.get().toInt())
+        sourceCompatibility = javaLevel
+        targetCompatibility = javaLevel
+    }
+
     buildFeatures {
         buildConfig = true
+        resValues = true
+    }
+
+    // The smoke test starts every demo screen under Robolectric, with the app's resources
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { it.useJUnitPlatform() }
+        }
+    }
+
+    // Same lint rules as the library modules (build-logic/.../LintConvention.kt)
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        baseline = file("lint-baseline.xml")
+        disable += setOf(
+            "GradleDependency",
+            "NewerVersionAvailable",
+            "AndroidGradlePluginVersion",
+            "ObsoleteLintCustomCheck",
+        )
     }
 
     buildTypes {
@@ -59,28 +87,36 @@ android {
     }
 }
 dependencies {
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.material)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    implementation(Libs.AndroidX.APPCOMPAT)
-    implementation(Libs.AndroidX.RECYCLER_VIEW)
-    implementation(Libs.AndroidX.CONSTRAINT_LAYOUT)
-    implementation(Libs.Material.DESIGN)
+    // The library modules, built from this repository. An app uses the published artifacts instead,
+    // for example implementation("com.github.midhunhk.lib-aeapps:contacts:<version>")
+    implementation(project(":models"))
+    implementation(project(":ui"))
+    implementation(project(":utilities"))
+    implementation(project(":contacts"))
+    implementation(project(":contacts-picker"))
+    implementation(project(":permissions"))
+    implementation(project(":preferences"))
+    implementation(project(":billing"))
+    implementation(project(":tipjar"))
+    implementation(project(":support"))
+    implementation(project(":app-update"))
+    implementation(project(":review"))
 
-    // Use these to test library features while in development
-    api (project(":core"))
-    api (project(":contacts-api"))
-    api (project(":sms-api"))
-    api (project(":runtime-permissions"))
-    api (project(":utilities"))
-    api (project(":multi-contact"))
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.junit.bom))
+    testRuntimeOnly(libs.junit.vintage.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
 
-    // Otherwise use these to build sample features against published API
-    /*
-    def libAeAppsVersion = "4.1.0-beta.05"
-    implementation "com.github.midhunhk.lib-aeapps:core:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:contacts-api:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:sms-api:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:runtime-permissions:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:utilities:$libAeAppsVersion"
-    implementation "com.github.midhunhk.lib-aeapps:multi-contact:$libAeAppsVersion"
-     */
+kotlin {
+    jvmToolchain(libs.versions.jvmTarget.get().toInt())
 }

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/contactPickerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Pads itself for the status bar; the screen is drawn edge-to-edge -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/multiContactPickerToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationContentDescription="@string/str_multi_contact_back"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/str_multi_contact_title" />
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/multiContactSearchView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/unit_m"
+        app:iconifiedByDefault="false"
+        app:queryHint="@string/str_multi_contact_search_hint" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.ae.apps.lib.custom.views.EmptyRecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layoutManager="LinearLayoutManager"
+            tools:listitem="@layout/multi_contact_picker_item" />
+
+        <TextView
+            android:id="@+id/empty_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/unit_xxl"
+            android:gravity="center_horizontal"
+            android:padding="@dimen/unit_l"
+            android:text="@string/str_multi_contact_no_contacts"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Pads itself for the navigation bar and keyboard -->
+    <FrameLayout
+        android:id="@+id/contactPickerBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/btnContinueWithSelectedContacts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/unit_m"
+            android:text="@string/str_multi_contact_continue" />
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,4 +1,7 @@
 pluginManagement {
+    // Convention plugins shared by the library modules (aeapps.android.library)
+    includeBuild("build-logic")
+
 
     /**
      * The pluginManagement.repositories block configures the
@@ -41,28 +44,36 @@ dependencyResolutionManagement {
 }
 rootProject.name = "lib-aeapps"
 
-include (":core")
-include (":mocks")
+include (":models")
+include (":ui")
 include (":utilities")
-include (":contacts-api")
-include (":multi-contact")
-include (":runtime-permissions")
-include (":database-helpers")
-include (":billing-client")
-include (":sms-api")
+include (":contacts")
+include (":contacts-picker")
+include (":permissions")
+include (":billing")
+include (":support")
+include (":tipjar")
+include (":preferences")
+include (":app-update")
+include (":review")
+include (":testing")
 include (":aeapps")
 
 include (":sample")
 
-project(":core").projectDir = file("modules/core")
-project(":mocks").projectDir = file("modules/mocks")
+project(":models").projectDir = file("modules/models")
+project(":ui").projectDir = file("modules/ui")
 project(":utilities").projectDir = file("modules/utilities")
-project(":contacts-api").projectDir = file("modules/contacts-api")
-project(":multi-contact").projectDir = file("modules/multi-contact")
-project(":runtime-permissions").projectDir = file("modules/runtime-permissions")
-project(":database-helpers").projectDir = file("modules/database-helpers")
-project(":billing-client").projectDir = file("modules/billing-client")
-project(":sms-api").projectDir = file("modules/sms-api")
+project(":contacts").projectDir = file("modules/contacts")
+project(":contacts-picker").projectDir = file("modules/contacts-picker")
+project(":permissions").projectDir = file("modules/permissions")
+project(":billing").projectDir = file("modules/billing")
+project(":support").projectDir = file("modules/support")
+project(":tipjar").projectDir = file("modules/tipjar")
+project(":preferences").projectDir = file("modules/preferences")
+project(":app-update").projectDir = file("modules/app-update")
+project(":review").projectDir = file("modules/review")
+project(":testing").projectDir = file("modules/testing")
 
 project(":aeapps").projectDir = file("modules/aeapps")
 

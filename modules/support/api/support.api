@@ -1,0 +1,15 @@
+public final class com/ae/apps/lib/support/DonationLinkView : android/widget/LinearLayout {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getButtonText ()Ljava/lang/CharSequence;
+	public final fun getDescription ()Ljava/lang/CharSequence;
+	public final fun getTitle ()Ljava/lang/CharSequence;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun setButtonText (Ljava/lang/CharSequence;)V
+	public final fun setDescription (Ljava/lang/CharSequence;)V
+	public final fun setTitle (Ljava/lang/CharSequence;)V
+	public final fun setUrl (Ljava/lang/String;)V
+}
+

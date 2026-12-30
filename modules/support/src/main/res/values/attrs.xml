@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="DonationLinkView">
+        <attr name="donationUrl" format="string" />
+        <attr name="donationTitle" format="string" />
+        <attr name="donationDescription" format="string" />
+        <attr name="donationButtonText" format="string" />
+    </declare-styleable>
+</resources>

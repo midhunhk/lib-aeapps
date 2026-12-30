@@ -1,43 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  ~ Copyright (c) 2026 Midhun Harikumar
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_gravity="bottom|center_horizontal"
-    tools:context=".features.contacts.ContactsSampleActivity"
-    tools:showIn="@layout/activity_contacts_sample">
+    android:orientation="vertical"
+    tools:context=".features.contacts.ContactsSampleActivity">
 
-    <LinearLayout
-        android:id="@+id/layout_need_permissions"
+    <include layout="@layout/app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="@dimen/unit_m"
-        android:orientation="vertical"
-        android:padding="@dimen/unit_l">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/unit_xl"/>
-
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawablePadding="@dimen/unit_l"
-            android:drawableTop="@mipmap/ic_launcher"
-            android:gravity="center"
-            android:text="@string/str_need_contact_permissions"/>
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-        <Button
-            android:id="@+id/btn_request_permissions"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/unit_l"
-            android:backgroundTint="@color/colorAccent"
-            android:text="@string/str_btn_request_permissions"/>
-    </LinearLayout>
+            <include layout="@layout/contacts_permission_card" />
 
-    <include layout="@layout/content_contacts_sample"/>
+            <LinearLayout
+                android:id="@+id/contacts_demo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-</FrameLayout>
+                <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                    <LinearLayout style="@style/DemoCardBody">
+
+                        <TextView
+                            style="@style/DemoCardTitle"
+                            android:text="@string/contacts_random_title" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.ae.apps.lib.custom.views.RoundedImageView
+                                android:id="@+id/contact_photo"
+                                android:layout_width="@dimen/contact_photo"
+                                android:layout_height="@dimen/contact_photo"
+                                android:contentDescription="@string/contacts_photo"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/profile_icon_3" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/contact_name"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                                    tools:text="Ada Lovelace" />
+
+                                <TextView
+                                    android:id="@+id/contact_number"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    tools:text="+1 555 0100" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/DemoCardButtons">
+
+                            <Button
+                                android:id="@+id/open_contact"
+                                style="?attr/borderlessButtonStyle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/contacts_open" />
+
+                            <Button
+                                android:id="@+id/show_another"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="@string/contacts_show_another" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                    <LinearLayout style="@style/DemoCardBody">
+
+                        <TextView
+                            style="@style/DemoCardTitle"
+                            android:text="@string/contacts_count_title" />
+
+                        <TextView
+                            style="@style/DemoCardText"
+                            android:text="@string/contacts_count_text" />
+
+                        <TextView
+                            android:id="@+id/contact_count"
+                            style="@style/DemoCardValue"
+                            tools:text="120 contacts" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/DemoCard">
+
+                    <LinearLayout style="@style/DemoCardBody">
+
+                        <TextView
+                            style="@style/DemoCardTitle"
+                            android:text="@string/contacts_lookup_title" />
+
+                        <TextView
+                            style="@style/DemoCardText"
+                            android:text="@string/contacts_lookup_text" />
+
+                        <TextView
+                            android:id="@+id/lookup_result"
+                            style="@style/DemoCardValue"
+                            tools:text="Found Ada Lovelace; the id has not changed" />
+
+                        <LinearLayout style="@style/DemoCardButtons">
+
+                            <Button
+                                android:id="@+id/find_again"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/contacts_lookup_find" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
