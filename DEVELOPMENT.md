@@ -307,7 +307,7 @@ comment together.
 **Dependency updates.** [.github/dependabot.yml](.github/dependabot.yml) checks every Monday
 for newer versions of the libraries and plugins in `gradle/libs.versions.toml` and of the
 GitHub Actions, and opens pull requests against the current development branch
-(`target-branch`, currently `nannyberry`):
+(`target-branch`, currently `orangeberry`):
 
 - Minor and patch updates are grouped: build plugins (AGP, Kotlin, Dokka, Kover, the API
   validator), AndroidX and Material, Google Play, test libraries, and Actions. Each group is one
@@ -536,9 +536,9 @@ implementation("com.github.midhunhk.lib-aeapps:aeapps:<version>")
 |---|---|---|
 | Version scheme | Semantic versioning with dotted pre-release counters | `5.0.0-alpha.21`, `5.0.0-beta.03`, `4.1.0-rc.01` |
 | Git tag | Lightweight tag, `v` + version | `v5.0.0-beta.03` |
-| Development branch | One long-lived branch per major/minor line, named after a fruit in alphabetical order | `juneberry` (4.0), `kiwiberry` (4.1), `lingonberry` (5.0) |
-| Stable branch | `main` (GitHub default) | Currently still at 4.1 — last updated March 2021 |
-| Merging | Codename branch → `main` by pull request when the line goes stable | PR #30 (juneberry), PR #34 (kiwiberry) |
+| Development branch | One long-lived branch per major/minor line, named after a fruit in alphabetical order | `lingonberry` (5.0), `mulberry` (5.1), `nannyberry` (6.0), `orangeberry` (6.1) |
+| Stable branch | `main` (GitHub default) | At 6.0.0, merged from `nannyberry` on 30 Dec 2026 (#110) |
+| Merging | Codename branch → `main` by pull request when the line goes stable | PR #30 (juneberry), PR #34 (kiwiberry), PR #110 (nannyberry) |
 | Pre-release tags | Cut from the codename branch, not from `main` | all `v5.0.0-*` tags are on `lingonberry` |
 
 Pre-release counters are zero-padded to two digits. Keep doing that: `beta.03` and `beta.3` are
@@ -634,11 +634,11 @@ Steps 1–6 happen on the codename branch.
 
 Additional steps for a **stable** release (`x.y.0` with no suffix):
 
-10. Open a pull request from the codename branch into `main` and merge it. For 5.0 this is a
-    fast-forward: `main` has no commits that `lingonberry` lacks.
-11. If the stable tag was cut on the codename branch before merging, make sure the same commit
-    is what lands on `main` — do not squash, or the tag will point at a commit that is not on
-    `main`.
+10. Before tagging (step 7), open a pull request from the codename branch into `main` and merge
+    it with **"Create a merge commit"**, never squash or rebase, so the pre-release tags stay in
+    `main`'s history. Then tag the merge commit on `main`; 6.0.0 was released this way (#110).
+11. If a stable tag was instead cut on the codename branch before merging, make sure the same
+    commit is what lands on `main`, or the tag will point at a commit that is not on `main`.
 12. Update the wiki pages (Distribution, Migration Guide, Codenames).
 13. Move the dependent apps (Message Counter, Random Contact, Trip 'O Meter) to the new version.
 14. Start the next line: create the next codename branch, set `aeapps.version` to the next
