@@ -1,5 +1,9 @@
 # Version History
 
+## Version 6.1 (Orangeberry)
+#### Version 6.1.0 [Unreleased]
+- lib: development of 6.1 starts on the `orangeberry` branch. Planned: billing subscriptions, purchase verification and non-consumable products (#81)
+
 ## Version 6.0 (Nannyberry)
 #### Version 6.0.0 [Dec 2026]
 - lib: first stable 6.0 release. The library is written for Kotlin and coroutines, has new APIs for contacts, permissions, the contact picker and billing, and new modules for preferences, app updates, tips, donation links and tests. Artifacts are renamed; see `guides/MIGRATION-v6.md` to upgrade from 5.x. Everything that changed since 5.1 is listed under the pre-releases below. Since rc.01 there are only the two fixes that follow, both found while moving Random Contact to it (#74)
