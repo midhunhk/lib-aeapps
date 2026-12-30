@@ -10,7 +10,7 @@ updates:
   # Libraries and plugins in gradle/libs.versions.toml (also used by build-logic)
   - package-ecosystem: gradle
     directory: "/"
-    target-branch: nannyberry
+    target-branch: orangeberry
     schedule:
       interval: weekly
       day: monday
@@ -50,7 +50,7 @@ updates:
   # version comment together
   - package-ecosystem: github-actions
     directory: "/"
-    target-branch: nannyberry
+    target-branch: orangeberry
     schedule:
       interval: weekly
       day: monday
