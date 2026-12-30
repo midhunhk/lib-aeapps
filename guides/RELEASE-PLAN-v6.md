@@ -2,6 +2,9 @@
 
 Status: **released as 6.0.0 in December 2026** · Written 2026-11-19 · Timeline and donations added 2026-12-08 · Dates brought forward 2026-12-27 · Baseline: `mulberry` at `2c58cc1` (5.1.0)
 
+**6.1 is planned in [RELEASE-PLAN-v6.1.md](RELEASE-PLAN-v6.1.md)**, which also records where 6.0
+ended.
+
 Tracking issue: [#78](https://github.com/midhunhk/lib-aeapps/issues/78), with one issue per task
 (#52–#77, plus #40 for contact labels) on the
 [Nannyberry milestone](https://github.com/midhunhk/lib-aeapps/milestone/11).

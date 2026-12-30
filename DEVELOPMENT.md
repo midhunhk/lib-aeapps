@@ -65,6 +65,9 @@ lib-aeapps/
 ├── VersionHistory.md          Markdown changelog (the one the README links to)
 ├── guides/                    Versioned planning and migration documents
 │   ├── RELEASE-PLAN-v5.md     5.0 analysis and plan
+│   ├── RELEASE-PLAN-v6.md     6.0 analysis, decisions and plan (released)
+│   ├── RELEASE-PLAN-v6.1.md   6.1 status and plan: start here for current work
+│   ├── KEEP-IN-TOUCH-PLAN.md  Plan for the Keep in Touch app, built on 6.0
 │   ├── MIGRATION-v4.md        Client migration guide, 3.x → 4.1
 │   ├── MIGRATION-v5.md        Client migration guide, 4.1 → 5.0
 │   └── MIGRATION-v6.md        Client migration guide, 5.x → 6.0
